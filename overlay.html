@@ -100,6 +100,20 @@
       padding-top: 26px;
     }
 
+    body.standalone-fit .root.wins-pill-only,
+    .root.wins-pill-only {
+      width: 184px;
+      padding-top: 28px;
+      align-items: center;
+    }
+
+    body.standalone-fit .root.compact.wins-pill-only,
+    .root.compact.wins-pill-only {
+      width: 168px;
+      padding-top: 26px;
+      align-items: center;
+    }
+
     body.standalone-fit .root.gift-spotlight-only,
     .root.gift-spotlight-only {
       width: 236px;
@@ -604,8 +618,46 @@
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     }
 
-    .win-fraction.win-shake {
+    .win-fraction.win-shake,
+    .win-pill-wrap.win-shake {
       animation: winShake 340ms ease-out;
+    }
+
+    #w-wins.win-pill-mode {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      width: auto !important;
+      min-width: 0 !important;
+    }
+
+    .win-pill-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .win-pill-svg {
+      display: block;
+      width: 156px;
+      height: 286px;
+      overflow: visible;
+    }
+
+    .win-pill-svg .wp-chev-up,
+    .win-pill-svg .wp-chev-down {
+      transition: stroke 160ms ease, opacity 160ms ease;
+    }
+
+    .win-pill-wrap.pulse-up .win-pill-svg:not(.hidden) .wp-chev-up {
+      stroke: #FFFFFF;
+    }
+
+    .win-pill-wrap.pulse-down .win-pill-svg:not(.hidden) .wp-chev-down {
+      stroke: #FFFFFF;
     }
 
     @keyframes winShake {
@@ -1719,7 +1771,7 @@
         </div>
         <span id="wins-badge" class="pill">0%</span>
       </div>
-      <div class="win-body">
+      <div id="wins-classic-body" class="win-body">
         <div id="wins-delta-layer" class="win-delta-layer" aria-hidden="true"></div>
         <div class="win-score-row">
           <div id="wins-fraction" class="win-fraction">
@@ -1732,6 +1784,119 @@
         <div id="wins-progress-track" class="progress-track">
           <div id="wins-progress-fill" class="progress-fill" style="width: 0%"></div>
         </div>
+      </div>
+      <div id="wins-pill-wrap" class="win-pill-wrap hidden">
+        <div id="wins-pill-delta-layer" class="win-delta-layer" aria-hidden="true"></div>
+        <!-- 1. Flame Pill -->
+        <svg id="win-pill-flame" class="win-pill-svg hidden" viewBox="0 0 156 286" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-wp-clip-flame"><rect x="20" y="18" width="116" height="248" rx="58"/></clipPath>
+            <linearGradient id="ov-wp-fb" x1="78" y1="266" x2="78" y2="18" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDBE45"/><stop offset="48%" stop-color="#FA7A46"/><stop offset="100%" stop-color="#F3525B"/>
+            </linearGradient>
+            <linearGradient id="ov-wp-fstroke" x1="78" y1="18" x2="78" y2="266" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FBC34A"/><stop offset="55%" stop-color="#FA8F42"/><stop offset="100%" stop-color="#FDBE45"/>
+            </linearGradient>
+          </defs>
+          <rect x="20" y="18" width="116" height="248" rx="58" fill="#6F2726"/>
+          <g clip-path="url(#ov-wp-clip-flame)">
+            <path d="M28 118 C54 96 76 82 88 76 C70 76 58 79 48 84 C70 64 96 52 114 54 C122 55 120 69 102 84 C84 99 56 109 28 118 Z" fill="#F05358"/>
+            <path d="M16 184 C44 156 76 130 100 116 C82 142 68 158 58 172 C84 150 116 122 142 104 L142 272 L16 272 Z" fill="url(#ov-wp-fb)"/>
+            <path d="M24 234 C34 198 62 172 86 154 C68 182 54 206 46 226 C64 206 88 184 114 166 C98 194 94 208 106 206 C118 204 128 190 138 176 L138 134 C112 152 80 182 56 204 C66 182 82 158 98 136 C68 154 38 180 20 206 Z" fill="#6F2726" opacity="0.92"/>
+            <path d="M50 245 C58 238 72 235 76 239 C78 242 69 249 58 250 C52 250 47 248 50 245 Z" fill="#5A201E"/>
+          </g>
+          <rect x="20" y="18" width="116" height="248" rx="58" fill="none" stroke="url(#ov-wp-fstroke)" stroke-width="6"/>
+          <path class="wp-chev-up" d="M65 79 L78 66 L91 79" stroke="#FCE27E" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="78" y="158" text-anchor="middle" fill="#FFFFFF" font-size="46" font-weight="800" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">00</text>
+          <text class="wp-goal hidden" x="78" y="178" text-anchor="middle" fill="#FFFFFF" opacity="0.78" font-size="16" font-weight="700" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M65 214 L78 227 L91 214" stroke="#7B3025" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- 2. Speedlines (Anime) Pill -->
+        <svg id="win-pill-anime" class="win-pill-svg hidden" viewBox="0 0 156 286" fill="none" aria-hidden="true">
+          <defs><clipPath id="ov-wp-clip-anime"><rect x="20" y="18" width="116" height="248" rx="58"/></clipPath></defs>
+          <rect x="20" y="18" width="116" height="248" rx="58" fill="#26214B"/>
+          <g clip-path="url(#ov-wp-clip-anime)">
+            <polygon points="30,18 68,100 56,104 18,46" fill="#D884F2"/>
+            <polygon points="62,16 70,42 66,16" fill="#C66CEB"/>
+            <polygon points="124,20 96,100 106,104 138,44" fill="#D884F2"/>
+            <polygon points="18,148 44,148 18,162" fill="#D884F2"/>
+            <polygon points="138,136 120,141 138,146" fill="#C66CEB"/>
+            <polygon points="38,266 76,184 58,266" fill="#D884F2"/>
+            <polygon points="118,264 106,208 128,258" fill="#C66CEB"/>
+          </g>
+          <rect x="20" y="18" width="116" height="248" rx="58" fill="none" stroke="#9696F6" stroke-width="6"/>
+          <path class="wp-chev-up" d="M65 79 L78 66 L91 79" stroke="#685F9B" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="78" y="158" text-anchor="middle" fill="#DC86F5" font-size="46" font-weight="800" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">00</text>
+          <text class="wp-goal hidden" x="78" y="178" text-anchor="middle" fill="#DC86F5" opacity="0.74" font-size="16" font-weight="700" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M65 214 L78 227 L91 214" stroke="#685F9B" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- 3. Swirl (Nebula) Pill -->
+        <svg id="win-pill-nebula" class="win-pill-svg hidden" viewBox="0 0 156 286" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-wp-clip-nebula"><rect x="20" y="18" width="116" height="248" rx="58"/></clipPath>
+            <linearGradient id="ov-wp-neb" x1="20" y1="24" x2="128" y2="164" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#A06BF8"/><stop offset="100%" stop-color="#8454EC"/>
+            </linearGradient>
+          </defs>
+          <rect x="20" y="18" width="116" height="248" rx="58" fill="#222146"/>
+          <g clip-path="url(#ov-wp-clip-nebula)">
+            <path d="M16 14 L104 14 C122 38 124 72 102 90 C84 104 44 108 18 148 L16 124 C42 96 74 88 74 70 C74 52 44 42 16 56 Z" fill="url(#ov-wp-neb)"/>
+            <path d="M52 270 C54 242 84 220 120 218 L142 218 L142 270 Z" fill="#BC4AE4"/>
+          </g>
+          <rect x="20" y="18" width="116" height="248" rx="58" fill="none" stroke="#7E5DE8" stroke-width="6"/>
+          <path class="wp-chev-up" d="M65 79 L78 66 L91 79" stroke="#A8E4FA" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="78" y="158" text-anchor="middle" fill="#A8E4FA" font-size="46" font-weight="800" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">00</text>
+          <text class="wp-goal hidden" x="78" y="178" text-anchor="middle" fill="#A8E4FA" opacity="0.74" font-size="16" font-weight="700" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M65 214 L78 227 L91 214" stroke="#A8E4FA" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- 4. Wave (Ocean) Pill -->
+        <svg id="win-pill-ocean" class="win-pill-svg hidden" viewBox="0 0 156 286" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-wp-clip-ocean"><rect x="20" y="18" width="116" height="248" rx="58"/></clipPath>
+            <linearGradient id="ov-wp-wave" x1="78" y1="168" x2="78" y2="266" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6AAAF0"/><stop offset="60%" stop-color="#7CC2F8"/><stop offset="100%" stop-color="#94D5FF"/>
+            </linearGradient>
+          </defs>
+          <rect x="20" y="18" width="116" height="248" rx="58" fill="#2B4170"/>
+          <g clip-path="url(#ov-wp-clip-ocean)">
+            <path d="M16 196 C26 190 36 198 44 188 C52 178 66 176 74 188 C82 198 92 184 102 180 C112 176 112 192 124 192 C132 192 136 188 140 184 L140 270 L16 270 Z" fill="url(#ov-wp-wave)"/>
+            <circle cx="34" cy="184" r="3" fill="#82C7FA"/>
+            <circle cx="56" cy="176" r="2.5" fill="#82C7FA"/>
+            <path d="M108 172 C112 167 118 167 120 172 C116 174 112 174 108 172 Z" fill="#82C7FA"/>
+            <circle cx="122" cy="166" r="2.2" fill="#82C7FA"/>
+          </g>
+          <rect x="20" y="18" width="116" height="248" rx="58" fill="none" stroke="#76B0F0" stroke-width="6"/>
+          <path class="wp-chev-up" d="M65 79 L78 66 L91 79" stroke="#B4ECFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="78" y="158" text-anchor="middle" fill="#B8EEFF" font-size="46" font-weight="800" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">00</text>
+          <text class="wp-goal hidden" x="78" y="178" text-anchor="middle" fill="#B8EEFF" opacity="0.74" font-size="16" font-weight="700" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M65 214 L78 227 L91 214" stroke="#8CC8F5" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- 5. Sparkle Pill -->
+        <svg id="win-pill-sparkle" class="win-pill-svg hidden" viewBox="0 0 156 286" fill="none" aria-hidden="true">
+          <rect x="20" y="18" width="116" height="248" rx="58" fill="#6C71DB"/>
+          <g fill="#FAE39E">
+            <path d="M78 0 Q80 18 96 20 Q80 22 78 40 Q76 22 60 20 Q76 18 78 0 Z"/>
+            <path d="M135 123 Q137 140 152 142 Q137 144 135 161 Q133 144 118 142 Q133 140 135 123 Z"/>
+            <path d="M21 207 Q22 213 27 214 Q22 215 21 221 Q20 215 15 214 Q20 213 21 207 Z"/>
+          </g>
+          <path class="wp-chev-up" d="M65 79 L78 66 L91 79" stroke="#C6CBFA" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="78" y="158" text-anchor="middle" fill="#FCE7A2" font-size="46" font-weight="800" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">00</text>
+          <text class="wp-goal hidden" x="78" y="178" text-anchor="middle" fill="#FCE7A2" opacity="0.74" font-size="16" font-weight="700" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M65 214 L78 227 L91 214" stroke="#C6CBFA" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <!-- 6. Crimson Stack (Retro) Pill -->
+        <svg id="win-pill-retro" class="win-pill-svg hidden" viewBox="0 0 156 286" fill="none" aria-hidden="true">
+          <g>
+            <rect x="54" y="74" width="90" height="200" rx="45" fill="#4B3238" stroke="#F3D9D6" stroke-width="4.5"/>
+            <text x="128" y="194" text-anchor="middle" fill="#F4E3E1" font-size="26" font-weight="800" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">0</text>
+            <path d="M112 240 L121 249 L130 240" stroke="#F4E3E1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <rect x="14" y="18" width="116" height="248" rx="58" fill="#B8413D" stroke="#F37B73" stroke-width="6"/>
+          <path class="wp-chev-up" d="M59 79 L72 66 L85 79" stroke="#F98D83" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="72" y="158" text-anchor="middle" fill="#F98D83" font-size="46" font-weight="800" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">00</text>
+          <text class="wp-goal hidden" x="72" y="178" text-anchor="middle" fill="#F98D83" opacity="0.74" font-size="16" font-weight="700" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M59 214 L72 227 L85 214" stroke="#F98D83" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
     </section>
 
@@ -1790,7 +1955,7 @@
       <div class="jar-stage">
         <div id="jar-toast" class="jar-toast" aria-live="polite"></div>
         <div class="jar-vessel">
-          <!-- Back Translucent Glass Jar Layer -->
+          <!-- Back Translucent Glass Jar Layer (2 Wide-Opening Variants: Wide Mouth + Open Top) -->
           <svg id="jar-svg-back" class="jar-svg-layer" viewBox="0 0 320 380" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="jarGlassBackGrad" x1="34" y1="70" x2="286" y2="362" gradientUnits="userSpaceOnUse">
@@ -1799,21 +1964,26 @@
                 <stop offset="72%" stop-color="rgba(16,20,28,0.22)"/>
                 <stop offset="100%" stop-color="rgba(255,255,255,0.20)"/>
               </linearGradient>
-              <linearGradient id="jarMouthGrad" x1="76" y1="30" x2="244" y2="74" gradientUnits="userSpaceOnUse">
+              <linearGradient id="jarMouthGrad" x1="34" y1="30" x2="286" y2="74" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="rgba(255,255,255,0.36)"/>
                 <stop offset="50%" stop-color="rgba(180,192,208,0.22)"/>
                 <stop offset="100%" stop-color="rgba(255,255,255,0.36)"/>
               </linearGradient>
             </defs>
-            <!-- Outer glass silhouette -->
-            <path id="jar-body-fill" d="M84 66 C84 82 36 92 36 122 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 122 C284 92 236 82 236 66 Z" fill="url(#jarGlassBackGrad)"/>
-            <!-- Glass neck throat -->
-            <rect x="82" y="34" width="156" height="36" rx="8" fill="url(#jarMouthGrad)"/>
-            <!-- Back rim ellipse -->
-            <ellipse cx="160" cy="36" rx="82" ry="11" fill="rgba(12,14,18,0.42)" stroke="rgba(255,255,255,0.52)" stroke-width="2" vector-effect="non-scaling-stroke"/>
-            <ellipse cx="160" cy="36" rx="72" ry="7.5" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.22)" stroke-width="1" vector-effect="non-scaling-stroke"/>
-            <!-- Subtle base glass floor ellipse -->
-            <ellipse cx="160" cy="355" rx="94" ry="8" fill="rgba(255,255,255,0.10)"/>
+            <g id="jar-back-wide">
+              <path d="M62 66 C62 82 36 92 36 122 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 122 C284 92 258 82 258 66 Z" fill="url(#jarGlassBackGrad)"/>
+              <rect x="60" y="34" width="200" height="36" rx="8" fill="url(#jarMouthGrad)"/>
+              <ellipse cx="160" cy="36" rx="102" ry="11.5" fill="rgba(12,14,18,0.42)" stroke="rgba(255,255,255,0.52)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              <ellipse cx="160" cy="36" rx="92" ry="7.8" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.22)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              <ellipse cx="160" cy="355" rx="94" ry="8" fill="rgba(255,255,255,0.10)"/>
+            </g>
+            <g id="jar-back-open" class="hidden">
+              <path d="M36 44 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 44 Z" fill="url(#jarGlassBackGrad)"/>
+              <rect x="34" y="34" width="252" height="24" rx="8" fill="url(#jarMouthGrad)"/>
+              <ellipse cx="160" cy="36" rx="126" ry="12" fill="rgba(12,14,18,0.42)" stroke="rgba(255,255,255,0.52)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              <ellipse cx="160" cy="36" rx="114" ry="8.2" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.22)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+              <ellipse cx="160" cy="355" rx="96" ry="8" fill="rgba(255,255,255,0.10)"/>
+            </g>
           </svg>
 
           <!-- 60 FPS Rigid-Body Gift Physics Canvas -->
@@ -1833,22 +2003,27 @@
                 <stop offset="100%" stop-color="rgba(255,255,255,0.30)"/>
               </linearGradient>
             </defs>
-            <!-- Left & Right vertical specular glass reflections -->
-            <path d="M48 118 C48 104 66 96 76 86 L80 94 C70 104 62 112 62 126 L62 322 C62 336 68 346 78 352 L64 352 C52 344 48 334 48 318 Z" fill="url(#jarShineLeft)"/>
-            <path d="M272 118 C272 104 256 96 246 86 L243 94 C252 104 260 112 260 126 L260 322 C260 336 254 346 244 352 L258 352 C268 344 272 334 272 318 Z" fill="url(#jarShineRight)"/>
-            <!-- Crisp shoulder highlight arc -->
-            <path d="M56 112 C62 96 78 88 92 78" stroke="rgba(255,255,255,0.52)" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-            <path d="M264 112 C258 96 242 88 228 78" stroke="rgba(255,255,255,0.38)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-            <!-- Threaded Mason Jar glass collar rings -->
-            <path d="M77 44 C105 51 215 51 243 44" stroke="rgba(255,255,255,0.58)" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-            <path d="M76 53 C106 60 214 60 244 53" stroke="rgba(255,255,255,0.48)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-            <path d="M79 62 C108 68 212 68 241 62" stroke="rgba(255,255,255,0.42)" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-            <!-- Front mouth lip curve -->
-            <path d="M78 37 C106 47 214 47 242 37" stroke="rgba(255,255,255,0.68)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-            <!-- Thick curved glass bottom reflection -->
-            <path d="M62 344 C94 362 226 362 258 344" stroke="rgba(255,255,255,0.42)" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-            <!-- Main outer glass border stroke -->
-            <path id="jar-glass-outline" d="M84 66 C84 82 36 92 36 122 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 122 C284 92 236 82 236 66" stroke="rgba(255,255,255,0.82)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <g id="jar-front-wide">
+              <path d="M48 118 C48 104 56 96 64 86 L68 94 C60 104 56 112 56 126 L56 322 C56 336 66 346 76 352 L64 352 C52 344 48 334 48 318 Z" fill="url(#jarShineLeft)"/>
+              <path d="M272 118 C272 104 264 96 256 86 L252 94 C260 104 264 112 264 126 L264 322 C264 336 254 346 244 352 L258 352 C268 344 272 334 272 318 Z" fill="url(#jarShineRight)"/>
+              <path d="M48 112 C52 96 60 88 68 78" stroke="rgba(255,255,255,0.52)" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M272 112 C268 96 260 88 252 78" stroke="rgba(255,255,255,0.38)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M56 44 C96 52 224 52 264 44" stroke="rgba(255,255,255,0.58)" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M55 53 C96 61 224 61 265 53" stroke="rgba(255,255,255,0.48)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M58 62 C98 69 222 69 262 62" stroke="rgba(255,255,255,0.42)" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M58 37 C96 47 224 47 262 37" stroke="rgba(255,255,255,0.68)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M62 344 C94 362 226 362 258 344" stroke="rgba(255,255,255,0.42)" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path id="jar-glass-outline-wide" d="M62 66 C62 82 36 92 36 122 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 122 C284 92 258 82 258 66" stroke="rgba(255,255,255,0.82)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </g>
+            <g id="jar-front-open" class="hidden">
+              <path d="M46 66 L58 66 L58 322 C58 336 66 346 76 352 L64 352 C52 344 46 334 46 318 Z" fill="url(#jarShineLeft)"/>
+              <path d="M274 66 L262 66 L262 322 C262 336 254 346 244 352 L258 352 C268 344 274 334 274 318 Z" fill="url(#jarShineRight)"/>
+              <path d="M35 45 C82 54 238 54 285 45" stroke="rgba(255,255,255,0.62)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M36 55 C84 63 236 63 284 55" stroke="rgba(255,255,255,0.44)" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M36 37 C82 48 238 48 284 37" stroke="rgba(255,255,255,0.72)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path d="M62 344 C94 362 226 362 258 344" stroke="rgba(255,255,255,0.42)" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              <path id="jar-glass-outline-open" d="M36 42 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 42" stroke="rgba(255,255,255,0.82)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </g>
           </svg>
 
           <!-- Spilled Gifts Layer (draws overflowing gifts tumbling over the rim & rolling outside the glass) -->
@@ -1975,19 +2150,26 @@
       const d = Math.trunc(Number(delta) || 0);
       if (d === 0) return;
 
-      const fracEl = document.getElementById('wins-fraction');
-      if (fracEl) {
-        fracEl.classList.remove('win-shake');
-        void fracEl.offsetWidth;
-        fracEl.classList.add('win-shake');
+      const winsEl = document.getElementById('w-wins');
+      const isPillMode = Boolean(winsEl && winsEl.classList.contains('win-pill-mode'));
+      const shakeTarget = isPillMode
+        ? document.getElementById('wins-pill-wrap')
+        : document.getElementById('wins-fraction');
+      if (shakeTarget) {
+        shakeTarget.classList.remove('win-shake', 'pulse-up', 'pulse-down');
+        void shakeTarget.offsetWidth;
+        shakeTarget.classList.add('win-shake');
+        if (isPillMode) {
+          shakeTarget.classList.add(d > 0 ? 'pulse-up' : 'pulse-down');
+        }
         if (winShakeTimer) clearTimeout(winShakeTimer);
         winShakeTimer = setTimeout(function () {
-          fracEl.classList.remove('win-shake');
+          shakeTarget.classList.remove('win-shake', 'pulse-up', 'pulse-down');
           winShakeTimer = null;
-        }, 380);
+        }, 420);
       }
 
-      const layer = document.getElementById('wins-delta-layer');
+      const layer = document.getElementById(isPillMode ? 'wins-pill-delta-layer' : 'wins-delta-layer');
       if (layer) {
         while (layer.children.length >= 6) {
           layer.removeChild(layer.firstChild);
@@ -2537,9 +2719,12 @@
       }
       const cfg = state.config;
       const root = document.getElementById('root');
+      const pillWinStylesPre = ['flame', 'anime', 'nebula', 'ocean', 'sparkle', 'retro'];
+      const isWinPillPre = pillWinStylesPre.indexOf(String(cfg.winStyle || '').trim().toLowerCase()) !== -1;
       root.classList.toggle('compact', Boolean(cfg.compact));
-      root.classList.toggle('wins-only', MODE === 'wins' && cfg.winLayout !== 'vertical');
-      root.classList.toggle('wins-vertical-only', MODE === 'wins' && cfg.winLayout === 'vertical');
+      root.classList.toggle('wins-pill-only', MODE === 'wins' && isWinPillPre);
+      root.classList.toggle('wins-only', MODE === 'wins' && !isWinPillPre && cfg.winLayout !== 'vertical');
+      root.classList.toggle('wins-vertical-only', MODE === 'wins' && !isWinPillPre && cfg.winLayout === 'vertical');
       root.classList.toggle('gift-spotlight-only', MODE === 'combo' || MODE === 'biggest');
       root.classList.toggle('jar-only', MODE === 'jar');
       root.classList.toggle('giftboard-only', MODE === 'giftboard_plus' || MODE === 'giftboard_minus' || MODE === 'giftboard' || MODE === 'lethalboard');
@@ -2571,7 +2756,7 @@
       const showCoins = MODE === 'coins' || (MODE === 'all' && cfg.showCoins !== false);
       const pointsUnit = cfg.pointsUnit || 'Points';
 
-      // Win Counter (number-only 0/10 — allows negative values, horizontal or vertical)
+      // Win Counter (Classic card OR 6 selectable stylized vertical pill themes)
       const winsEl = document.getElementById('w-wins');
       winsEl.classList.toggle('hidden', !showWins);
       if (showWins) {
@@ -2579,11 +2764,50 @@
         const wins = Math.trunc(Number(cfg.wins) || 0);
         const goal = Math.max(1, Math.floor(Number(cfg.winGoal) || 10));
         const isVertical = cfg.winLayout === 'vertical';
+        const pillStyles = ['flame', 'anime', 'nebula', 'ocean', 'sparkle', 'retro'];
+        const rawStyle = String(cfg.winStyle || 'classic').trim().toLowerCase();
+        const activeWinStyle = pillStyles.indexOf(rawStyle) !== -1 ? rawStyle : 'classic';
+        const isPillStyle = activeWinStyle !== 'classic';
+        const showPillGoal = Boolean(cfg.winPillShowGoal);
 
-        winsEl.classList.toggle('win-vertical', isVertical);
+        winsEl.classList.toggle('win-vertical', !isPillStyle && isVertical);
+        winsEl.classList.toggle('win-pill-mode', isPillStyle);
         const winsHead = document.getElementById('wins-head');
         winsHead.classList.add('hidden');
-        applyWidgetAppearance(winsEl, ws, { headEl: winsHead });
+        const classicBody = document.getElementById('wins-classic-body');
+        const pillWrap = document.getElementById('wins-pill-wrap');
+        if (classicBody) classicBody.classList.toggle('hidden', isPillStyle);
+        if (pillWrap) pillWrap.classList.toggle('hidden', !isPillStyle);
+
+        if (isPillStyle) {
+          winsEl.style.background = 'transparent';
+          winsEl.style.borderColor = 'transparent';
+          winsEl.style.boxShadow = 'none';
+          const pillValText = wins >= 0 && wins < 100 ? String(wins).padStart(2, '0') : String(wins);
+          const pillFontSize = pillValText.length <= 2 ? '46' : pillValText.length === 3 ? '38' : pillValText.length === 4 ? '30' : '24';
+          for (let ps = 0; ps < pillStyles.length; ps++) {
+            const stId = pillStyles[ps];
+            const svgEl = document.getElementById('win-pill-' + stId);
+            if (!svgEl) continue;
+            const isActive = stId === activeWinStyle;
+            svgEl.classList.toggle('hidden', !isActive);
+            if (isActive) {
+              const numEl = svgEl.querySelector('.wp-num');
+              const goalEl = svgEl.querySelector('.wp-goal');
+              if (numEl) {
+                numEl.textContent = pillValText;
+                numEl.setAttribute('font-size', pillFontSize);
+                numEl.setAttribute('y', showPillGoal ? '150' : '158');
+              }
+              if (goalEl) {
+                goalEl.textContent = '/ ' + goal;
+                goalEl.classList.toggle('hidden', !showPillGoal);
+              }
+            }
+          }
+        } else {
+          applyWidgetAppearance(winsEl, ws, { headEl: winsHead });
+        }
 
         document.getElementById('wins-current').textContent = String(wins);
         document.getElementById('wins-goal').textContent = String(goal);
@@ -2697,12 +2921,14 @@
             : 1.15;
         const nextSpillWidth =
           cfg.jarSpillWidth !== undefined && cfg.jarSpillWidth !== null && Number.isFinite(Number(cfg.jarSpillWidth))
-            ? Math.max(0, Math.min(480, Math.round(Number(cfg.jarSpillWidth))))
+            ? Math.max(0, Math.min(960, Math.round(Number(cfg.jarSpillWidth))))
             : 120;
+        const nextMouthVariant = String(cfg.jarMouthVariant || '').trim().toLowerCase() === 'open' ? 'open' : 'wide';
         if (
           Math.abs(nextJarScale - jarEngine.scale) > 0.0001 ||
           nextSpillWidth !== jarEngine.spillWidth ||
-          Math.abs(nextIconScale - jarEngine.iconScale) > 0.0001
+          Math.abs(nextIconScale - jarEngine.iconScale) > 0.0001 ||
+          nextMouthVariant !== jarEngine.mouthVariant
         ) {
           resizeJarBodies(
             jarEngine.bodies,
@@ -2710,12 +2936,22 @@
             nextJarScale,
             jarEngine.spillWidth,
             nextSpillWidth,
-            nextIconScale
+            nextIconScale,
+            nextMouthVariant
           );
           jarEngine.scale = nextJarScale;
           jarEngine.spillWidth = nextSpillWidth;
           jarEngine.iconScale = nextIconScale;
+          jarEngine.mouthVariant = nextMouthVariant;
         }
+        const backWide = document.getElementById('jar-back-wide');
+        const backOpen = document.getElementById('jar-back-open');
+        const frontWide = document.getElementById('jar-front-wide');
+        const frontOpen = document.getElementById('jar-front-open');
+        if (backWide) backWide.classList.toggle('hidden', nextMouthVariant === 'open');
+        if (backOpen) backOpen.classList.toggle('hidden', nextMouthVariant !== 'open');
+        if (frontWide) frontWide.classList.toggle('hidden', nextMouthVariant === 'open');
+        if (frontOpen) frontOpen.classList.toggle('hidden', nextMouthVariant !== 'open');
         const jarW = Math.round(320 * nextJarScale);
         const vesselH = Math.round(380 * nextJarScale);
         const vesselW = jarW + nextSpillWidth * 2;
@@ -2740,8 +2976,10 @@
         } else {
           root.style.width = '';
         }
-        const outlineEl = document.getElementById('jar-glass-outline');
-        if (outlineEl) {
+        const outlineIds = ['jar-glass-outline-wide', 'jar-glass-outline-open'];
+        for (let oi = 0; oi < outlineIds.length; oi++) {
+          const outlineEl = document.getElementById(outlineIds[oi]);
+          if (!outlineEl) continue;
           if (ws.borderMode === 'neon') {
             outlineEl.setAttribute('stroke', ws.borderColor || '#38BDF8');
             outlineEl.setAttribute('stroke-width', '3.5');
@@ -3204,6 +3442,7 @@
       scale: 1,
       iconScale: 1.45,
       spillWidth: 120,
+      mouthVariant: 'wide',
       fitZoom: 1,
       showToast: true,
       demoEnabled: false,
@@ -3226,30 +3465,39 @@
 
     function getJarSpillWidth() {
       const raw = Number(jarEngine.spillWidth);
-      return Number.isFinite(raw) ? Math.max(0, Math.min(480, Math.round(raw))) : 120;
+      return Number.isFinite(raw) ? Math.max(0, Math.min(960, Math.round(raw))) : 120;
     }
 
-    function getJarOuterHalfW(y, scale) {
+    function getJarMouthVariant() {
+      return String(jarEngine.mouthVariant || '').trim().toLowerCase() === 'open' ? 'open' : 'wide';
+    }
+
+    function getJarOuterHalfW(y, scale, variant) {
+      const v = variant || getJarMouthVariant();
       if (y < 74 * scale) return 0;
+      if (v === 'open') {
+        return 124 * scale;
+      }
       if (y < 84 * scale) {
         const t = (y - 74 * scale) / (10 * scale);
-        return (76 + 8 * t) * scale;
+        return (98 + 8 * t) * scale;
       }
       if (y < 122 * scale) {
         const t = (y - 84 * scale) / (38 * scale);
-        return (84 + 40 * t) * scale;
+        return (106 + 18 * t) * scale;
       }
       return 124 * scale;
     }
 
-    function resizeJarBodies(bodies, prevScale, nextScale, prevSpillArg, nextSpillArg, nextIconScaleArg) {
+    function resizeJarBodies(bodies, prevScale, nextScale, prevSpillArg, nextSpillArg, nextIconScaleArg, nextVariantArg) {
       const ps = Math.max(1, Math.min(2.5, Number(prevScale) || 1));
       const ns = Math.max(1, Math.min(2.5, Number(nextScale) || 1));
-      const pSpill = prevSpillArg !== undefined ? Math.max(0, Math.min(480, Math.round(Number(prevSpillArg) || 0))) : getJarSpillWidth();
-      const nSpill = nextSpillArg !== undefined ? Math.max(0, Math.min(480, Math.round(Number(nextSpillArg) || 0))) : pSpill;
+      const pSpill = prevSpillArg !== undefined ? Math.max(0, Math.min(960, Math.round(Number(prevSpillArg) || 0))) : getJarSpillWidth();
+      const nSpill = nextSpillArg !== undefined ? Math.max(0, Math.min(960, Math.round(Number(nextSpillArg) || 0))) : pSpill;
       const hasIconScaleChange = nextIconScaleArg !== undefined && Math.abs(Number(nextIconScaleArg) - getJarIconScale()) > 0.0001;
       const nIconScale = nextIconScaleArg !== undefined ? Math.max(0.5, Math.min(2.5, Number(nextIconScaleArg) || 1.45)) : getJarIconScale();
-      if (!Array.isArray(bodies) || (Math.abs(ns - ps) < 0.0001 && pSpill === nSpill && !hasIconScaleChange)) return;
+      const nVariant = nextVariantArg !== undefined ? (String(nextVariantArg).toLowerCase() === 'open' ? 'open' : 'wide') : getJarMouthVariant();
+      if (!Array.isArray(bodies)) return;
       const prevCx = pSpill + 160 * ps;
       const nextCx = nSpill + 160 * ns;
       const prevBottom = 356 * ps;
@@ -3270,7 +3518,7 @@
           const shiftedX = nextCx + (b.x - prevCx);
           b.x = Math.max(b.r, Math.min(nextWorldW - b.r, shiftedX));
           b.y = Math.max(b.r + 4, Math.min(nextOuterFloor - b.r, nextOuterFloor - (366 * ps - b.y)));
-          const oh = getJarOuterHalfW(b.y, ns);
+          const oh = getJarOuterHalfW(b.y, ns, nVariant);
           if (oh > 0) {
             if (b.x < nextCx && b.x + b.r > nextCx - oh) b.x = Math.max(b.r, nextCx - oh - b.r);
             else if (b.x >= nextCx && b.x - b.r < nextCx + oh) b.x = Math.min(nextWorldW - b.r, nextCx + oh + b.r);
@@ -3411,12 +3659,14 @@
       const r = jarRadiusForCoins(item.unitCoins);
       const s = getJarScale();
       const ox = getJarSpillWidth();
+      const variant = getJarMouthVariant();
       const cx = ox + 160 * s;
       const leftWall = ox + 42 * s;
       const rightWall = ox + 278 * s;
       const bottomY = 356 * s;
       if (item.imageUrl) getJarCachedImg(item.imageUrl);
-      const halfMouth = Math.max(10, 62 * s - Math.min(r, 48 * s));
+      const mouthHalfBase = variant === 'open' ? 104 : 84;
+      const halfMouth = Math.max(12, mouthHalfBase * s - Math.min(r, 64 * s));
       const innerMinX = leftWall + r + 8;
       const innerSpanX = Math.max(8, (rightWall - r - 8) - innerMinX);
       const settledMinY = Math.min(bottomY - r - 12, 130 * s + r);
@@ -3684,6 +3934,7 @@
       const scale = getJarScale();
       const iconScale = getJarIconScale();
       const spillPx = getJarSpillWidth();
+      const variant = getJarMouthVariant();
       const allowSpill = spillPx > 0;
       const neckY = 98 * scale;
       for (let i = 0; i < n; i++) {
@@ -3871,18 +4122,20 @@
 
             // Transition gift smoothly over the rounded jar lip ONLY when the real floor-supported pile has reached the neck
             const canOverflowLip = mouthSpillOpen;
-            const rimEdgeOff = 76 * scale;
+            const rimEdgeOff = (variant === 'open' ? 120 : 98) * scale;
             const rimTopY = 74 * scale;
             const lipR = Math.min(b.r, 58 * scale);
             if (canOverflowLip && !b.spilled && b.y < rimTopY && (b.x < cx - rimEdgeOff || b.x > cx + rimEdgeOff)) {
               b.spilled = true;
               const dir = b.x < cx ? -1 : 1;
-              if (b.vx * dir < 70) b.vx = dir * (78 + (i % 5) * 16);
+              const launchBase = spillPx > 360 ? 94 : 78;
+              const launchStep = spillPx > 360 ? 22 : 16;
+              if (b.vx * dir < launchBase - 8) b.vx = dir * (launchBase + (i % 5) * launchStep);
               b.omega = dir * (2.6 + (i % 4) * 0.45);
             }
 
             if (b.spilled && allowSpill) {
-              // Continuous rounded lip corner above y=64*scale + smooth outer bevel/wall below y=64*scale (ZERO teleport cliff!)
+              // Continuous rounded lip corner above y=74*scale + smooth outer bevel/wall below y=74*scale (ZERO teleport cliff!)
               if (b.y < rimTopY) {
                 const rimX = b.x < cx ? cx - rimEdgeOff : cx + rimEdgeOff;
                 const rdx = b.x - rimX;
@@ -3901,7 +4154,7 @@
                   }
                 }
               } else {
-                const oh = getJarOuterHalfW(b.y, scale);
+                const oh = getJarOuterHalfW(b.y, scale, variant);
                 if (oh > 0) {
                   const freeOnShoulder = !b.wasSupported && !b.supported && (b.prevContacts || 0) <= 2 && b.vy > -10 && (b.sleepFrames || 0) < 12;
                   if (b.x < cx && b.x + b.r > cx - oh) {
@@ -3910,7 +4163,8 @@
                     b.supRightStatic = true;
                     b.supRightChain = true;
                     if (freeOnShoulder && b.y >= 56 * scale && b.y < 128 * scale) {
-                      if (b.vx > -72) b.vx = -72 - Math.abs(b.vy) * 0.14;
+                      const kick = spillPx > 360 ? 90 : 72;
+                      if (b.vx > -kick) b.vx = -kick - Math.abs(b.vy) * 0.16;
                       b.omega = Math.min(b.omega, -2.4);
                     } else if (b.vx > 0) {
                       b.vx = Math.abs(b.vx) > 65 ? -b.vx * 0.18 : 0;
@@ -3921,7 +4175,8 @@
                     b.supLeftStatic = true;
                     b.supLeftChain = true;
                     if (freeOnShoulder && b.y >= 56 * scale && b.y < 128 * scale) {
-                      if (b.vx < 72) b.vx = 72 + Math.abs(b.vy) * 0.14;
+                      const kick = spillPx > 360 ? 90 : 72;
+                      if (b.vx < kick) b.vx = kick + Math.abs(b.vy) * 0.16;
                       b.omega = Math.max(b.omega, 2.4);
                     } else if (b.vx < 0) {
                       b.vx = Math.abs(b.vx) > 65 ? -b.vx * 0.18 : 0;
@@ -3944,7 +4199,7 @@
                 if (b.vy > 0) {
                   b.vy = b.vy > 110 ? -b.vy * 0.18 : 0;
                 }
-                b.vx *= 0.988;
+                b.vx *= spillPx > 360 ? 0.992 : 0.988;
                 b.omega = Math.max(-5.5, Math.min(5.5, b.vx / Math.max(12, b.r)));
               }
 
@@ -4285,28 +4540,49 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, worldW, worldH);
 
-      // Clip interior gifts cleanly inside the scaled Mason Jar silhouette (allowing mouth protrusion at top when spilling)
+      // Clip interior gifts cleanly inside the active jar variant silhouette
+      const variant = getJarMouthVariant();
       ctx.save();
       ctx.beginPath();
-      if (ox > 0) {
-        ctx.moveTo(ox + 64 * s, 0);
-        ctx.lineTo(ox + 256 * s, 0);
-        ctx.lineTo(ox + 256 * s, 56 * s);
-        ctx.lineTo(ox + 236 * s, 66 * s);
+      if (variant === 'open') {
+        if (ox > 0) {
+          ctx.moveTo(ox + 26 * s, 0);
+          ctx.lineTo(ox + 294 * s, 0);
+          ctx.lineTo(ox + 294 * s, 56 * s);
+          ctx.lineTo(ox + 281 * s, 66 * s);
+        } else {
+          ctx.moveTo(ox + 39 * s, 32 * s);
+          ctx.lineTo(ox + 281 * s, 32 * s);
+        }
+        ctx.lineTo(ox + 281 * s, 322 * s);
+        ctx.bezierCurveTo(ox + 281 * s, 347 * s, ox + 260 * s, 362 * s, ox + 232 * s, 362 * s);
+        ctx.lineTo(ox + 88 * s, 362 * s);
+        ctx.bezierCurveTo(ox + 60 * s, 362 * s, ox + 39 * s, 347 * s, ox + 39 * s, 322 * s);
+        ctx.lineTo(ox + 39 * s, ox > 0 ? 66 * s : 32 * s);
+        if (ox > 0) {
+          ctx.lineTo(ox + 26 * s, 56 * s);
+        }
       } else {
-        ctx.moveTo(ox + 84 * s, 32 * s);
-        ctx.lineTo(ox + 236 * s, 32 * s);
-        ctx.lineTo(ox + 236 * s, 66 * s);
-      }
-      ctx.bezierCurveTo(ox + 236 * s, 82 * s, ox + 281 * s, 92 * s, ox + 281 * s, 122 * s);
-      ctx.lineTo(ox + 281 * s, 322 * s);
-      ctx.bezierCurveTo(ox + 281 * s, 347 * s, ox + 260 * s, 362 * s, ox + 232 * s, 362 * s);
-      ctx.lineTo(ox + 88 * s, 362 * s);
-      ctx.bezierCurveTo(ox + 60 * s, 362 * s, ox + 39 * s, 347 * s, ox + 39 * s, 322 * s);
-      ctx.lineTo(ox + 39 * s, 122 * s);
-      ctx.bezierCurveTo(ox + 39 * s, 92 * s, ox + 84 * s, 82 * s, ox + 84 * s, 66 * s);
-      if (ox > 0) {
-        ctx.lineTo(ox + 64 * s, 56 * s);
+        if (ox > 0) {
+          ctx.moveTo(ox + 44 * s, 0);
+          ctx.lineTo(ox + 276 * s, 0);
+          ctx.lineTo(ox + 276 * s, 56 * s);
+          ctx.lineTo(ox + 258 * s, 66 * s);
+        } else {
+          ctx.moveTo(ox + 62 * s, 32 * s);
+          ctx.lineTo(ox + 258 * s, 32 * s);
+          ctx.lineTo(ox + 258 * s, 66 * s);
+        }
+        ctx.bezierCurveTo(ox + 258 * s, 82 * s, ox + 281 * s, 92 * s, ox + 281 * s, 122 * s);
+        ctx.lineTo(ox + 281 * s, 322 * s);
+        ctx.bezierCurveTo(ox + 281 * s, 347 * s, ox + 260 * s, 362 * s, ox + 232 * s, 362 * s);
+        ctx.lineTo(ox + 88 * s, 362 * s);
+        ctx.bezierCurveTo(ox + 60 * s, 362 * s, ox + 39 * s, 347 * s, ox + 39 * s, 322 * s);
+        ctx.lineTo(ox + 39 * s, 122 * s);
+        ctx.bezierCurveTo(ox + 39 * s, 92 * s, ox + 62 * s, 82 * s, ox + 62 * s, 66 * s);
+        if (ox > 0) {
+          ctx.lineTo(ox + 44 * s, 56 * s);
+        }
       }
       ctx.closePath();
       ctx.clip();
@@ -4767,8 +5043,8 @@
       root.style.transform = '';
       const natW = Math.max(1, root.offsetWidth || 0, root.scrollWidth || 0);
       const natH = Math.max(1, root.offsetHeight || 0, root.scrollHeight || 0);
-      const isBoardMode = MODE === 'lethalboard' || MODE === 'giftboard_plus' || MODE === 'giftboard_minus' || MODE === 'giftboard';
-      const minScale = isBoardMode ? 0.08 : 0.25;
+      const isWideMode = MODE === 'lethalboard' || MODE === 'giftboard_plus' || MODE === 'giftboard_minus' || MODE === 'giftboard' || MODE === 'jar';
+      const minScale = isWideMode ? 0.08 : 0.25;
       const maxScale = 6;
       const scale = Math.max(minScale, Math.min(maxScale, Math.min(vw / natW, vh / natH)));
       if (MODE === 'jar') {
@@ -4803,9 +5079,12 @@
     let hbTimer = null;
     let hbTimeout = null;
     let helloTimer = null;
+    let pingTimer = null;
+    let helloAttempt = 0;
     let reconnectAttempt = 0;
     let refSeq = 0;
     let receivedFirstState = false;
+    let cloudState = null;
 
     function nextRef() {
       refSeq += 1;
@@ -4822,9 +5101,82 @@
       sendFrame({
         topic,
         event: 'broadcast',
-        payload: { type: 'broadcast', event: 'hello', payload: { mode: MODE } },
+        payload: { type: 'broadcast', event: 'hello', payload: { mode: MODE, v: 2 } },
         ref: nextRef(),
       });
+    }
+
+    function sendPing(topic) {
+      sendFrame({
+        topic,
+        event: 'broadcast',
+        payload: { type: 'broadcast', event: 'ping', payload: { mode: MODE, v: 2 } },
+        ref: nextRef(),
+      });
+    }
+
+    function scheduleHelloRetry(topic) {
+      if (helloTimer) clearTimeout(helloTimer);
+      if (receivedFirstState) return;
+      helloAttempt += 1;
+      const delayMs = Math.min(30000, 3000 * Math.pow(2, Math.min(helloAttempt - 1, 4)));
+      helloTimer = setTimeout(() => {
+        helloTimer = null;
+        if (receivedFirstState || !ws || ws.readyState !== 1) return;
+        sendHello(topic);
+        scheduleHelloRetry(topic);
+      }, delayMs);
+    }
+
+    function applyCloudPatch(patch, topic) {
+      if (!patch || typeof patch !== 'object') return;
+      if (!cloudState) {
+        sendHello(topic);
+        return;
+      }
+      const next = Object.assign({}, cloudState);
+      const keys = Object.keys(patch);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        if (k === 'jar' && patch.jar && typeof patch.jar === 'object') {
+          const prevJar = cloudState.jar && typeof cloudState.jar === 'object' ? cloudState.jar : { events: [], resetSeq: 0, totalCoins: 0 };
+          const nextResetSeq = Number(patch.jar.resetSeq) || 0;
+          const prevResetSeq = Number(prevJar.resetSeq) || 0;
+          if (nextResetSeq !== prevResetSeq) {
+            next.jar = {
+              events: Array.isArray(patch.jar.delta) ? patch.jar.delta.slice() : (Array.isArray(patch.jar.events) ? patch.jar.events.slice() : []),
+              resetSeq: nextResetSeq,
+              totalCoins: Number(patch.jar.totalCoins) || 0,
+            };
+          } else if (Array.isArray(patch.jar.delta)) {
+            const existing = Array.isArray(prevJar.events) ? prevJar.events.slice() : [];
+            let maxId = 0;
+            for (let j = 0; j < existing.length; j++) {
+              const id = Number(existing[j] && existing[j].id) || 0;
+              if (id > maxId) maxId = id;
+            }
+            for (let j = 0; j < patch.jar.delta.length; j++) {
+              const ev = patch.jar.delta[j];
+              const id = Number(ev && ev.id) || 0;
+              if (id > maxId) {
+                existing.push(ev);
+                maxId = id;
+              }
+            }
+            next.jar = {
+              events: existing,
+              resetSeq: nextResetSeq,
+              totalCoins: Number(patch.jar.totalCoins) || 0,
+            };
+          } else if (Array.isArray(patch.jar.events)) {
+            next.jar = patch.jar;
+          }
+        } else {
+          next[k] = patch[k];
+        }
+      }
+      cloudState = next;
+      render(cloudState);
     }
 
     function connectCloud() {
@@ -4846,6 +5198,7 @@
 
       ws.onopen = () => {
         reconnectAttempt = 0;
+        helloAttempt = 0;
         sendFrame({
           topic,
           event: 'phx_join',
@@ -4878,24 +5231,27 @@
         }
         if (msg.event === 'phx_reply' && msg.topic === topic && msg.payload && msg.payload.status === 'ok') {
           sendHello(topic);
-          if (helloTimer) clearInterval(helloTimer);
-          helloTimer = setInterval(() => {
-            if (receivedFirstState) {
-              clearInterval(helloTimer);
-              helloTimer = null;
-              return;
-            }
-            sendHello(topic);
-          }, 3000);
+          scheduleHelloRetry(topic);
+          if (pingTimer) clearInterval(pingTimer);
+          pingTimer = setInterval(() => {
+            if (receivedFirstState) sendPing(topic);
+          }, 60000);
           return;
         }
-        if (msg.event === 'broadcast' && msg.topic === topic && msg.payload && msg.payload.event === 'state') {
-          receivedFirstState = true;
-          if (helloTimer) {
-            clearInterval(helloTimer);
-            helloTimer = null;
+        if (msg.event === 'broadcast' && msg.topic === topic && msg.payload) {
+          if (msg.payload.event === 'state') {
+            const wasFirst = !receivedFirstState;
+            receivedFirstState = true;
+            if (helloTimer) {
+              clearTimeout(helloTimer);
+              helloTimer = null;
+            }
+            if (wasFirst) sendPing(topic);
+            cloudState = msg.payload.payload;
+            render(cloudState);
+          } else if (msg.payload.event === 'patch') {
+            applyCloudPatch(msg.payload.payload, topic);
           }
-          render(msg.payload.payload);
         }
       };
 
@@ -4904,7 +5260,8 @@
         receivedFirstState = false;
         if (hbTimer) { clearInterval(hbTimer); hbTimer = null; }
         if (hbTimeout) { clearTimeout(hbTimeout); hbTimeout = null; }
-        if (helloTimer) { clearInterval(helloTimer); helloTimer = null; }
+        if (helloTimer) { clearTimeout(helloTimer); helloTimer = null; }
+        if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
         scheduleCloudReconnect();
       };
     }
