@@ -102,28 +102,28 @@
 
     body.standalone-fit .root.wins-pill-only,
     .root.wins-pill-only {
-      width: 184px;
+      width: 196px;
       padding-top: 28px;
       align-items: center;
     }
 
     body.standalone-fit .root.compact.wins-pill-only,
     .root.compact.wins-pill-only {
-      width: 168px;
+      width: 180px;
       padding-top: 26px;
       align-items: center;
     }
 
     body.standalone-fit .root.wins-pill-horiz-only,
     .root.wins-pill-horiz-only {
-      width: 306px;
+      width: 340px;
       padding-top: 28px;
       align-items: center;
     }
 
     body.standalone-fit .root.compact.wins-pill-horiz-only,
     .root.compact.wins-pill-horiz-only {
-      width: 274px;
+      width: 308px;
       padding-top: 26px;
       align-items: center;
     }
@@ -283,6 +283,7 @@
       height: 100%;
       pointer-events: none;
       display: block;
+      overflow: visible;
       opacity: var(--jar-glass-opacity, 0.85);
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
     }
@@ -666,6 +667,26 @@
       height: 156px;
     }
 
+    .win-pill-svg.win-val-vert {
+      width: 176px;
+      height: 320px;
+    }
+
+    .compact .win-pill-svg.win-val-vert {
+      width: 158px;
+      height: 288px;
+    }
+
+    .win-pill-svg.win-val-horiz {
+      width: 320px;
+      height: 176px;
+    }
+
+    .compact .win-pill-svg.win-val-horiz {
+      width: 288px;
+      height: 158px;
+    }
+
     .win-pill-svg .wp-chev-up,
     .win-pill-svg .wp-chev-down {
       transition: stroke 160ms ease, opacity 160ms ease;
@@ -731,32 +752,32 @@
     }
 
     .win-current {
-      font-size: 40px;
+      font-size: calc(40px * var(--win-text-scale, 1));
       font-weight: 800;
       letter-spacing: -0.03em;
       color: inherit;
     }
 
     .compact .win-current {
-      font-size: 32px;
+      font-size: calc(32px * var(--win-text-scale, 1));
     }
 
     .win-sep {
-      font-size: 28px;
+      font-size: calc(28px * var(--win-text-scale, 1));
       opacity: 0.55;
       font-weight: 600;
       color: inherit;
     }
 
     .win-goal {
-      font-size: 32px;
+      font-size: calc(32px * var(--win-text-scale, 1));
       opacity: 0.85;
       font-weight: 700;
       color: inherit;
     }
 
     .compact .win-goal {
-      font-size: 25px;
+      font-size: calc(25px * var(--win-text-scale, 1));
     }
 
     .win-pct {
@@ -799,17 +820,17 @@
     }
 
     .win-vertical .win-current {
-      font-size: 44px;
+      font-size: calc(44px * var(--win-text-scale, 1));
       line-height: 0.95;
     }
 
     .compact .win-vertical .win-current {
-      font-size: 36px;
+      font-size: calc(36px * var(--win-text-scale, 1));
     }
 
     .win-vertical .win-sep {
       display: block;
-      width: 44px;
+      width: calc(44px * var(--win-text-scale, 1));
       height: 2px;
       font-size: 0;
       line-height: 0;
@@ -820,12 +841,12 @@
     }
 
     .win-vertical .win-goal {
-      font-size: 32px;
+      font-size: calc(32px * var(--win-text-scale, 1));
       line-height: 0.95;
     }
 
     .compact .win-vertical .win-goal {
-      font-size: 26px;
+      font-size: calc(26px * var(--win-text-scale, 1));
     }
 
     .win-vertical .win-pct {
@@ -2027,6 +2048,555 @@
           <text class="wp-goal hidden" x="142" y="106" text-anchor="middle" fill="#F98D83" opacity="0.74" font-size="16" font-weight="700" font-family="ui-rounded, 'Segoe UI', system-ui, sans-serif">/ 10</text>
           <path class="wp-chev-up" d="M210 59 L223 72 L210 85" stroke="#F98D83" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
+        <!-- Valorant Themed Win Counter Pills (Vertical & Horizontal) -->
+        <svg id="win-pill-val_jett" class="win-pill-svg win-val-vert hidden" viewBox="0 0 176 320" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_jett-v-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_jett-v-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E4F1F8"/><stop offset="52%" stop-color="#C1D8E5"/><stop offset="100%" stop-color="#8FAABC"/>
+            </linearGradient>
+            <linearGradient id="ov-val_jett-v-metal" x1="172" y1="34" x2="278" y2="142" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E8F5FC"/><stop offset="45%" stop-color="#7C98AD"/><stop offset="80%" stop-color="#3B4E63"/><stop offset="100%" stop-color="#9496B8"/>
+            </linearGradient>
+            <linearGradient id="ov-val_jett-v-wind" x1="12" y1="88" x2="108" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="68%" stop-color="#D7ECF7" stop-opacity="0.88"/><stop offset="100%" stop-color="#B8D7E8" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(176, 0) rotate(90)"><g>
+            <path d="M46 39 L136 30 L122 39 Z" fill="#DDEEF7" stroke="#1E2C3B" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M168 35 L278 33 L260 46 L186 42 Z" fill="url(#ov-val_jett-v-metal)" stroke="#1B2836" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M250 38 L279 56 L284 88 L268 126 L236 144 L214 144 L252 120 L264 88 L252 54 Z" fill="#223142" stroke="#151F2B" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M255 44 L274 59 L278 88 L265 121 L239 138 L254 119 L266 88 L255 56 Z" fill="#A7C2D4" opacity="0.85"/>
+            <path d="M274 72 L281 88 L267 123 L242 141 L252 140 L273 122 L284 89 Z" fill="#ABA6CA" opacity="0.72"/>
+            <path d="M74 134 L238 136 L220 144 L62 146 L78 138 Z" fill="#6C889C" stroke="#1B2836" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M126 144 L112 156 L146 144 Z" fill="#B9D4E4" stroke="#1B2836" stroke-width="1.4" stroke-linejoin="round"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_jett-v-bg)"/>
+            <g clip-path="url(#ov-val_jett-v-clip)">
+              <polygon points="82,42 148,42 114,134 54,134" fill="#FFFFFF" opacity="0.24"/>
+              <polygon points="212,42 266,42 266,134 176,134" fill="#6F8C9F" opacity="0.22"/>
+              <path d="M54 116 Q160 126 266 112 L266 136 L54 136 Z" fill="#6A889B" opacity="0.26"/>
+            </g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="#1F2E3D" stroke-width="3.5"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#F4FBFF" stroke-width="1.7" opacity="0.75"/>
+            <path d="M32 48 L124 45 L108 50 L44 52 Z" fill="url(#ov-val_jett-v-wind)"/>
+            <path d="M16 68 L62 68 L54 73 L24 73 Z" fill="url(#ov-val_jett-v-wind)"/>
+            <path d="M14 86 L48 86 C56 86 58 77 49 75 C42 73 39 79 44 82" stroke="#EFF8FD" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M28 60 L48 60 C55 60 56 53 49 52 C44 51 42 55 45 57" stroke="#E5F4FC" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12 96 L56 96 L48 101 L20 101 Z" fill="url(#ov-val_jett-v-wind)"/>
+            <path d="M24 114 L78 113 L66 119 L34 120 Z" fill="url(#ov-val_jett-v-wind)"/>
+            <path d="M38 126 L92 126 L80 130 L46 130 Z" fill="#D4EAF6" opacity="0.8"/>
+            <path d="M276 52 L292 48 L280 56 Z" fill="#E6F4FC"/>
+            <path d="M284 108 L298 105 L287 112 Z" fill="#C9E2F0"/>
+            <circle cx="294" cy="94" r="2.2" fill="#E8F6FD"/>
+            <circle cx="278" cy="134" r="2" fill="#B5D3E4"/>
+            <circle cx="288" cy="126" r="1.5" fill="#E8F6FD"/>
+          </g></g>
+          <path class="wp-chev-up" d="M77 87 L88 76 L99 87" stroke="#263D52" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="88" y="160" text-anchor="middle" dominant-baseline="central" fill="#34526E" font-size="38" font-weight="800" letter-spacing="-0.02em" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">00</text>
+          <text class="wp-goal hidden" x="88" y="182" text-anchor="middle" dominant-baseline="central" fill="#4C6B86" opacity="0.82" font-size="15" font-weight="700" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M77 233 L88 244 L99 233" stroke="#263D52" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_jett-h" class="win-pill-svg win-val-horiz hidden" viewBox="0 0 320 176" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_jett-h-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_jett-h-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E4F1F8"/><stop offset="52%" stop-color="#C1D8E5"/><stop offset="100%" stop-color="#8FAABC"/>
+            </linearGradient>
+            <linearGradient id="ov-val_jett-h-metal" x1="172" y1="34" x2="278" y2="142" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E8F5FC"/><stop offset="45%" stop-color="#7C98AD"/><stop offset="80%" stop-color="#3B4E63"/><stop offset="100%" stop-color="#9496B8"/>
+            </linearGradient>
+            <linearGradient id="ov-val_jett-h-wind" x1="12" y1="88" x2="108" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/><stop offset="68%" stop-color="#D7ECF7" stop-opacity="0.88"/><stop offset="100%" stop-color="#B8D7E8" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <path d="M46 39 L136 30 L122 39 Z" fill="#DDEEF7" stroke="#1E2C3B" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M168 35 L278 33 L260 46 L186 42 Z" fill="url(#ov-val_jett-h-metal)" stroke="#1B2836" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M250 38 L279 56 L284 88 L268 126 L236 144 L214 144 L252 120 L264 88 L252 54 Z" fill="#223142" stroke="#151F2B" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M255 44 L274 59 L278 88 L265 121 L239 138 L254 119 L266 88 L255 56 Z" fill="#A7C2D4" opacity="0.85"/>
+            <path d="M274 72 L281 88 L267 123 L242 141 L252 140 L273 122 L284 89 Z" fill="#ABA6CA" opacity="0.72"/>
+            <path d="M74 134 L238 136 L220 144 L62 146 L78 138 Z" fill="#6C889C" stroke="#1B2836" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M126 144 L112 156 L146 144 Z" fill="#B9D4E4" stroke="#1B2836" stroke-width="1.4" stroke-linejoin="round"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_jett-h-bg)"/>
+            <g clip-path="url(#ov-val_jett-h-clip)">
+              <polygon points="82,42 148,42 114,134 54,134" fill="#FFFFFF" opacity="0.24"/>
+              <polygon points="212,42 266,42 266,134 176,134" fill="#6F8C9F" opacity="0.22"/>
+              <path d="M54 116 Q160 126 266 112 L266 136 L54 136 Z" fill="#6A889B" opacity="0.26"/>
+            </g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="#1F2E3D" stroke-width="3.5"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#F4FBFF" stroke-width="1.7" opacity="0.75"/>
+            <path d="M32 48 L124 45 L108 50 L44 52 Z" fill="url(#ov-val_jett-h-wind)"/>
+            <path d="M16 68 L62 68 L54 73 L24 73 Z" fill="url(#ov-val_jett-h-wind)"/>
+            <path d="M14 86 L48 86 C56 86 58 77 49 75 C42 73 39 79 44 82" stroke="#EFF8FD" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M28 60 L48 60 C55 60 56 53 49 52 C44 51 42 55 45 57" stroke="#E5F4FC" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M12 96 L56 96 L48 101 L20 101 Z" fill="url(#ov-val_jett-h-wind)"/>
+            <path d="M24 114 L78 113 L66 119 L34 120 Z" fill="url(#ov-val_jett-h-wind)"/>
+            <path d="M38 126 L92 126 L80 130 L46 130 Z" fill="#D4EAF6" opacity="0.8"/>
+            <path d="M276 52 L292 48 L280 56 Z" fill="#E6F4FC"/>
+            <path d="M284 108 L298 105 L287 112 Z" fill="#C9E2F0"/>
+            <circle cx="294" cy="94" r="2.2" fill="#E8F6FD"/>
+            <circle cx="278" cy="134" r="2" fill="#B5D3E4"/>
+            <circle cx="288" cy="126" r="1.5" fill="#E8F6FD"/>
+          </g>
+          <path class="wp-chev-down" d="M87 77 L76 88 L87 99" stroke="#263D52" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-text-wrap" x="160" y="88" text-anchor="middle" dominant-baseline="central" font-size="40" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"><tspan class="wp-num" fill="#34526E" font-size="40" font-weight="800" letter-spacing="-0.02em" dominant-baseline="central">00</tspan><tspan class="wp-goal hidden" fill="#4C6B86" font-size="20" font-weight="700" opacity="0.82" dominant-baseline="central" alignment-baseline="central"></tspan></text>
+          <path class="wp-chev-up" d="M233 77 L244 88 L233 99" stroke="#263D52" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_phoenix" class="win-pill-svg win-val-vert hidden" viewBox="0 0 176 320" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_phoenix-v-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_phoenix-v-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#49151C"/><stop offset="52%" stop-color="#2E0C12"/><stop offset="100%" stop-color="#1E070B"/>
+            </linearGradient>
+            <radialGradient id="ov-val_phoenix-v-glow" cx="58" cy="88" r="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF7A24" stop-opacity="0.42"/><stop offset="58%" stop-color="#B82B1D" stop-opacity="0.14"/><stop offset="100%" stop-color="#2B0B11" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ov-val_phoenix-v-stroke" x1="54" y1="88" x2="266" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF892B"/><stop offset="42%" stop-color="#9C2926"/><stop offset="100%" stop-color="#6E1C22"/>
+            </linearGradient>
+            <linearGradient id="ov-val_phoenix-v-fouter" x1="22" y1="148" x2="152" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#C42516"/><stop offset="48%" stop-color="#ED4A1B"/><stop offset="100%" stop-color="#FA7E1E"/>
+            </linearGradient>
+            <linearGradient id="ov-val_phoenix-v-fmid" x1="30" y1="142" x2="132" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F55E1C"/><stop offset="55%" stop-color="#FF9724"/><stop offset="100%" stop-color="#FFD24A"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(0, 320) rotate(-90)"><g>
+            <path d="M42 74 C36 40 62 16 108 15 C132 14 152 22 166 26 C144 25 130 30 120 38 C138 33 154 35 166 42 C132 42 96 42 74 58 C60 68 54 78 54 88 C54 108 68 126 96 134 C120 140 146 140 164 136 C146 149 118 156 88 153 C52 148 28 120 30 84 C24 96 22 112 32 130 C16 112 16 76 34 50 C28 60 28 72 36 80 C32 52 46 28 76 18 C58 32 48 50 42 74 Z" fill="url(#ov-val_phoenix-v-fouter)"/>
+            <path d="M62 28 C78 11 108 7 136 16 C114 15 98 20 88 29 C112 20 136 20 156 29 C132 26 112 30 96 38 Z" fill="#FF6B1E"/>
+            <path d="M34 122 C44 146 76 160 112 156 C86 153 64 142 52 126 Z" fill="#E84118"/>
+            <path d="M26 60 C20 42 30 24 46 18 C36 30 34 45 40 58 Z" fill="#FA6F1D"/>
+            <path d="M116 144 C132 146 148 142 160 135 C146 148 128 152 110 149 Z" fill="#F2561B"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_phoenix-v-bg)"/>
+            <g clip-path="url(#ov-val_phoenix-v-clip)"><rect x="54" y="42" width="212" height="92" fill="url(#ov-val_phoenix-v-glow)"/></g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="url(#ov-val_phoenix-v-stroke)" stroke-width="3.6"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#C23A2B" stroke-width="1.3" opacity="0.45"/>
+            <path d="M52 54 C42 66 38 82 40 98 C42 118 56 136 84 144 C104 149 124 147 142 141 C116 143 92 138 74 126 C58 115 52 102 52 88 C52 72 60 56 78 46 C96 36 120 33 144 36 C122 25 94 24 72 34 C56 41 44 54 38 70 C36 56 42 42 52 34 C34 46 26 68 30 92 C32 106 38 118 46 126 C38 108 38 88 46 70 C47 64 49 58 52 54 Z" fill="url(#ov-val_phoenix-v-fmid)"/>
+            <path d="M46 66 C39 82 41 102 50 116 C60 130 78 139 102 141 C80 135 64 124 56 110 C48 96 48 80 56 64 C64 49 82 39 108 36 C82 35 60 44 46 66 Z" fill="#FFD64E" opacity="0.92"/>
+            <path d="M48 86 C47 100 54 114 66 124 C56 112 52 99 54 86 C56 72 66 58 82 50 C62 56 50 70 48 86 Z" fill="#FFF29C" opacity="0.88"/>
+            <circle cx="32" cy="40" r="2.6" fill="#FF9D2E"/>
+            <circle cx="22" cy="68" r="2" fill="#FFD859"/>
+            <circle cx="24" cy="118" r="2.8" fill="#FF6422"/>
+            <circle cx="44" cy="146" r="2.2" fill="#FFD859"/>
+            <circle cx="144" cy="18" r="2.2" fill="#FF892B"/>
+            <circle cx="132" cy="154" r="1.9" fill="#FF6E24"/>
+            <circle cx="54" cy="24" r="1.8" fill="#FFF08A"/>
+          </g></g>
+          <path class="wp-chev-up" d="M77 87 L88 76 L99 87" stroke="#E47245" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="88" y="160" text-anchor="middle" dominant-baseline="central" fill="#FA9B50" font-size="38" font-weight="800" letter-spacing="-0.02em" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">00</text>
+          <text class="wp-goal hidden" x="88" y="182" text-anchor="middle" dominant-baseline="central" fill="#DB7B4C" opacity="0.82" font-size="15" font-weight="700" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M77 233 L88 244 L99 233" stroke="#E47245" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_phoenix-h" class="win-pill-svg win-val-horiz hidden" viewBox="0 0 320 176" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_phoenix-h-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_phoenix-h-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#49151C"/><stop offset="52%" stop-color="#2E0C12"/><stop offset="100%" stop-color="#1E070B"/>
+            </linearGradient>
+            <radialGradient id="ov-val_phoenix-h-glow" cx="58" cy="88" r="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF7A24" stop-opacity="0.42"/><stop offset="58%" stop-color="#B82B1D" stop-opacity="0.14"/><stop offset="100%" stop-color="#2B0B11" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ov-val_phoenix-h-stroke" x1="54" y1="88" x2="266" y2="88" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FF892B"/><stop offset="42%" stop-color="#9C2926"/><stop offset="100%" stop-color="#6E1C22"/>
+            </linearGradient>
+            <linearGradient id="ov-val_phoenix-h-fouter" x1="22" y1="148" x2="152" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#C42516"/><stop offset="48%" stop-color="#ED4A1B"/><stop offset="100%" stop-color="#FA7E1E"/>
+            </linearGradient>
+            <linearGradient id="ov-val_phoenix-h-fmid" x1="30" y1="142" x2="132" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F55E1C"/><stop offset="55%" stop-color="#FF9724"/><stop offset="100%" stop-color="#FFD24A"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <path d="M42 74 C36 40 62 16 108 15 C132 14 152 22 166 26 C144 25 130 30 120 38 C138 33 154 35 166 42 C132 42 96 42 74 58 C60 68 54 78 54 88 C54 108 68 126 96 134 C120 140 146 140 164 136 C146 149 118 156 88 153 C52 148 28 120 30 84 C24 96 22 112 32 130 C16 112 16 76 34 50 C28 60 28 72 36 80 C32 52 46 28 76 18 C58 32 48 50 42 74 Z" fill="url(#ov-val_phoenix-h-fouter)"/>
+            <path d="M62 28 C78 11 108 7 136 16 C114 15 98 20 88 29 C112 20 136 20 156 29 C132 26 112 30 96 38 Z" fill="#FF6B1E"/>
+            <path d="M34 122 C44 146 76 160 112 156 C86 153 64 142 52 126 Z" fill="#E84118"/>
+            <path d="M26 60 C20 42 30 24 46 18 C36 30 34 45 40 58 Z" fill="#FA6F1D"/>
+            <path d="M116 144 C132 146 148 142 160 135 C146 148 128 152 110 149 Z" fill="#F2561B"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_phoenix-h-bg)"/>
+            <g clip-path="url(#ov-val_phoenix-h-clip)"><rect x="54" y="42" width="212" height="92" fill="url(#ov-val_phoenix-h-glow)"/></g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="url(#ov-val_phoenix-h-stroke)" stroke-width="3.6"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#C23A2B" stroke-width="1.3" opacity="0.45"/>
+            <path d="M52 54 C42 66 38 82 40 98 C42 118 56 136 84 144 C104 149 124 147 142 141 C116 143 92 138 74 126 C58 115 52 102 52 88 C52 72 60 56 78 46 C96 36 120 33 144 36 C122 25 94 24 72 34 C56 41 44 54 38 70 C36 56 42 42 52 34 C34 46 26 68 30 92 C32 106 38 118 46 126 C38 108 38 88 46 70 C47 64 49 58 52 54 Z" fill="url(#ov-val_phoenix-h-fmid)"/>
+            <path d="M46 66 C39 82 41 102 50 116 C60 130 78 139 102 141 C80 135 64 124 56 110 C48 96 48 80 56 64 C64 49 82 39 108 36 C82 35 60 44 46 66 Z" fill="#FFD64E" opacity="0.92"/>
+            <path d="M48 86 C47 100 54 114 66 124 C56 112 52 99 54 86 C56 72 66 58 82 50 C62 56 50 70 48 86 Z" fill="#FFF29C" opacity="0.88"/>
+            <circle cx="32" cy="40" r="2.6" fill="#FF9D2E"/>
+            <circle cx="22" cy="68" r="2" fill="#FFD859"/>
+            <circle cx="24" cy="118" r="2.8" fill="#FF6422"/>
+            <circle cx="44" cy="146" r="2.2" fill="#FFD859"/>
+            <circle cx="144" cy="18" r="2.2" fill="#FF892B"/>
+            <circle cx="132" cy="154" r="1.9" fill="#FF6E24"/>
+            <circle cx="54" cy="24" r="1.8" fill="#FFF08A"/>
+          </g>
+          <path class="wp-chev-down" d="M87 77 L76 88 L87 99" stroke="#E47245" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-text-wrap" x="160" y="88" text-anchor="middle" dominant-baseline="central" font-size="40" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"><tspan class="wp-num" fill="#FA9B50" font-size="40" font-weight="800" letter-spacing="-0.02em" dominant-baseline="central">00</tspan><tspan class="wp-goal hidden" fill="#DB7B4C" font-size="20" font-weight="700" opacity="0.82" dominant-baseline="central" alignment-baseline="central"></tspan></text>
+          <path class="wp-chev-up" d="M233 77 L244 88 L233 99" stroke="#E47245" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_sage" class="win-pill-svg win-val-vert hidden" viewBox="0 0 176 320" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_sage-v-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_sage-v-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B7EBDA"/><stop offset="52%" stop-color="#84CCB7"/><stop offset="100%" stop-color="#56A592"/>
+            </linearGradient>
+            <linearGradient id="ov-val_sage-v-cryst1" x1="128" y1="22" x2="282" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E6FFF7"/><stop offset="48%" stop-color="#89DFC8"/><stop offset="100%" stop-color="#409683"/>
+            </linearGradient>
+            <linearGradient id="ov-val_sage-v-cryst2" x1="42" y1="74" x2="210" y2="152" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D6FCF0"/><stop offset="52%" stop-color="#7AD4BC"/><stop offset="100%" stop-color="#3B8E7C"/>
+            </linearGradient>
+            <radialGradient id="ov-val_sage-v-orb" cx="35%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#F5FFFC"/><stop offset="48%" stop-color="#8FE6CE"/><stop offset="100%" stop-color="#3B9380"/>
+            </radialGradient>
+          </defs>
+          <g transform="translate(176, 0) rotate(90)"><g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_sage-v-bg)"/>
+            <g clip-path="url(#ov-val_sage-v-clip)">
+              <polygon points="54,42 138,42 96,134 54,134" fill="#E6FFF7" opacity="0.26"/>
+              <polygon points="154,42 222,42 192,134 128,134" fill="#C9FAEA" opacity="0.16"/>
+              <polygon points="212,42 266,42 266,134 184,134" fill="#3B8978" opacity="0.22"/>
+              <path d="M54 118 Q160 128 266 116 L266 136 L54 136 Z" fill="#327A6C" opacity="0.24"/>
+            </g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="#2E6B60" stroke-width="3.2"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#E4FFF6" stroke-width="1.6" opacity="0.72"/>
+            <path d="M128 42 L176 28 L224 23 L266 42 L281 74 L274 112 L250 130 L262 104 L265 76 L252 50 L216 38 L170 40 Z" fill="url(#ov-val_sage-v-cryst1)" stroke="#265A50" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="176,28 224,23 216,38 170,40" fill="#EAFFF8" opacity="0.88"/>
+            <polygon points="224,23 266,42 252,50 216,38" fill="#A2EBD5" opacity="0.82"/>
+            <polygon points="266,42 281,74 265,76 252,50" fill="#DDFEF3" opacity="0.78"/>
+            <polygon points="281,74 274,112 262,104 265,76" fill="#4BA893" opacity="0.85"/>
+            <path d="M196 134 L146 148 L96 153 L54 134 L39 102 L46 64 L70 46 L58 72 L55 100 L68 126 L104 138 L152 136 Z" fill="url(#ov-val_sage-v-cryst2)" stroke="#265A50" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="146,148 96,153 104,138 152,136" fill="#DDFEF3" opacity="0.85"/>
+            <polygon points="96,153 54,134 68,126 104,138" fill="#7CD5BD" opacity="0.82"/>
+            <polygon points="54,134 39,102 55,100 68,126" fill="#C7FAEA" opacity="0.8"/>
+            <polygon points="39,102 46,64 58,72 55,100" fill="#469F8B" opacity="0.85"/>
+            <circle cx="118" cy="22" r="9.5" fill="url(#ov-val_sage-v-orb)" stroke="#2B675C" stroke-width="1.2"/>
+            <circle cx="114.5" cy="18.5" r="2.8" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="92" cy="30" r="4.5" fill="url(#ov-val_sage-v-orb)" stroke="#2B675C" stroke-width="1"/>
+            <circle cx="90.5" cy="28.5" r="1.4" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="202" cy="154" r="10" fill="url(#ov-val_sage-v-orb)" stroke="#2B675C" stroke-width="1.2"/>
+            <circle cx="198.5" cy="150.5" r="3" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="228" cy="147" r="4.8" fill="url(#ov-val_sage-v-orb)" stroke="#2B675C" stroke-width="1"/>
+            <circle cx="226.5" cy="145.5" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="34" cy="56" r="4.2" fill="url(#ov-val_sage-v-orb)" stroke="#2B675C" stroke-width="0.9"/>
+            <circle cx="286" cy="118" r="4.2" fill="url(#ov-val_sage-v-orb)" stroke="#2B675C" stroke-width="0.9"/>
+          </g></g>
+          <path class="wp-chev-up" d="M77 87 L88 76 L99 87" stroke="#215249" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="88" y="160" text-anchor="middle" dominant-baseline="central" fill="#1F4F46" font-size="38" font-weight="800" letter-spacing="-0.02em" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">00</text>
+          <text class="wp-goal hidden" x="88" y="182" text-anchor="middle" dominant-baseline="central" fill="#2D665B" opacity="0.82" font-size="15" font-weight="700" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M77 233 L88 244 L99 233" stroke="#215249" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_sage-h" class="win-pill-svg win-val-horiz hidden" viewBox="0 0 320 176" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_sage-h-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_sage-h-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B7EBDA"/><stop offset="52%" stop-color="#84CCB7"/><stop offset="100%" stop-color="#56A592"/>
+            </linearGradient>
+            <linearGradient id="ov-val_sage-h-cryst1" x1="128" y1="22" x2="282" y2="112" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E6FFF7"/><stop offset="48%" stop-color="#89DFC8"/><stop offset="100%" stop-color="#409683"/>
+            </linearGradient>
+            <linearGradient id="ov-val_sage-h-cryst2" x1="42" y1="74" x2="210" y2="152" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D6FCF0"/><stop offset="52%" stop-color="#7AD4BC"/><stop offset="100%" stop-color="#3B8E7C"/>
+            </linearGradient>
+            <radialGradient id="ov-val_sage-h-orb" cx="35%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#F5FFFC"/><stop offset="48%" stop-color="#8FE6CE"/><stop offset="100%" stop-color="#3B9380"/>
+            </radialGradient>
+          </defs>
+          <g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_sage-h-bg)"/>
+            <g clip-path="url(#ov-val_sage-h-clip)">
+              <polygon points="54,42 138,42 96,134 54,134" fill="#E6FFF7" opacity="0.26"/>
+              <polygon points="154,42 222,42 192,134 128,134" fill="#C9FAEA" opacity="0.16"/>
+              <polygon points="212,42 266,42 266,134 184,134" fill="#3B8978" opacity="0.22"/>
+              <path d="M54 118 Q160 128 266 116 L266 136 L54 136 Z" fill="#327A6C" opacity="0.24"/>
+            </g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="#2E6B60" stroke-width="3.2"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#E4FFF6" stroke-width="1.6" opacity="0.72"/>
+            <path d="M128 42 L176 28 L224 23 L266 42 L281 74 L274 112 L250 130 L262 104 L265 76 L252 50 L216 38 L170 40 Z" fill="url(#ov-val_sage-h-cryst1)" stroke="#265A50" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="176,28 224,23 216,38 170,40" fill="#EAFFF8" opacity="0.88"/>
+            <polygon points="224,23 266,42 252,50 216,38" fill="#A2EBD5" opacity="0.82"/>
+            <polygon points="266,42 281,74 265,76 252,50" fill="#DDFEF3" opacity="0.78"/>
+            <polygon points="281,74 274,112 262,104 265,76" fill="#4BA893" opacity="0.85"/>
+            <path d="M196 134 L146 148 L96 153 L54 134 L39 102 L46 64 L70 46 L58 72 L55 100 L68 126 L104 138 L152 136 Z" fill="url(#ov-val_sage-h-cryst2)" stroke="#265A50" stroke-width="1.8" stroke-linejoin="round"/>
+            <polygon points="146,148 96,153 104,138 152,136" fill="#DDFEF3" opacity="0.85"/>
+            <polygon points="96,153 54,134 68,126 104,138" fill="#7CD5BD" opacity="0.82"/>
+            <polygon points="54,134 39,102 55,100 68,126" fill="#C7FAEA" opacity="0.8"/>
+            <polygon points="39,102 46,64 58,72 55,100" fill="#469F8B" opacity="0.85"/>
+            <circle cx="118" cy="22" r="9.5" fill="url(#ov-val_sage-h-orb)" stroke="#2B675C" stroke-width="1.2"/>
+            <circle cx="114.5" cy="18.5" r="2.8" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="92" cy="30" r="4.5" fill="url(#ov-val_sage-h-orb)" stroke="#2B675C" stroke-width="1"/>
+            <circle cx="90.5" cy="28.5" r="1.4" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="202" cy="154" r="10" fill="url(#ov-val_sage-h-orb)" stroke="#2B675C" stroke-width="1.2"/>
+            <circle cx="198.5" cy="150.5" r="3" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="228" cy="147" r="4.8" fill="url(#ov-val_sage-h-orb)" stroke="#2B675C" stroke-width="1"/>
+            <circle cx="226.5" cy="145.5" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="34" cy="56" r="4.2" fill="url(#ov-val_sage-h-orb)" stroke="#2B675C" stroke-width="0.9"/>
+            <circle cx="286" cy="118" r="4.2" fill="url(#ov-val_sage-h-orb)" stroke="#2B675C" stroke-width="0.9"/>
+          </g>
+          <path class="wp-chev-down" d="M87 77 L76 88 L87 99" stroke="#215249" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-text-wrap" x="160" y="88" text-anchor="middle" dominant-baseline="central" font-size="40" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"><tspan class="wp-num" fill="#1F4F46" font-size="40" font-weight="800" letter-spacing="-0.02em" dominant-baseline="central">00</tspan><tspan class="wp-goal hidden" fill="#2D665B" font-size="20" font-weight="700" opacity="0.82" dominant-baseline="central" alignment-baseline="central"></tspan></text>
+          <path class="wp-chev-up" d="M233 77 L244 88 L233 99" stroke="#215249" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_reyna" class="win-pill-svg win-val-vert hidden" viewBox="0 0 176 320" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_reyna-v-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_reyna-v-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#33124A"/><stop offset="52%" stop-color="#200A30"/><stop offset="100%" stop-color="#14061E"/>
+            </linearGradient>
+            <radialGradient id="ov-val_reyna-v-glow" cx="160" cy="88" r="106" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#AE32E6" stop-opacity="0.28"/><stop offset="70%" stop-color="#521075" stop-opacity="0.1"/><stop offset="100%" stop-color="#14061E" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ov-val_reyna-v-thorn" x1="28" y1="24" x2="292" y2="152" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D73CF2"/><stop offset="50%" stop-color="#941AC4"/><stop offset="100%" stop-color="#C832EB"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(176, 0) rotate(90)"><g>
+            <g stroke="#12041A" stroke-width="3.2" stroke-linejoin="round">
+              <rect x="47" y="35" width="226" height="106" rx="53" fill="#460963"/>
+              <path d="M62 42 C42 34 28 24 18 18 C36 22 52 26 70 36 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M78 36 C86 20 100 12 114 8 C104 20 100 28 102 36 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M126 35 C144 18 168 12 192 14 C172 20 158 26 150 36 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M188 36 C210 22 232 18 256 16 C238 26 224 32 214 38 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M242 40 C264 30 284 26 300 24 C284 38 272 48 262 56 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M268 62 C286 68 298 78 306 90 C292 88 280 86 270 86 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M270 98 C286 112 296 126 302 140 C284 130 272 122 262 114 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M256 128 C258 144 252 156 244 166 C242 152 236 142 226 136 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M214 140 C196 154 176 160 154 162 C172 152 184 146 192 138 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M150 140 C130 154 106 158 84 156 C104 148 118 144 128 138 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M92 138 C68 148 46 152 28 154 C46 140 58 132 68 124 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M52 118 C34 114 20 104 14 92 C28 94 40 94 50 94 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+              <path d="M50 82 C34 70 24 56 18 42 C36 52 48 60 56 68 Z" fill="url(#ov-val_reyna-v-thorn)"/>
+            </g>
+            <path d="M24 22 C40 26 54 30 66 37 M108 13 C101 21 98 28 100 35 M184 16 C167 21 156 26 149 35 M249 19 C234 26 223 31 214 37 M294 28 C280 39 270 47 262 54 M299 88 C288 85 278 84 270 84 M296 134 C282 126 271 119 263 113 M244 159 C241 148 235 141 227 136 M161 159 C175 151 185 145 192 138 M92 153 C108 147 119 143 128 138 M35 150 C49 139 59 131 68 124 M20 94 C31 95 41 95 49 95 M24 47 C37 55 47 61 54 68" stroke="#F580FF" stroke-width="1.9" stroke-linecap="round" opacity="0.9"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_reyna-v-bg)"/>
+            <g clip-path="url(#ov-val_reyna-v-clip)"><rect x="54" y="42" width="212" height="92" fill="url(#ov-val_reyna-v-glow)"/></g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="#13041C" stroke-width="4.4"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#C242EE" stroke-width="2.2" opacity="0.92"/>
+          </g></g>
+          <path class="wp-chev-up" d="M77 87 L88 76 L99 87" stroke="#A652DE" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="88" y="160" text-anchor="middle" dominant-baseline="central" fill="#CF63FA" font-size="38" font-weight="800" letter-spacing="-0.02em" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">00</text>
+          <text class="wp-goal hidden" x="88" y="182" text-anchor="middle" dominant-baseline="central" fill="#A659CE" opacity="0.82" font-size="15" font-weight="700" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M77 233 L88 244 L99 233" stroke="#A652DE" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_reyna-h" class="win-pill-svg win-val-horiz hidden" viewBox="0 0 320 176" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_reyna-h-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_reyna-h-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#33124A"/><stop offset="52%" stop-color="#200A30"/><stop offset="100%" stop-color="#14061E"/>
+            </linearGradient>
+            <radialGradient id="ov-val_reyna-h-glow" cx="160" cy="88" r="106" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#AE32E6" stop-opacity="0.28"/><stop offset="70%" stop-color="#521075" stop-opacity="0.1"/><stop offset="100%" stop-color="#14061E" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ov-val_reyna-h-thorn" x1="28" y1="24" x2="292" y2="152" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#D73CF2"/><stop offset="50%" stop-color="#941AC4"/><stop offset="100%" stop-color="#C832EB"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <g stroke="#12041A" stroke-width="3.2" stroke-linejoin="round">
+              <rect x="47" y="35" width="226" height="106" rx="53" fill="#460963"/>
+              <path d="M62 42 C42 34 28 24 18 18 C36 22 52 26 70 36 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M78 36 C86 20 100 12 114 8 C104 20 100 28 102 36 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M126 35 C144 18 168 12 192 14 C172 20 158 26 150 36 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M188 36 C210 22 232 18 256 16 C238 26 224 32 214 38 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M242 40 C264 30 284 26 300 24 C284 38 272 48 262 56 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M268 62 C286 68 298 78 306 90 C292 88 280 86 270 86 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M270 98 C286 112 296 126 302 140 C284 130 272 122 262 114 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M256 128 C258 144 252 156 244 166 C242 152 236 142 226 136 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M214 140 C196 154 176 160 154 162 C172 152 184 146 192 138 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M150 140 C130 154 106 158 84 156 C104 148 118 144 128 138 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M92 138 C68 148 46 152 28 154 C46 140 58 132 68 124 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M52 118 C34 114 20 104 14 92 C28 94 40 94 50 94 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+              <path d="M50 82 C34 70 24 56 18 42 C36 52 48 60 56 68 Z" fill="url(#ov-val_reyna-h-thorn)"/>
+            </g>
+            <path d="M24 22 C40 26 54 30 66 37 M108 13 C101 21 98 28 100 35 M184 16 C167 21 156 26 149 35 M249 19 C234 26 223 31 214 37 M294 28 C280 39 270 47 262 54 M299 88 C288 85 278 84 270 84 M296 134 C282 126 271 119 263 113 M244 159 C241 148 235 141 227 136 M161 159 C175 151 185 145 192 138 M92 153 C108 147 119 143 128 138 M35 150 C49 139 59 131 68 124 M20 94 C31 95 41 95 49 95 M24 47 C37 55 47 61 54 68" stroke="#F580FF" stroke-width="1.9" stroke-linecap="round" opacity="0.9"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_reyna-h-bg)"/>
+            <g clip-path="url(#ov-val_reyna-h-clip)"><rect x="54" y="42" width="212" height="92" fill="url(#ov-val_reyna-h-glow)"/></g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="#13041C" stroke-width="4.4"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#C242EE" stroke-width="2.2" opacity="0.92"/>
+          </g>
+          <path class="wp-chev-down" d="M87 77 L76 88 L87 99" stroke="#A652DE" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-text-wrap" x="160" y="88" text-anchor="middle" dominant-baseline="central" font-size="40" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"><tspan class="wp-num" fill="#CF63FA" font-size="40" font-weight="800" letter-spacing="-0.02em" dominant-baseline="central">00</tspan><tspan class="wp-goal hidden" fill="#A659CE" font-size="20" font-weight="700" opacity="0.82" dominant-baseline="central" alignment-baseline="central"></tspan></text>
+          <path class="wp-chev-up" d="M233 77 L244 88 L233 99" stroke="#A652DE" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_clove" class="win-pill-svg win-val-vert hidden" viewBox="0 0 176 320" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_clove-v-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_clove-v-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#39406C"/><stop offset="50%" stop-color="#4E3D70"/><stop offset="100%" stop-color="#653C6E"/>
+            </linearGradient>
+            <linearGradient id="ov-val_clove-v-rim" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8DE4E3"/><stop offset="50%" stop-color="#F5A6D7"/><stop offset="100%" stop-color="#C8A0EE"/>
+            </linearGradient>
+            <linearGradient id="ov-val_clove-v-pink" x1="20" y1="30" x2="298" y2="146" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F596CF"/><stop offset="50%" stop-color="#C996EC"/><stop offset="100%" stop-color="#F6A2D5"/>
+            </linearGradient>
+            <linearGradient id="ov-val_clove-v-aqua" x1="28" y1="140" x2="294" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7AD8D9"/><stop offset="55%" stop-color="#B895EC"/><stop offset="100%" stop-color="#8AE2E1"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(176, 0) rotate(90)"><g>
+            <path d="M46 58 C24 52 18 76 26 96 C18 118 34 142 64 142 C82 154 114 156 138 144 C162 154 196 154 220 142 C252 148 286 134 292 108 C302 86 294 56 268 46 C252 26 218 22 192 34 C166 22 128 24 106 38 C76 28 46 38 46 58 Z" fill="url(#ov-val_clove-v-aqua)" opacity="0.52"/>
+            <path d="M54 44 C32 42 22 64 34 84 C20 100 28 128 54 134 C66 148 96 152 120 140 C142 152 182 150 206 138 C236 146 270 138 282 114 C296 96 290 68 268 58 C264 34 234 24 206 36 C180 24 144 26 122 40 C92 26 62 30 54 44 Z" fill="url(#ov-val_clove-v-pink)" opacity="0.56"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_clove-v-bg)"/>
+            <g clip-path="url(#ov-val_clove-v-clip)">
+              <circle cx="68" cy="118" r="44" fill="#7CDADA" opacity="0.16"/>
+              <circle cx="250" cy="58" r="46" fill="#F596CF" opacity="0.18"/>
+              <circle cx="110" cy="54" r="1.4" fill="#FFFFFF" opacity="0.7"/>
+              <circle cx="212" cy="122" r="1.4" fill="#FFE0F5" opacity="0.7"/>
+              <circle cx="192" cy="54" r="1.2" fill="#B6F4F3" opacity="0.65"/>
+            </g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="url(#ov-val_clove-v-rim)" stroke-width="2.6" opacity="0.85"/>
+            <path d="M44 106 C30 92 34 62 56 48 C74 36 96 36 112 42" stroke="#FFD6F0" stroke-width="3.4" stroke-linecap="round" opacity="0.72"/>
+            <path d="M178 36 C204 28 242 32 262 50 C282 68 284 98 268 118" stroke="#B5F2F0" stroke-width="3.2" stroke-linecap="round" opacity="0.68"/>
+            <path d="M254 128 C232 144 196 146 170 138 M130 142 C100 150 66 142 48 122" stroke="#F7B2DF" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+            <g transform="translate(106, 25) rotate(-18) scale(1.22)">
+              <path d="M0 0 C-7 -9 -14 -5 -10 2 C-13 6 -6 10 0 3 Z" fill="#F8B6E0"/>
+              <path d="M0 0 C7 -9 14 -5 10 2 C13 6 6 10 0 3 Z" fill="#D5B8F8"/>
+              <ellipse cx="0" cy="1.5" rx="1.1" ry="4" fill="#FFFFFF"/>
+            </g>
+            <g transform="translate(248, 33) rotate(22) scale(1.22)">
+              <path d="M0 0 C-7 -9 -14 -5 -10 2 C-13 6 -6 10 0 3 Z" fill="#9EEBE9"/>
+              <path d="M0 0 C7 -9 14 -5 10 2 C13 6 6 10 0 3 Z" fill="#F5B4DF"/>
+              <ellipse cx="0" cy="1.5" rx="1.1" ry="4" fill="#FFFFFF"/>
+            </g>
+            <g transform="translate(164, 152) rotate(-10) scale(1.12)">
+              <path d="M0 0 C-7 -9 -14 -5 -10 2 C-13 6 -6 10 0 3 Z" fill="#C9AEF6"/>
+              <path d="M0 0 C7 -9 14 -5 10 2 C13 6 6 10 0 3 Z" fill="#FAD2EE"/>
+              <ellipse cx="0" cy="1.5" rx="1.1" ry="4" fill="#FFFFFF"/>
+            </g>
+            <path d="M40 42 Q41 48 47 49 Q41 50 40 56 Q39 50 33 49 Q39 48 40 42 Z" fill="#FFFFFF"/>
+            <path d="M278 52 Q279 57 284 58 Q279 59 278 64 Q277 59 272 58 Q277 57 278 52 Z" fill="#FFE2F6"/>
+            <path d="M222 148 Q223 152 227 153 Q223 154 222 158 Q221 154 217 153 Q221 152 222 148 Z" fill="#B8F5F3"/>
+            <path d="M136 22 Q137 26 141 27 Q137 28 136 32 Q135 28 131 27 Q135 26 136 22 Z" fill="#FFF0FA"/>
+            <circle cx="64" cy="146" r="2" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="288" cy="116" r="2.2" fill="#B8F5F3" opacity="0.88"/>
+            <circle cx="192" cy="22" r="1.8" fill="#FAD2EE" opacity="0.9"/>
+          </g></g>
+          <path class="wp-chev-up" d="M77 87 L88 76 L99 87" stroke="#F2B6DF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="88" y="160" text-anchor="middle" dominant-baseline="central" fill="#FAD2EE" font-size="38" font-weight="800" letter-spacing="-0.02em" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">00</text>
+          <text class="wp-goal hidden" x="88" y="182" text-anchor="middle" dominant-baseline="central" fill="#E4C8EC" opacity="0.82" font-size="15" font-weight="700" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M77 233 L88 244 L99 233" stroke="#F2B6DF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_clove-h" class="win-pill-svg win-val-horiz hidden" viewBox="0 0 320 176" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_clove-h-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_clove-h-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#39406C"/><stop offset="50%" stop-color="#4E3D70"/><stop offset="100%" stop-color="#653C6E"/>
+            </linearGradient>
+            <linearGradient id="ov-val_clove-h-rim" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8DE4E3"/><stop offset="50%" stop-color="#F5A6D7"/><stop offset="100%" stop-color="#C8A0EE"/>
+            </linearGradient>
+            <linearGradient id="ov-val_clove-h-pink" x1="20" y1="30" x2="298" y2="146" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F596CF"/><stop offset="50%" stop-color="#C996EC"/><stop offset="100%" stop-color="#F6A2D5"/>
+            </linearGradient>
+            <linearGradient id="ov-val_clove-h-aqua" x1="28" y1="140" x2="294" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7AD8D9"/><stop offset="55%" stop-color="#B895EC"/><stop offset="100%" stop-color="#8AE2E1"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <path d="M46 58 C24 52 18 76 26 96 C18 118 34 142 64 142 C82 154 114 156 138 144 C162 154 196 154 220 142 C252 148 286 134 292 108 C302 86 294 56 268 46 C252 26 218 22 192 34 C166 22 128 24 106 38 C76 28 46 38 46 58 Z" fill="url(#ov-val_clove-h-aqua)" opacity="0.52"/>
+            <path d="M54 44 C32 42 22 64 34 84 C20 100 28 128 54 134 C66 148 96 152 120 140 C142 152 182 150 206 138 C236 146 270 138 282 114 C296 96 290 68 268 58 C264 34 234 24 206 36 C180 24 144 26 122 40 C92 26 62 30 54 44 Z" fill="url(#ov-val_clove-h-pink)" opacity="0.56"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_clove-h-bg)"/>
+            <g clip-path="url(#ov-val_clove-h-clip)">
+              <circle cx="68" cy="118" r="44" fill="#7CDADA" opacity="0.16"/>
+              <circle cx="250" cy="58" r="46" fill="#F596CF" opacity="0.18"/>
+              <circle cx="110" cy="54" r="1.4" fill="#FFFFFF" opacity="0.7"/>
+              <circle cx="212" cy="122" r="1.4" fill="#FFE0F5" opacity="0.7"/>
+              <circle cx="192" cy="54" r="1.2" fill="#B6F4F3" opacity="0.65"/>
+            </g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="url(#ov-val_clove-h-rim)" stroke-width="2.6" opacity="0.85"/>
+            <path d="M44 106 C30 92 34 62 56 48 C74 36 96 36 112 42" stroke="#FFD6F0" stroke-width="3.4" stroke-linecap="round" opacity="0.72"/>
+            <path d="M178 36 C204 28 242 32 262 50 C282 68 284 98 268 118" stroke="#B5F2F0" stroke-width="3.2" stroke-linecap="round" opacity="0.68"/>
+            <path d="M254 128 C232 144 196 146 170 138 M130 142 C100 150 66 142 48 122" stroke="#F7B2DF" stroke-width="3.2" stroke-linecap="round" opacity="0.72"/>
+            <g transform="translate(106, 25) rotate(-18) scale(1.22)">
+              <path d="M0 0 C-7 -9 -14 -5 -10 2 C-13 6 -6 10 0 3 Z" fill="#F8B6E0"/>
+              <path d="M0 0 C7 -9 14 -5 10 2 C13 6 6 10 0 3 Z" fill="#D5B8F8"/>
+              <ellipse cx="0" cy="1.5" rx="1.1" ry="4" fill="#FFFFFF"/>
+            </g>
+            <g transform="translate(248, 33) rotate(22) scale(1.22)">
+              <path d="M0 0 C-7 -9 -14 -5 -10 2 C-13 6 -6 10 0 3 Z" fill="#9EEBE9"/>
+              <path d="M0 0 C7 -9 14 -5 10 2 C13 6 6 10 0 3 Z" fill="#F5B4DF"/>
+              <ellipse cx="0" cy="1.5" rx="1.1" ry="4" fill="#FFFFFF"/>
+            </g>
+            <g transform="translate(164, 152) rotate(-10) scale(1.12)">
+              <path d="M0 0 C-7 -9 -14 -5 -10 2 C-13 6 -6 10 0 3 Z" fill="#C9AEF6"/>
+              <path d="M0 0 C7 -9 14 -5 10 2 C13 6 6 10 0 3 Z" fill="#FAD2EE"/>
+              <ellipse cx="0" cy="1.5" rx="1.1" ry="4" fill="#FFFFFF"/>
+            </g>
+            <path d="M40 42 Q41 48 47 49 Q41 50 40 56 Q39 50 33 49 Q39 48 40 42 Z" fill="#FFFFFF"/>
+            <path d="M278 52 Q279 57 284 58 Q279 59 278 64 Q277 59 272 58 Q277 57 278 52 Z" fill="#FFE2F6"/>
+            <path d="M222 148 Q223 152 227 153 Q223 154 222 158 Q221 154 217 153 Q221 152 222 148 Z" fill="#B8F5F3"/>
+            <path d="M136 22 Q137 26 141 27 Q137 28 136 32 Q135 28 131 27 Q135 26 136 22 Z" fill="#FFF0FA"/>
+            <circle cx="64" cy="146" r="2" fill="#FFFFFF" opacity="0.9"/>
+            <circle cx="288" cy="116" r="2.2" fill="#B8F5F3" opacity="0.88"/>
+            <circle cx="192" cy="22" r="1.8" fill="#FAD2EE" opacity="0.9"/>
+          </g>
+          <path class="wp-chev-down" d="M87 77 L76 88 L87 99" stroke="#F2B6DF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-text-wrap" x="160" y="88" text-anchor="middle" dominant-baseline="central" font-size="40" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"><tspan class="wp-num" fill="#FAD2EE" font-size="40" font-weight="800" letter-spacing="-0.02em" dominant-baseline="central">00</tspan><tspan class="wp-goal hidden" fill="#E4C8EC" font-size="20" font-weight="700" opacity="0.82" dominant-baseline="central" alignment-baseline="central"></tspan></text>
+          <path class="wp-chev-up" d="M233 77 L244 88 L233 99" stroke="#F2B6DF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_omen" class="win-pill-svg win-val-vert hidden" viewBox="0 0 176 320" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_omen-v-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_omen-v-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#161B34"/><stop offset="52%" stop-color="#0E1123"/><stop offset="100%" stop-color="#080A16"/>
+            </linearGradient>
+            <radialGradient id="ov-val_omen-v-glow" cx="160" cy="88" r="102" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3D4E8C" stop-opacity="0.26"/><stop offset="72%" stop-color="#181F3D" stop-opacity="0.1"/><stop offset="100%" stop-color="#080A16" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ov-val_omen-v-smoke" x1="20" y1="24" x2="300" y2="152" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#262C4B"/><stop offset="50%" stop-color="#151930"/><stop offset="100%" stop-color="#232948"/>
+            </linearGradient>
+          </defs>
+          <g transform="translate(176, 0) rotate(90)"><g>
+            <path d="M42 52 C18 54 14 80 26 98 C16 118 32 146 66 146 C86 158 122 158 148 146 C174 158 212 156 236 142 C268 148 298 132 298 104 C308 82 296 52 270 44 C256 20 218 16 190 30 C162 16 124 20 100 34 C70 22 40 32 42 52 Z" fill="#090B16" opacity="0.94"/>
+            <path d="M50 44 C28 46 22 68 34 86 C22 104 32 132 58 138 C76 150 108 152 132 140 C158 152 194 150 218 138 C248 144 278 134 286 110 C298 92 290 64 268 54 C260 30 228 22 200 34 C174 22 138 24 114 38 C86 26 56 30 50 44 Z" fill="url(#ov-val_omen-v-smoke)" opacity="0.9"/>
+            <path d="M36 66 C44 46 68 34 94 36 C74 30 50 38 36 56 Z" fill="#262D4F" opacity="0.72"/>
+            <path d="M284 112 C274 134 246 144 220 140 C244 146 272 138 286 120 Z" fill="#262D4F" opacity="0.72"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_omen-v-bg)"/>
+            <g clip-path="url(#ov-val_omen-v-clip)"><rect x="54" y="42" width="212" height="92" fill="url(#ov-val_omen-v-glow)"/></g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="#2E3860" stroke-width="2.8"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#5265A8" stroke-width="1.2" opacity="0.45"/>
+            <path d="M34 104 C26 88 30 62 50 48 M188 30 C216 24 252 32 270 52 M282 94 C280 116 262 134 236 140 M122 146 C94 152 62 144 46 124" stroke="#465690" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+            <circle cx="38" cy="40" r="2" fill="#5B6FB3" opacity="0.65"/>
+            <circle cx="284" cy="46" r="1.8" fill="#5B6FB3" opacity="0.6"/>
+            <circle cx="276" cy="142" r="2.1" fill="#5B6FB3" opacity="0.62"/>
+            <circle cx="148" cy="22" r="1.6" fill="#6F84C7" opacity="0.58"/>
+          </g></g>
+          <path class="wp-chev-up" d="M77 87 L88 76 L99 87" stroke="#7085BC" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-num" x="88" y="160" text-anchor="middle" dominant-baseline="central" fill="#8DA4DC" font-size="38" font-weight="800" letter-spacing="-0.02em" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">00</text>
+          <text class="wp-goal hidden" x="88" y="182" text-anchor="middle" dominant-baseline="central" fill="#6E83B8" opacity="0.82" font-size="15" font-weight="700" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif">/ 10</text>
+          <path class="wp-chev-down" d="M77 233 L88 244 L99 233" stroke="#7085BC" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <svg id="win-pill-val_omen-h" class="win-pill-svg win-val-horiz hidden" viewBox="0 0 320 176" fill="none" aria-hidden="true">
+          <defs>
+            <clipPath id="ov-val_omen-h-clip"><rect x="54" y="42" width="212" height="92" rx="46"/></clipPath>
+            <linearGradient id="ov-val_omen-h-bg" x1="54" y1="42" x2="266" y2="134" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#161B34"/><stop offset="52%" stop-color="#0E1123"/><stop offset="100%" stop-color="#080A16"/>
+            </linearGradient>
+            <radialGradient id="ov-val_omen-h-glow" cx="160" cy="88" r="102" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3D4E8C" stop-opacity="0.26"/><stop offset="72%" stop-color="#181F3D" stop-opacity="0.1"/><stop offset="100%" stop-color="#080A16" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="ov-val_omen-h-smoke" x1="20" y1="24" x2="300" y2="152" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#262C4B"/><stop offset="50%" stop-color="#151930"/><stop offset="100%" stop-color="#232948"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <path d="M42 52 C18 54 14 80 26 98 C16 118 32 146 66 146 C86 158 122 158 148 146 C174 158 212 156 236 142 C268 148 298 132 298 104 C308 82 296 52 270 44 C256 20 218 16 190 30 C162 16 124 20 100 34 C70 22 40 32 42 52 Z" fill="#090B16" opacity="0.94"/>
+            <path d="M50 44 C28 46 22 68 34 86 C22 104 32 132 58 138 C76 150 108 152 132 140 C158 152 194 150 218 138 C248 144 278 134 286 110 C298 92 290 64 268 54 C260 30 228 22 200 34 C174 22 138 24 114 38 C86 26 56 30 50 44 Z" fill="url(#ov-val_omen-h-smoke)" opacity="0.9"/>
+            <path d="M36 66 C44 46 68 34 94 36 C74 30 50 38 36 56 Z" fill="#262D4F" opacity="0.72"/>
+            <path d="M284 112 C274 134 246 144 220 140 C244 146 272 138 286 120 Z" fill="#262D4F" opacity="0.72"/>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="url(#ov-val_omen-h-bg)"/>
+            <g clip-path="url(#ov-val_omen-h-clip)"><rect x="54" y="42" width="212" height="92" fill="url(#ov-val_omen-h-glow)"/></g>
+            <rect x="54" y="42" width="212" height="92" rx="46" fill="none" stroke="#2E3860" stroke-width="2.8"/>
+            <rect x="57" y="45" width="206" height="86" rx="43" fill="none" stroke="#5265A8" stroke-width="1.2" opacity="0.45"/>
+            <path d="M34 104 C26 88 30 62 50 48 M188 30 C216 24 252 32 270 52 M282 94 C280 116 262 134 236 140 M122 146 C94 152 62 144 46 124" stroke="#465690" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+            <circle cx="38" cy="40" r="2" fill="#5B6FB3" opacity="0.65"/>
+            <circle cx="284" cy="46" r="1.8" fill="#5B6FB3" opacity="0.6"/>
+            <circle cx="276" cy="142" r="2.1" fill="#5B6FB3" opacity="0.62"/>
+            <circle cx="148" cy="22" r="1.6" fill="#6F84C7" opacity="0.58"/>
+          </g>
+          <path class="wp-chev-down" d="M87 77 L76 88 L87 99" stroke="#7085BC" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text class="wp-text-wrap" x="160" y="88" text-anchor="middle" dominant-baseline="central" font-size="40" font-family="'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif"><tspan class="wp-num" fill="#8DA4DC" font-size="40" font-weight="800" letter-spacing="-0.02em" dominant-baseline="central">00</tspan><tspan class="wp-goal hidden" fill="#6E83B8" font-size="20" font-weight="700" opacity="0.82" dominant-baseline="central" alignment-baseline="central"></tspan></text>
+          <path class="wp-chev-up" d="M233 77 L244 88 L233 99" stroke="#7085BC" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
     </section>
 
@@ -2099,20 +2669,101 @@
                 <stop offset="50%" stop-color="rgba(180,192,208,0.22)"/>
                 <stop offset="100%" stop-color="rgba(255,255,255,0.36)"/>
               </linearGradient>
+              <linearGradient id="ov-gj-jwind-b" x1="20" y1="330" x2="296" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EBF8FF"/><stop offset="48%" stop-color="#8ED8FF"/><stop offset="100%" stop-color="#3DA4E0"/>
+              </linearGradient>
+              <linearGradient id="ov-gj-jbase-b" x1="36" y1="366" x2="284" y2="322" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7FD2FF"/><stop offset="50%" stop-color="#EFFAFF"/><stop offset="100%" stop-color="#7FD2FF"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-jglow-b" cx="160" cy="352" r="135" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9EE0FF" stop-opacity="0.42"/><stop offset="70%" stop-color="#3B9CE0" stop-opacity="0.12"/><stop offset="100%" stop-color="#3B9CE0" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ov-gj-pouter-b" x1="160" y1="372" x2="160" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D62C14"/><stop offset="48%" stop-color="#F56618"/><stop offset="100%" stop-color="#FFA526"/>
+              </linearGradient>
+              <linearGradient id="ov-gj-pinner-b" x1="160" y1="368" x2="160" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF299"/><stop offset="52%" stop-color="#FFBC33"/><stop offset="100%" stop-color="#FA6A19"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-pglow-b" cx="160" cy="348" r="142" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF8826" stop-opacity="0.44"/><stop offset="68%" stop-color="#CC2B14" stop-opacity="0.14"/><stop offset="100%" stop-color="#CC2B14" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ov-gj-srib-b" x1="20" y1="340" x2="296" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#5BE2B8"/><stop offset="45%" stop-color="#C8FFF0"/><stop offset="100%" stop-color="#33BA91"/>
+              </linearGradient>
+              <linearGradient id="ov-gj-sgem-b" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ECFFF9"/><stop offset="50%" stop-color="#75E8C6"/><stop offset="100%" stop-color="#2A8F72"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-sorb-b" cx="35%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#FFFFFF"/><stop offset="48%" stop-color="#8BF5D5"/><stop offset="100%" stop-color="#2AA682"/>
+              </radialGradient>
+              <radialGradient id="ov-gj-sglow-b" cx="160" cy="350" r="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6CEBC4" stop-opacity="0.38"/><stop offset="72%" stop-color="#2EA382" stop-opacity="0.10"/><stop offset="100%" stop-color="#2EA382" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ov-gj-rthorn-b" x1="26" y1="34" x2="294" y2="366" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D63AF2"/><stop offset="50%" stop-color="#8515B5"/><stop offset="100%" stop-color="#C42CE6"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-rglow-b" cx="160" cy="352" r="136" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#B832EB" stop-opacity="0.34"/><stop offset="72%" stop-color="#580C7E" stop-opacity="0.10"/><stop offset="100%" stop-color="#580C7E" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ov-gj-osmoke-b" x1="22" y1="26" x2="298" y2="370" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#283157"/><stop offset="48%" stop-color="#12162C"/><stop offset="100%" stop-color="#242C52"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-oglow-b" cx="160" cy="350" r="144" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2A3463" stop-opacity="0.52"/><stop offset="72%" stop-color="#0C0F20" stop-opacity="0.22"/><stop offset="100%" stop-color="#0C0F20" stop-opacity="0"/>
+              </radialGradient>
             </defs>
+            <g id="jar-theme-back-val_jett" class="hidden">
+              <ellipse cx="160" cy="356" rx="134" ry="26" fill="url(#ov-gj-jglow-b)"/>
+              <g class="jar-theme-collar">
+                <path d="M48 34 C96 14 224 14 274 36 C244 26 206 24 160 26 C114 24 76 28 48 34 Z" fill="#BCE9FF" opacity="0.72"/>
+                <path d="M250 26 C272 30 286 42 292 56 C278 46 266 40 254 38 Z" fill="#80D2FF" opacity="0.78"/>
+              </g>
+              <path d="M36 164 C96 130 218 118 286 88 C264 114 222 132 162 146 C106 158 64 168 36 184 Z" fill="#6FC7FA" opacity="0.28"/>
+              <path d="M34 274 C98 242 216 228 286 198 C258 226 208 246 148 262 C96 276 58 286 34 298 Z" fill="#8CD8FF" opacity="0.22"/>
+            </g>
+            <g id="jar-theme-back-val_phoenix" class="hidden">
+              <ellipse cx="160" cy="356" rx="138" ry="28" fill="url(#ov-gj-pglow-b)"/>
+              <g class="jar-theme-collar">
+                <path d="M204 34 C224 18 228 4 218 -4 C236 6 246 20 244 36 C256 26 268 24 276 30 C264 36 256 44 252 54 Z" fill="url(#ov-gj-pouter-b)"/>
+                <path d="M62 34 C50 20 56 8 68 2 C64 14 68 24 78 32 Z" fill="#F56618" opacity="0.88"/>
+              </g>
+              <path d="M36 278 C16 248 16 206 32 174 C24 210 28 242 40 264 Z" fill="#D93215" opacity="0.82"/>
+              <path d="M284 268 C306 234 304 186 286 152 C296 192 292 228 278 256 Z" fill="#D93215" opacity="0.82"/>
+            </g>
+            <g id="jar-theme-back-val_sage" class="hidden">
+              <ellipse cx="160" cy="356" rx="138" ry="28" fill="url(#ov-gj-sglow-b)"/>
+              <g class="jar-theme-collar">
+                <path d="M150 24 C206 10 268 18 286 42 C294 54 282 70 264 78 C274 62 274 48 258 38 C234 26 192 24 150 24 Z" fill="url(#ov-gj-srib-b)" opacity="0.84"/>
+              </g>
+              <path d="M36 144 C104 114 212 104 284 78 C258 106 202 126 138 140 C86 152 54 160 36 172 Z" fill="#5CE2BA" opacity="0.28"/>
+            </g>
+            <g id="jar-theme-back-val_reyna" class="hidden">
+              <ellipse cx="160" cy="356" rx="134" ry="26" fill="url(#ov-gj-rglow-b)"/>
+              <g class="jar-theme-collar">
+                <path d="M54 34 L42 18 L70 28 L96 14 L112 28 L156 16 L176 28 L224 14 L238 28 L276 18 L266 36 Z" fill="#470A63" stroke="#15041E" stroke-width="2.4" stroke-linejoin="round"/>
+              </g>
+            </g>
+            <g id="jar-theme-back-val_omen" class="hidden">
+              <ellipse cx="160" cy="356" rx="142" ry="28" fill="url(#ov-gj-oglow-b)"/>
+              <g class="jar-theme-collar">
+                <path d="M46 40 C38 16 86 6 160 8 C236 6 282 18 274 42 C264 26 218 20 160 22 C102 20 56 26 46 40 Z" fill="#0D1024" opacity="0.92"/>
+              </g>
+              <path d="M34 114 C12 146 12 216 26 268 C14 298 22 338 54 358 L42 330 C32 288 32 162 36 124 Z" fill="#10142A" opacity="0.88"/>
+              <path d="M286 114 C308 148 308 216 294 268 C306 298 298 338 266 358 L278 330 C288 288 288 162 284 124 Z" fill="#10142A" opacity="0.88"/>
+            </g>
             <g id="jar-back-wide">
-              <path d="M62 66 C62 82 36 92 36 122 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 122 C284 92 258 82 258 66 Z" fill="url(#jarGlassBackGrad)"/>
-              <rect x="60" y="34" width="200" height="36" rx="8" fill="url(#jarMouthGrad)"/>
-              <ellipse cx="160" cy="36" rx="102" ry="11.5" fill="rgba(12,14,18,0.42)" stroke="rgba(255,255,255,0.52)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              <path id="jar-back-body-wide" d="M62 66 C62 82 36 92 36 122 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 122 C284 92 258 82 258 66 Z" fill="url(#jarGlassBackGrad)"/>
+              <rect id="jar-back-neck-wide" x="60" y="34" width="200" height="36" rx="8" fill="url(#jarMouthGrad)"/>
+              <ellipse id="jar-back-rim-wide" cx="160" cy="36" rx="102" ry="11.5" fill="rgba(12,14,18,0.42)" stroke="rgba(255,255,255,0.52)" stroke-width="2" vector-effect="non-scaling-stroke"/>
               <ellipse cx="160" cy="36" rx="92" ry="7.8" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.22)" stroke-width="1" vector-effect="non-scaling-stroke"/>
-              <ellipse cx="160" cy="355" rx="94" ry="8" fill="rgba(255,255,255,0.10)"/>
+              <ellipse id="jar-back-base-wide" cx="160" cy="355" rx="94" ry="8" fill="rgba(255,255,255,0.10)"/>
             </g>
             <g id="jar-back-open" class="hidden">
-              <path d="M36 44 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 44 Z" fill="url(#jarGlassBackGrad)"/>
-              <rect x="34" y="34" width="252" height="24" rx="8" fill="url(#jarMouthGrad)"/>
-              <ellipse cx="160" cy="36" rx="126" ry="12" fill="rgba(12,14,18,0.42)" stroke="rgba(255,255,255,0.52)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+              <path id="jar-back-body-open" d="M36 44 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 44 Z" fill="url(#jarGlassBackGrad)"/>
+              <rect id="jar-back-neck-open" x="34" y="34" width="252" height="24" rx="8" fill="url(#jarMouthGrad)"/>
+              <ellipse id="jar-back-rim-open" cx="160" cy="36" rx="126" ry="12" fill="rgba(12,14,18,0.42)" stroke="rgba(255,255,255,0.52)" stroke-width="2" vector-effect="non-scaling-stroke"/>
               <ellipse cx="160" cy="36" rx="114" ry="8.2" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.22)" stroke-width="1" vector-effect="non-scaling-stroke"/>
-              <ellipse cx="160" cy="355" rx="96" ry="8" fill="rgba(255,255,255,0.10)"/>
+              <ellipse id="jar-back-base-open" cx="160" cy="355" rx="96" ry="8" fill="rgba(255,255,255,0.10)"/>
             </g>
           </svg>
 
@@ -2132,6 +2783,48 @@
                 <stop offset="55%" stop-color="rgba(255,255,255,0.12)"/>
                 <stop offset="100%" stop-color="rgba(255,255,255,0.30)"/>
               </linearGradient>
+              <linearGradient id="ov-gj-jwind-f" x1="20" y1="330" x2="296" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#EBF8FF"/><stop offset="48%" stop-color="#8ED8FF"/><stop offset="100%" stop-color="#3DA4E0"/>
+              </linearGradient>
+              <linearGradient id="ov-gj-jbase-f" x1="36" y1="366" x2="284" y2="322" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7FD2FF"/><stop offset="50%" stop-color="#EFFAFF"/><stop offset="100%" stop-color="#7FD2FF"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-jglow-f" cx="160" cy="352" r="135" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9EE0FF" stop-opacity="0.42"/><stop offset="70%" stop-color="#3B9CE0" stop-opacity="0.12"/><stop offset="100%" stop-color="#3B9CE0" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ov-gj-pouter-f" x1="160" y1="372" x2="160" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D62C14"/><stop offset="48%" stop-color="#F56618"/><stop offset="100%" stop-color="#FFA526"/>
+              </linearGradient>
+              <linearGradient id="ov-gj-pinner-f" x1="160" y1="368" x2="160" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFF299"/><stop offset="52%" stop-color="#FFBC33"/><stop offset="100%" stop-color="#FA6A19"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-pglow-f" cx="160" cy="348" r="142" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF8826" stop-opacity="0.44"/><stop offset="68%" stop-color="#CC2B14" stop-opacity="0.14"/><stop offset="100%" stop-color="#CC2B14" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ov-gj-srib-f" x1="20" y1="340" x2="296" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#5BE2B8"/><stop offset="45%" stop-color="#C8FFF0"/><stop offset="100%" stop-color="#33BA91"/>
+              </linearGradient>
+              <linearGradient id="ov-gj-sgem-f" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ECFFF9"/><stop offset="50%" stop-color="#75E8C6"/><stop offset="100%" stop-color="#2A8F72"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-sorb-f" cx="35%" cy="32%" r="68%">
+                <stop offset="0%" stop-color="#FFFFFF"/><stop offset="48%" stop-color="#8BF5D5"/><stop offset="100%" stop-color="#2AA682"/>
+              </radialGradient>
+              <radialGradient id="ov-gj-sglow-f" cx="160" cy="350" r="140" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6CEBC4" stop-opacity="0.38"/><stop offset="72%" stop-color="#2EA382" stop-opacity="0.10"/><stop offset="100%" stop-color="#2EA382" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ov-gj-rthorn-f" x1="26" y1="34" x2="294" y2="366" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D63AF2"/><stop offset="50%" stop-color="#8515B5"/><stop offset="100%" stop-color="#C42CE6"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-rglow-f" cx="160" cy="352" r="136" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#B832EB" stop-opacity="0.34"/><stop offset="72%" stop-color="#580C7E" stop-opacity="0.10"/><stop offset="100%" stop-color="#580C7E" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ov-gj-osmoke-f" x1="22" y1="26" x2="298" y2="370" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#283157"/><stop offset="48%" stop-color="#12162C"/><stop offset="100%" stop-color="#242C52"/>
+              </linearGradient>
+              <radialGradient id="ov-gj-oglow-f" cx="160" cy="350" r="144" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2A3463" stop-opacity="0.52"/><stop offset="72%" stop-color="#0C0F20" stop-opacity="0.22"/><stop offset="100%" stop-color="#0C0F20" stop-opacity="0"/>
+              </radialGradient>
             </defs>
             <g id="jar-front-wide">
               <path d="M48 118 C48 104 56 96 64 86 L68 94 C60 104 56 112 56 126 L56 322 C56 336 66 346 76 352 L64 352 C52 344 48 334 48 318 Z" fill="url(#jarShineLeft)"/>
@@ -2153,6 +2846,112 @@
               <path d="M36 37 C82 48 238 48 284 37" stroke="rgba(255,255,255,0.72)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
               <path d="M62 344 C94 362 226 362 258 344" stroke="rgba(255,255,255,0.42)" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
               <path id="jar-glass-outline-open" d="M36 42 L36 322 C36 349 58 366 88 366 L232 366 C262 366 284 349 284 322 L284 42" stroke="rgba(255,255,255,0.82)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            </g>
+            <g id="jar-theme-front-val_jett" class="hidden">
+              <g class="jar-theme-collar">
+                <path d="M48 44 C94 60 222 60 272 44 C242 66 206 72 160 72 C110 72 72 64 48 44 Z" fill="#DFF5FF" opacity="0.82"/>
+                <path d="M52 54 C96 68 214 68 268 50" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.92"/>
+                <path d="M60 74 L22 70 L48 88 L30 96 L64 96 Z" fill="#C7ECFF" stroke="#2B6794" stroke-width="1.4" stroke-linejoin="round"/>
+              </g>
+              <path d="M24 274 C40 218 118 178 214 146 C258 132 284 114 294 94 C298 122 284 146 244 166 C158 206 72 238 40 296 C32 310 28 322 30 334 C18 316 18 294 24 274 Z" fill="url(#ov-gj-jwind-f)" opacity="0.88"/>
+              <path d="M32 282 C54 232 132 194 226 160 C262 146 284 130 292 114" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.95"/>
+              <path d="M286 218 C298 250 296 292 276 326 C262 348 238 362 204 368 C236 352 258 332 268 302 C278 272 280 242 270 216 Z" fill="#BCEBFF" opacity="0.84"/>
+              <path d="M288 144 C264 164 236 178 206 188 C242 178 274 164 296 144 Z" fill="#FFFFFF" opacity="0.82"/>
+              <path d="M28 320 L48 344 L78 354 L112 346 L142 358 L178 348 L216 356 L254 344 L290 318 L278 352 L242 370 L160 374 L78 370 L40 352 Z" fill="url(#ov-gj-jbase-f)" opacity="0.92"/>
+              <path d="M44 348 C88 372 232 372 276 348" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M22 202 L48 188 L32 214 Z" fill="#DDF4FF" opacity="0.9"/>
+              <path d="M294 252 L268 266 L284 238 Z" fill="#BCE9FF" opacity="0.88"/>
+            </g>
+            <g id="jar-theme-front-val_phoenix" class="hidden">
+              <g class="jar-theme-collar">
+                <path d="M50 48 C96 66 224 66 270 48 C258 64 236 74 202 74 C180 74 168 68 154 64 C128 74 88 74 62 62 Z" fill="url(#ov-gj-pouter-f)" opacity="0.92"/>
+                <path d="M66 56 C108 68 206 68 256 54" stroke="#FFE066" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M214 36 C230 22 232 10 222 2 C238 12 242 26 234 40 Z" fill="#FFD44D"/>
+              </g>
+              <path d="M58 354 C30 338 14 304 16 258 C18 228 28 202 22 176 C34 192 38 214 34 238 C42 218 46 192 38 164 C48 182 52 206 46 232 C42 254 44 282 56 306 C64 322 76 334 94 342 Z" fill="url(#ov-gj-pouter-f)"/>
+              <path d="M54 346 C34 330 24 300 26 266 C28 242 36 224 38 206 C42 228 40 250 44 274 C48 302 62 326 84 340 Z" fill="url(#ov-gj-pinner-f)" opacity="0.92"/>
+              <path d="M36 164 C24 134 26 102 44 82 C36 104 38 128 46 150 Z" fill="#FA7A1E"/>
+              <path d="M262 354 C290 338 306 304 304 258 C302 224 292 198 298 168 C286 186 282 210 286 234 C278 212 276 186 284 156 C272 178 268 204 274 232 C278 256 276 284 264 308 C254 326 240 338 222 346 Z" fill="url(#ov-gj-pouter-f)"/>
+              <path d="M266 346 C286 330 296 300 294 266 C292 242 284 224 282 204 C278 228 280 250 276 274 C272 302 258 326 236 340 Z" fill="url(#ov-gj-pinner-f)" opacity="0.92"/>
+              <path d="M284 158 C294 128 290 96 272 78 C282 100 280 124 272 146 Z" fill="#FA7A1E"/>
+              <path d="M42 326 C56 348 80 358 112 356 C106 338 114 322 126 310 C122 328 128 342 142 350 C148 334 162 320 176 312 C170 330 176 344 190 352 C202 338 214 326 226 320 C222 336 228 348 242 354 C260 352 272 342 280 326 C278 354 252 372 220 374 L100 374 C68 372 42 354 42 326 Z" fill="url(#ov-gj-pouter-f)"/>
+              <path d="M58 348 C96 370 224 370 262 348 C242 362 212 368 160 368 C108 368 78 362 58 348 Z" fill="#FFF08A"/>
+              <circle cx="20" cy="146" r="2.8" fill="#FFD859"/>
+              <circle cx="14" cy="222" r="2.2" fill="#FF7B22"/>
+              <circle cx="304" cy="138" r="2.6" fill="#FFD859"/>
+              <circle cx="298" cy="212" r="2.2" fill="#FF7B22"/>
+              <circle cx="256" cy="16" r="2.4" fill="#FFF08A"/>
+              <circle cx="72" cy="18" r="2" fill="#FFA436"/>
+            </g>
+            <g id="jar-theme-front-val_sage" class="hidden">
+              <g class="jar-theme-collar">
+                <path d="M54 58 C102 74 218 74 268 56 C244 82 204 92 152 90 C102 88 68 76 54 58 Z" fill="url(#ov-gj-srib-f)" opacity="0.72"/>
+                <g transform="translate(94, 58)">
+                  <polygon points="0,-16 11,0 0,16 -11,0" fill="url(#ov-gj-sgem-f)" stroke="#1E5E4D" stroke-width="1.5" stroke-linejoin="round"/>
+                  <polygon points="0,-16 11,0 0,-2" fill="#EEFFF9" opacity="0.88"/>
+                  <polygon points="0,-16 -11,0 0,-2" fill="#A6F5DC" opacity="0.75"/>
+                  <polygon points="0,16 11,0 0,-2" fill="#2A8C6F" opacity="0.78"/>
+                </g>
+                <g transform="translate(226, 58)">
+                  <polygon points="0,-17 12,0 0,17 -12,0" fill="url(#ov-gj-sgem-f)" stroke="#1E5E4D" stroke-width="1.5" stroke-linejoin="round"/>
+                  <polygon points="0,-17 12,0 0,-2" fill="#EEFFF9" opacity="0.88"/>
+                  <polygon points="0,-17 -12,0 0,-2" fill="#A6F5DC" opacity="0.75"/>
+                  <polygon points="0,17 12,0 0,-2" fill="#2A8C6F" opacity="0.78"/>
+                </g>
+              </g>
+              <path d="M50 96 C20 132 16 194 34 252 C52 308 102 356 176 364 C236 370 288 332 298 272 C306 226 290 176 264 146 C284 186 292 232 280 278 C268 324 224 352 168 348 C108 344 62 302 44 246 C28 196 34 142 64 108 Z" fill="url(#ov-gj-srib-f)" opacity="0.82"/>
+              <path d="M42 114 C22 152 22 204 38 254 C56 310 108 352 174 356 C230 360 276 326 288 272 C296 234 286 192 270 164" stroke="#ECFFF8" stroke-width="3.2" stroke-linecap="round" opacity="0.92"/>
+              <polygon points="48,332 76,348 68,362 42,350" fill="#B6FCE5" stroke="#1E5E4D" stroke-width="1.3" stroke-linejoin="round"/>
+              <polygon points="274,332 246,350 256,362 280,348" fill="#82ECCB" stroke="#1E5E4D" stroke-width="1.3" stroke-linejoin="round"/>
+              <polygon points="154,358 184,350 198,364 160,368" fill="#D2FFF1" stroke="#1E5E4D" stroke-width="1.2" stroke-linejoin="round" opacity="0.88"/>
+              <circle cx="96" cy="18" r="8" fill="url(#ov-gj-sorb-f)"/>
+              <circle cx="93.5" cy="15.5" r="2.2" fill="#FFFFFF" opacity="0.92"/>
+              <circle cx="282" cy="36" r="6" fill="url(#ov-gj-sorb-f)"/>
+              <circle cx="280" cy="34" r="1.8" fill="#FFFFFF" opacity="0.9"/>
+              <circle cx="38" cy="68" r="5" fill="url(#ov-gj-sorb-f)"/>
+              <circle cx="294" cy="120" r="4.5" fill="url(#ov-gj-sorb-f)"/>
+              <circle cx="272" cy="212" r="4" fill="#AEFBE3"/>
+              <circle cx="242" cy="248" r="3.2" fill="#E4FFF6"/>
+              <circle cx="220" cy="290" r="4.2" fill="url(#ov-gj-sorb-f)"/>
+              <circle cx="72" cy="370" r="4.2" fill="url(#ov-gj-sorb-f)"/>
+              <circle cx="250" cy="368" r="5" fill="url(#ov-gj-sorb-f)"/>
+            </g>
+            <g id="jar-theme-front-val_reyna" class="hidden">
+              <g class="jar-theme-collar" stroke="#15041E" stroke-width="2.2" stroke-linejoin="round">
+                <path d="M46 42 C92 58 228 58 274 42 L268 54 C224 68 96 68 52 54 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M74 52 C68 64 56 72 44 76 C58 64 62 56 64 48 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M126 58 C118 72 108 78 96 82 C110 70 116 62 118 54 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M196 58 C206 72 216 78 228 82 C214 70 208 62 206 54 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M248 52 C256 64 268 72 280 76 C266 64 262 56 260 48 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M62 46 C104 58 216 58 258 46" stroke="#EE6EFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              </g>
+              <g stroke="#15041E" stroke-width="2.2" stroke-linejoin="round">
+                <path d="M42 96 C26 114 24 148 34 180 C22 214 22 260 34 294 C26 324 38 352 68 366 L76 356 C52 344 42 322 44 296 C40 258 40 214 44 178 C40 148 42 120 54 102 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M32 132 C16 124 10 110 12 96 C20 110 26 118 36 122 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M30 212 C12 204 8 188 12 174 C18 188 24 198 34 202 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M32 284 C14 278 10 262 14 246 C20 262 26 272 36 276 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M38 336 C20 344 14 356 16 368 C26 356 34 348 46 344 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M278 96 C294 114 296 148 286 180 C298 214 298 260 286 294 C294 324 282 352 252 366 L244 356 C268 344 278 322 276 296 C280 258 280 214 276 178 C280 148 278 120 266 102 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M288 132 C304 124 310 110 308 96 C300 110 294 118 284 122 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M290 212 C308 204 312 188 308 174 C302 188 296 198 286 202 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M288 284 C306 278 310 262 306 246 C300 262 294 272 284 276 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M282 336 C300 344 306 356 304 368 C294 356 286 348 274 344 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M66 358 C108 372 212 372 254 358 L248 368 C206 378 114 378 72 368 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M126 364 C118 352 114 340 118 328 C126 342 132 352 140 360 Z" fill="url(#ov-gj-rthorn-f)"/>
+                <path d="M196 364 C204 352 208 340 204 328 C196 342 190 352 182 360 Z" fill="url(#ov-gj-rthorn-f)"/>
+              </g>
+              <path d="M16 104 C22 114 27 120 34 124 M15 182 C21 192 26 199 33 203 M17 254 C23 266 28 273 35 277 M304 104 C298 114 293 120 286 124 M305 182 C299 192 294 199 287 203 M303 254 C297 266 292 273 285 277 M86 365 C128 373 192 373 234 365" stroke="#F272FF" stroke-width="1.9" stroke-linecap="round" opacity="0.88"/>
+            </g>
+            <g id="jar-theme-front-val_omen" class="hidden">
+              <g class="jar-theme-collar">
+                <path d="M40 42 C78 68 242 68 280 42 C288 64 256 82 202 84 C160 86 112 82 64 70 C44 64 34 54 40 42 Z" fill="url(#ov-gj-osmoke-f)" stroke="#46548C" stroke-width="1.6" opacity="0.96"/>
+                <path d="M52 50 C102 68 218 68 268 50" stroke="#7588C9" stroke-width="2.8" stroke-linecap="round" opacity="0.78"/>
+              </g>
+              <path d="M48 92 C14 118 8 168 24 216 C40 258 76 286 118 308 C84 294 50 272 30 242 C14 276 16 322 42 350 C62 370 100 376 150 376 C100 364 68 344 52 314 C40 290 42 262 56 238 C36 212 28 172 38 136 C42 118 48 104 56 96 Z" fill="url(#ov-gj-osmoke-f)" stroke="#425088" stroke-width="1.6" opacity="0.95"/>
+              <path d="M272 102 C306 130 312 180 296 226 C280 266 244 294 202 314 C236 300 270 278 290 248 C306 280 302 324 276 352 C256 370 218 376 170 376 C220 364 252 344 268 316 C280 292 278 266 264 242 C284 216 292 178 282 144 C278 126 272 112 264 104 Z" fill="url(#ov-gj-osmoke-f)" stroke="#425088" stroke-width="1.6" opacity="0.95"/>
+              <path d="M32 314 C70 358 128 368 192 362 C234 358 268 342 292 312 C286 352 250 376 196 378 L124 378 C68 376 32 352 32 314 Z" fill="#131833" stroke="#4B5B96" stroke-width="1.6" opacity="0.96"/>
+              <path d="M46 332 C94 366 226 366 274 332" stroke="#7084C7" stroke-width="3" stroke-linecap="round" opacity="0.82"/>
+              <path d="M24 142 C16 180 26 222 54 256 C68 272 86 286 106 296 M296 154 C302 190 292 230 264 264 C250 280 232 292 214 302 M56 356 C98 376 222 376 264 356" stroke="#7A8FD1" stroke-width="2.2" stroke-linecap="round" opacity="0.78"/>
             </g>
           </svg>
 
@@ -2849,7 +3648,7 @@
       }
       const cfg = state.config;
       const root = document.getElementById('root');
-      const pillWinStylesPre = ['flame', 'anime', 'nebula', 'ocean', 'sparkle', 'retro'];
+      const pillWinStylesPre = ['flame', 'anime', 'nebula', 'ocean', 'sparkle', 'retro', 'val_jett', 'val_phoenix', 'val_sage', 'val_reyna', 'val_clove', 'val_omen'];
       const isWinPillPre = pillWinStylesPre.indexOf(String(cfg.winStyle || '').trim().toLowerCase()) !== -1;
       const isWinPillHorizPre = isWinPillPre && cfg.winLayout !== 'vertical';
       root.classList.toggle('compact', Boolean(cfg.compact));
@@ -2888,7 +3687,7 @@
       const showCoins = MODE === 'coins' || (MODE === 'all' && cfg.showCoins !== false);
       const pointsUnit = cfg.pointsUnit || 'Points';
 
-      // Win Counter (Classic card OR 6 selectable stylized vertical pill themes)
+      // Win Counter (Classic card OR 12 selectable stylized pill & Valorant themes)
       const winsEl = document.getElementById('w-wins');
       winsEl.classList.toggle('hidden', !showWins);
       if (showWins) {
@@ -2896,12 +3695,19 @@
         const wins = Math.trunc(Number(cfg.wins) || 0);
         const goal = Math.max(1, Math.floor(Number(cfg.winGoal) || 10));
         const isVertical = cfg.winLayout === 'vertical';
-        const pillStyles = ['flame', 'anime', 'nebula', 'ocean', 'sparkle', 'retro'];
+        const valStyles = ['val_jett', 'val_phoenix', 'val_sage', 'val_reyna', 'val_clove', 'val_omen'];
+        const pillStyles = ['flame', 'anime', 'nebula', 'ocean', 'sparkle', 'retro'].concat(valStyles);
         const rawStyle = String(cfg.winStyle || 'classic').trim().toLowerCase();
         const activeWinStyle = pillStyles.indexOf(rawStyle) !== -1 ? rawStyle : 'classic';
         const isPillStyle = activeWinStyle !== 'classic';
         const showPillGoal = Boolean(cfg.winPillShowGoal);
+        const winTextSizePct =
+          cfg.winTextSize !== undefined && cfg.winTextSize !== null && Number.isFinite(Number(cfg.winTextSize))
+            ? Math.max(60, Math.min(160, Math.round(Number(cfg.winTextSize))))
+            : 100;
+        const winTextScale = winTextSizePct / 100;
 
+        winsEl.style.setProperty('--win-text-scale', String(winTextScale));
         winsEl.classList.toggle('win-vertical', !isPillStyle && isVertical);
         winsEl.classList.toggle('win-pill-mode', isPillStyle);
         const winsHead = document.getElementById('wins-head');
@@ -2916,12 +3722,46 @@
           winsEl.style.borderColor = 'transparent';
           winsEl.style.boxShadow = 'none';
           const isPillHoriz = !isVertical;
+          const isValActive = valStyles.indexOf(activeWinStyle) !== -1;
           const pillValText = wins >= 0 && wins < 100 ? String(wins).padStart(2, '0') : String(wins);
-          const pillFontSize = isPillHoriz
-            ? (pillValText.length <= 2 ? '48' : pillValText.length === 3 ? '40' : pillValText.length === 4 ? '32' : '25')
-            : (pillValText.length <= 2 ? '46' : pillValText.length === 3 ? '38' : pillValText.length === 4 ? '30' : '24');
+          const vLen = pillValText.length;
+
+          let mainSize = 44;
+          let goalSize = 16;
+          if (isValActive) {
+            if (isPillHoriz) {
+              if (showPillGoal) {
+                const totalChars = vLen + String(goal).length + 3;
+                const baseMain = totalChars <= 7 ? 32 : totalChars <= 9 ? 26 : totalChars <= 11 ? 22 : 18;
+                const baseGoal = totalChars <= 7 ? 20 : totalChars <= 9 ? 17 : totalChars <= 11 ? 14 : 12;
+                mainSize = Math.max(12, Math.min(54, Math.round(baseMain * winTextScale)));
+                goalSize = Math.max(9, Math.min(34, Math.round(baseGoal * winTextScale)));
+              } else {
+                const baseMain = vLen <= 2 ? 40 : vLen === 3 ? 34 : vLen === 4 ? 27 : 22;
+                mainSize = Math.max(14, Math.min(62, Math.round(baseMain * winTextScale)));
+                goalSize = 0;
+              }
+            } else {
+              const baseMain = showPillGoal
+                ? (vLen <= 2 ? 34 : vLen === 3 ? 27 : vLen === 4 ? 21 : 17)
+                : (vLen <= 2 ? 38 : vLen === 3 ? 30 : vLen === 4 ? 23 : 19);
+              const gLen = String(goal).length + 2;
+              const baseGoal = gLen <= 4 ? 15 : gLen <= 6 ? 13 : 11;
+              mainSize = Math.max(13, Math.min(showPillGoal ? 46 : 52, Math.round(baseMain * winTextScale)));
+              goalSize = Math.max(9, Math.min(22, Math.round(baseGoal * winTextScale)));
+            }
+          } else {
+            const baseMain = isPillHoriz
+              ? (vLen <= 2 ? 46 : vLen === 3 ? 38 : vLen === 4 ? 30 : 24)
+              : (vLen <= 2 ? 44 : vLen === 3 ? 36 : vLen === 4 ? 28 : 22);
+            const maxMain = isPillHoriz ? (showPillGoal ? 54 : 68) : (showPillGoal ? 50 : 60);
+            mainSize = Math.max(14, Math.min(maxMain, Math.round(baseMain * winTextScale)));
+            goalSize = Math.max(10, Math.min(24, Math.round(16 * winTextScale)));
+          }
+
           for (let ps = 0; ps < pillStyles.length; ps++) {
             const stId = pillStyles[ps];
+            const isStVal = valStyles.indexOf(stId) !== -1;
             const vSvgEl = document.getElementById('win-pill-' + stId);
             const hSvgEl = document.getElementById('win-pill-' + stId + '-h');
             const vActive = stId === activeWinStyle && !isPillHoriz;
@@ -2931,13 +3771,20 @@
               if (vActive) {
                 const numEl = vSvgEl.querySelector('.wp-num');
                 const goalEl = vSvgEl.querySelector('.wp-goal');
+                const baseCy = isStVal ? 160 : 142;
+                const numY = showPillGoal ? Math.round(baseCy - goalSize * (isStVal ? 0.66 : 0.65)) : baseCy;
+                const goalY = Math.round(baseCy + mainSize * (isStVal ? 0.56 : 0.52));
                 if (numEl) {
                   numEl.textContent = pillValText;
-                  numEl.setAttribute('font-size', pillFontSize);
-                  numEl.setAttribute('y', showPillGoal ? '150' : '158');
+                  numEl.setAttribute('font-size', String(mainSize));
+                  numEl.setAttribute('dominant-baseline', 'central');
+                  numEl.setAttribute('y', String(numY));
                 }
                 if (goalEl) {
                   goalEl.textContent = '/ ' + goal;
+                  goalEl.setAttribute('font-size', String(goalSize));
+                  goalEl.setAttribute('dominant-baseline', 'central');
+                  goalEl.setAttribute('y', String(goalY));
                   goalEl.classList.toggle('hidden', !showPillGoal);
                 }
               }
@@ -2947,16 +3794,35 @@
               if (hActive) {
                 const numEl = hSvgEl.querySelector('.wp-num');
                 const goalEl = hSvgEl.querySelector('.wp-goal');
-                const baseCy = stId === 'retro' ? 72 : 78;
-                if (numEl) {
-                  numEl.textContent = pillValText;
-                  numEl.setAttribute('font-size', pillFontSize);
-                  numEl.setAttribute('y', String(showPillGoal ? baseCy + 8 : baseCy + 16));
-                }
-                if (goalEl) {
-                  goalEl.textContent = '/ ' + goal;
-                  goalEl.setAttribute('y', String(baseCy + 34));
-                  goalEl.classList.toggle('hidden', !showPillGoal);
+                if (isStVal) {
+                  const wrapEl = hSvgEl.querySelector('.wp-text-wrap');
+                  if (wrapEl) wrapEl.setAttribute('font-size', String(mainSize));
+                  if (numEl) {
+                    numEl.textContent = pillValText;
+                    numEl.setAttribute('font-size', String(mainSize));
+                  }
+                  if (goalEl) {
+                    goalEl.textContent = showPillGoal ? (' / ' + goal) : '';
+                    if (goalSize > 0) goalEl.setAttribute('font-size', String(goalSize));
+                    goalEl.classList.toggle('hidden', !showPillGoal);
+                  }
+                } else {
+                  const baseCy = stId === 'retro' ? 72 : 78;
+                  const numY = showPillGoal ? Math.round(baseCy - goalSize * 0.65) : baseCy;
+                  const goalY = Math.round(baseCy + mainSize * 0.52);
+                  if (numEl) {
+                    numEl.textContent = pillValText;
+                    numEl.setAttribute('font-size', String(mainSize));
+                    numEl.setAttribute('dominant-baseline', 'central');
+                    numEl.setAttribute('y', String(numY));
+                  }
+                  if (goalEl) {
+                    goalEl.textContent = '/ ' + goal;
+                    goalEl.setAttribute('font-size', String(goalSize));
+                    goalEl.setAttribute('dominant-baseline', 'central');
+                    goalEl.setAttribute('y', String(goalY));
+                    goalEl.classList.toggle('hidden', !showPillGoal);
+                  }
                 }
               }
             }
@@ -3111,7 +3977,7 @@
         const jarW = Math.round(320 * nextJarScale);
         const vesselH = Math.round(380 * nextJarScale);
         const vesselW = jarW + nextSpillWidth * 2;
-        const stageW = Math.max(vesselW, jarW + 16);
+        const stageW = Math.max(vesselW, jarW + 44);
         const jarStageEl = jarEl.querySelector('.jar-stage');
         const jarVesselEl = jarEl.querySelector('.jar-vessel');
         jarEl.style.setProperty('--jar-glass-opacity', nextGlassOpacity.toFixed(2));
@@ -3132,6 +3998,57 @@
         } else {
           root.style.width = '';
         }
+        const jarThemePalettes = {
+          classic: { body: 'url(#jarGlassBackGrad)', neck: 'url(#jarMouthGrad)', rim: 'rgba(255,255,255,0.52)', base: 'rgba(255,255,255,0.10)', outline: 'rgba(255,255,255,0.82)' },
+          val_jett: { body: 'rgba(116,194,242,0.15)', neck: 'rgba(188,232,255,0.26)', rim: '#C8EEFF', base: 'rgba(166,228,255,0.28)', outline: '#AEE4FF' },
+          val_phoenix: { body: 'rgba(196,62,20,0.13)', neck: 'rgba(255,148,74,0.22)', rim: '#FFB45C', base: 'rgba(255,140,42,0.28)', outline: '#F78430' },
+          val_sage: { body: 'rgba(84,218,178,0.14)', neck: 'rgba(162,248,220,0.24)', rim: '#B8FCE6', base: 'rgba(130,244,208,0.28)', outline: '#7EECC9' },
+          val_reyna: { body: 'rgba(104,22,152,0.19)', neck: 'rgba(180,76,232,0.24)', rim: '#DB6BFF', base: 'rgba(182,66,238,0.26)', outline: '#B43BE8' },
+          val_omen: { body: 'rgba(18,24,52,0.38)', neck: 'rgba(66,78,128,0.30)', rim: '#7C8EC8', base: 'rgba(84,100,158,0.24)', outline: '#5667A3' },
+        };
+        const rawJarStyle = String(cfg.jarStyle || 'classic').trim().toLowerCase();
+        const activeJarStyle = Object.prototype.hasOwnProperty.call(jarThemePalettes, rawJarStyle) ? rawJarStyle : 'classic';
+        const jPal = jarThemePalettes[activeJarStyle];
+        const jarThemeIds = ['val_jett', 'val_phoenix', 'val_sage', 'val_reyna', 'val_omen'];
+        const collarTf = nextMouthVariant === 'open' ? 'translate(160, 0) scale(1.23, 1) translate(-160, 0)' : '';
+        for (let ti = 0; ti < jarThemeIds.length; ti++) {
+          const tid = jarThemeIds[ti];
+          const bGrp = document.getElementById('jar-theme-back-' + tid);
+          const fGrp = document.getElementById('jar-theme-front-' + tid);
+          const on = tid === activeJarStyle;
+          if (bGrp) {
+            bGrp.classList.toggle('hidden', !on);
+            if (on) {
+              const col = bGrp.querySelector('.jar-theme-collar');
+              if (col) {
+                if (collarTf) col.setAttribute('transform', collarTf);
+                else col.removeAttribute('transform');
+              }
+            }
+          }
+          if (fGrp) {
+            fGrp.classList.toggle('hidden', !on);
+            if (on) {
+              const col = fGrp.querySelector('.jar-theme-collar');
+              if (col) {
+                if (collarTf) col.setAttribute('transform', collarTf);
+                else col.removeAttribute('transform');
+              }
+            }
+          }
+        }
+        const jVariants = ['wide', 'open'];
+        for (let vi = 0; vi < jVariants.length; vi++) {
+          const v = jVariants[vi];
+          const bodyEl = document.getElementById('jar-back-body-' + v);
+          const neckEl = document.getElementById('jar-back-neck-' + v);
+          const rimEl = document.getElementById('jar-back-rim-' + v);
+          const baseEl = document.getElementById('jar-back-base-' + v);
+          if (bodyEl) bodyEl.setAttribute('fill', jPal.body);
+          if (neckEl) neckEl.setAttribute('fill', jPal.neck);
+          if (rimEl) rimEl.setAttribute('stroke', jPal.rim);
+          if (baseEl) baseEl.setAttribute('fill', jPal.base);
+        }
         const outlineIds = ['jar-glass-outline-wide', 'jar-glass-outline-open'];
         for (let oi = 0; oi < outlineIds.length; oi++) {
           const outlineEl = document.getElementById(outlineIds[oi]);
@@ -3145,7 +4062,7 @@
             outlineEl.setAttribute('stroke-width', '3.2');
             outlineEl.style.filter = '';
           } else {
-            outlineEl.setAttribute('stroke', 'rgba(255,255,255,0.82)');
+            outlineEl.setAttribute('stroke', jPal.outline);
             outlineEl.setAttribute('stroke-width', '3');
             outlineEl.style.filter = '';
           }
