@@ -1904,6 +1904,24 @@
       flex-shrink: 0;
     }
 
+    .sg-item.sg-text-left {
+      flex-direction: row-reverse;
+    }
+
+    .sg-item.sg-text-top {
+      flex-direction: column-reverse;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .sg-item.sg-text-bottom {
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+
     .sg-viewport.sg-vertical .sg-item {
       white-space: normal;
       line-height: 1.25;
@@ -4166,6 +4184,7 @@
           const sgVisible = cfg.scrollGiftVisible !== false;
           const sgOpacity = Math.max(0, Math.min(100, Number(cfg.scrollGiftOpacity ?? 100)));
           const sgDir = ['left', 'right', 'up', 'down'].includes(cfg.scrollGiftDirection) ? cfg.scrollGiftDirection : 'left';
+          const sgTextPos = ['top', 'bottom', 'left', 'right'].includes(cfg.scrollGiftTextPosition) ? cfg.scrollGiftTextPosition : 'right';
           const isVert = sgDir === 'up' || sgDir === 'down';
           const sgSpeed = Math.max(20, Math.min(300, Number(cfg.scrollGiftSpeed) || 80));
           const sgShowIcon = cfg.scrollGiftShowIcon !== false;
@@ -4199,6 +4218,7 @@
             vp.classList.toggle('sg-vertical', isVert);
             const sig = JSON.stringify({
               dir: sgDir,
+              textPos: sgTextPos,
               speed: sgSpeed,
               showIcon: sgShowIcon,
               showText: sgShowText,
@@ -4223,7 +4243,7 @@
                     for (let i = 0; i < activeItems.length; i++) {
                       const it = activeItems[i];
                       const itemEl = document.createElement('div');
-                      itemEl.className = 'sg-item';
+                      itemEl.className = 'sg-item sg-text-' + sgTextPos;
                       if (sgShowIcon && it.imageUrl && String(it.imageUrl).toLowerCase().startsWith('https://')) {
                         const img = document.createElement('img');
                         img.className = 'sg-icon';
