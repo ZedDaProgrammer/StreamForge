@@ -1960,6 +1960,76 @@
       100% { transform: translate3d(0, 0, 0); }
     }
 
+    .clove-real-smoke {
+      transform-box: fill-box;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+    .clove-real-smoke-top { animation-name: clove-smoke-drift-top; animation-duration: 5.2s; }
+    .clove-real-smoke-left { animation-name: clove-smoke-drift-left; animation-duration: 6.0s; }
+    .clove-real-smoke-right { animation-name: clove-smoke-drift-right; animation-duration: 5.6s; }
+    @keyframes clove-smoke-drift-top {
+      0%, 100% { transform: translate3d(-2px, 0px, 0) rotate(-0.6deg); opacity: 0.94; }
+      50%      { transform: translate3d(6px, -3px, 0) rotate(1.1deg); opacity: 1; }
+    }
+    @keyframes clove-smoke-drift-left {
+      0%, 100% { transform: translate3d(0px, -2px, 0) rotate(0.4deg); opacity: 0.93; }
+      50%      { transform: translate3d(-4px, 5px, 0) rotate(-1.0deg); opacity: 1; }
+    }
+    @keyframes clove-smoke-drift-right {
+      0%, 100% { transform: translate3d(0px, 2px, 0) rotate(-0.4deg); opacity: 0.93; }
+      50%      { transform: translate3d(4px, -6px, 0) rotate(1.0deg); opacity: 1; }
+    }
+    .clove-real-bf {
+      transform-box: fill-box;
+      transform-origin: center center;
+      will-change: transform;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+    .clove-real-bf-flutter {
+      transform-box: fill-box;
+      transform-origin: center center;
+      will-change: transform;
+      animation-name: clove-real-wing-beat;
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+    }
+    .clove-real-bf-flutter-1 { animation-duration: 0.34s; }
+    .clove-real-bf-flutter-2 { animation-duration: 0.38s; }
+    .clove-real-bf-flutter-3 { animation-duration: 0.32s; }
+    .clove-real-bf-flutter-4 { animation-duration: 0.36s; }
+    @keyframes clove-real-wing-beat {
+      0%, 100% { transform: scale(1, 1); }
+      50%      { transform: scale(0.84, 1.04); }
+    }
+    .clove-real-bf-1 { animation-name: clove-real-bf-path-1; animation-duration: 4.8s; }
+    .clove-real-bf-2 { animation-name: clove-real-bf-path-2; animation-duration: 5.4s; }
+    .clove-real-bf-3 { animation-name: clove-real-bf-path-3; animation-duration: 5.0s; }
+    .clove-real-bf-4 { animation-name: clove-real-bf-path-4; animation-duration: 5.6s; }
+    @keyframes clove-real-bf-path-1 {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+      35%      { transform: translate3d(12px, -9px, 0) rotate(7deg); }
+      70%      { transform: translate3d(5px, -15px, 0) rotate(-5deg); }
+    }
+    @keyframes clove-real-bf-path-2 {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+      35%      { transform: translate3d(-12px, -10px, 0) rotate(-8deg); }
+      70%      { transform: translate3d(-4px, -16px, 0) rotate(5deg); }
+    }
+    @keyframes clove-real-bf-path-3 {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+      40%      { transform: translate3d(9px, -14px, 0) rotate(8deg); }
+      75%      { transform: translate3d(-3px, -8px, 0) rotate(-6deg); }
+    }
+    @keyframes clove-real-bf-path-4 {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+      40%      { transform: translate3d(-10px, -15px, 0) rotate(-9deg); }
+      75%      { transform: translate3d(3px, -7px, 0) rotate(5deg); }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -2469,6 +2539,8 @@
                 <stop offset="55%" stop-color="rgba(255,255,255,0.12)"/>
                 <stop offset="100%" stop-color="rgba(255,255,255,0.30)"/>
               </linearGradient>
+            <filter id="ov-clove-bf-glow" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="0" stdDeviation="2.4" flood-color="#F9A8D4" flood-opacity="0.65"/></filter>
+            <filter id="ov-clove-smoke-glow" filterUnits="userSpaceOnUse" x="-60" y="-60" width="440" height="500"><feDropShadow dx="0" dy="0" stdDeviation="2.2" flood-color="#F472B6" flood-opacity="0.32"/></filter>
             </defs>
             <g id="jar-front-wide">
               <path d="M48 118 C48 104 56 96 64 86 L68 94 C60 104 56 112 56 126 L56 322 C56 336 66 346 76 352 L64 352 C52 344 48 334 48 318 Z" fill="url(#jarShineLeft)"/>
@@ -2504,7 +2576,18 @@
               <image href="" data-src="assets/jar_val_reyna_front.webp" x="-32" y="-24" width="384" height="428" preserveAspectRatio="xMidYMid meet"/>
             </g>
             <g id="jar-theme-front-val_clove" class="hidden">
-              <image href="" data-src="assets/jar_val_clove_front.webp" x="-32" y="-24" width="384" height="428" preserveAspectRatio="xMidYMid meet"/>
+              <image href="" data-src="assets/clove_glass.webp" x="-32" y="-24" width="384" height="428" preserveAspectRatio="xMidYMid meet"/>
+              <g filter="url(#ov-clove-smoke-glow)">
+                <image class="clove-real-smoke clove-real-smoke-top" href="" data-src="assets/clove_smoke_top.webp" x="-32" y="-24" width="384" height="428" preserveAspectRatio="xMidYMid meet"/>
+                <image class="clove-real-smoke clove-real-smoke-left" href="" data-src="assets/clove_smoke_left.webp" x="-32" y="-24" width="384" height="428" preserveAspectRatio="xMidYMid meet"/>
+                <image class="clove-real-smoke clove-real-smoke-right" href="" data-src="assets/clove_smoke_right.webp" x="-32" y="-24" width="384" height="428" preserveAspectRatio="xMidYMid meet"/>
+              </g>
+              <g filter="url(#ov-clove-bf-glow)">
+                <g class="clove-real-bf clove-real-bf-1"><image class="clove-real-bf-flutter clove-real-bf-flutter-1" href="" data-src="assets/clove_bf1.webp" x="104" y="-2" width="40" height="37" preserveAspectRatio="xMidYMid meet"/></g>
+                <g class="clove-real-bf clove-real-bf-2"><image class="clove-real-bf-flutter clove-real-bf-flutter-2" href="" data-src="assets/clove_bf2.webp" x="243" y="6" width="46" height="43" preserveAspectRatio="xMidYMid meet"/></g>
+                <g class="clove-real-bf clove-real-bf-3"><image class="clove-real-bf-flutter clove-real-bf-flutter-3" href="" data-src="assets/clove_bf3.webp" x="5" y="101" width="43" height="43" preserveAspectRatio="xMidYMid meet"/></g>
+                <g class="clove-real-bf clove-real-bf-4"><image class="clove-real-bf-flutter clove-real-bf-flutter-4" href="" data-src="assets/clove_bf4.webp" x="290" y="245" width="41" height="42" preserveAspectRatio="xMidYMid meet"/></g>
+              </g>
             </g>
             <g id="jar-theme-front-val_omen" class="hidden">
               <image href="" data-src="assets/jar_val_omen_front.webp" x="-32" y="-24" width="384" height="428" preserveAspectRatio="xMidYMid meet"/>
