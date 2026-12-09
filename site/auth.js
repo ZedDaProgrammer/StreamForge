@@ -8,6 +8,9 @@
   const PENDING_PLAN = 'sf_pending_plan';
   // What PayMongo charges (keep in sync with supabase/functions/_shared/plans.ts)
   const PRICE_LABELS = { basic: '₱249', pro: '₱449' };
+  // 'manual' = GCash/Maya + admin approval (no PayMongo account needed).
+  // 'paymongo' = automatic checkout once your PayMongo account is verified.
+  const PAYMENT_MODE = 'manual';
   const HERE = location.origin + location.pathname;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
@@ -249,6 +252,30 @@
       });
     });
 
+    $('payCopy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('payNumber').textContent.replace(/\s/g, ''));
+        $('payCopy').textContent = 'Copied';
+        setTimeout(() => { $('payCopy').textContent = 'Copy'; }, 1500);
+      } catch (_) {}
+    });
+    $('payClose').addEventListener('click', () => { $('acPay').hidden = true; });
+    $('payForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ref = $('payRef').value.trim();
+      const sender = $('paySender').value.trim();
+      run(async () => {
+        const d = await api('/rest/v1/rpc/submit_payment_request', {
+          method: 'POST', auth: true,
+          body: { p_plan: payPlan, p_method: payMethod, p_reference: ref, p_sender_name: sender },
+        });
+        $('payRef').value = '';
+        $('acPay').hidden = true;
+        await loadMyRequests();
+        flash((d && d.message) || 'Got it. Your plan turns on once the payment is checked.');
+      });
+    });
+
     $('acTrialBtn').addEventListener('click', () => run(async () => {
       const d = await api('/rest/v1/rpc/start_free_trial', { method: 'POST', auth: true, body: { p_pc_name: 'Website', p_app_version: '' } });
       await afterSignIn();
@@ -259,6 +286,10 @@
       const token = session && session.access_token;
       save(null);
       account = null;
+      myRequests = [];
+      renderRequests();
+      $('acPay').hidden = true;
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
       render();
       if (token) fetch(SB + '/auth/v1/logout', { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + token } }).catch(() => {});
     }));
@@ -269,8 +300,9 @@
     render();
     await loadAccount();
     render();
+    loadMyRequests();
     const pending = sessionStorage.getItem(PENDING_PLAN);
-    if (pending && session && !recovery) run(() => startCheckout(pending));
+    if (pending && session && !recovery) buy(pending);
   }
 
   // ---------- PayMongo checkout ----------
@@ -296,13 +328,122 @@
     location.href = d.url;
   }
 
+  // ---------- Manual GCash / Maya ----------
+  let payInfo = null;
+  let payPlan = 'pro';
+  let payMethod = 'gcash';
+  let myRequests = [];
+  let pollTimer = null;
+
+  async function loadPayInfo() {
+    try {
+      payInfo = await api('/rest/v1/rpc/get_payment_info', { method: 'POST', body: {} });
+      if (payInfo) {
+        PRICE_LABELS.basic = '₱' + payInfo.price_basic;
+        PRICE_LABELS.pro = '₱' + payInfo.price_pro;
+        document.querySelectorAll('[data-price]').forEach((el) => { el.textContent = PRICE_LABELS[el.dataset.price] || ''; });
+      }
+    } catch (_) { payInfo = null; }
+  }
+
+  async function loadMyRequests() {
+    if (!session) { myRequests = []; return; }
+    try {
+      const d = await api('/rest/v1/rpc/my_payment_requests', { method: 'POST', body: {}, auth: true });
+      myRequests = Array.isArray(d) ? d : [];
+    } catch (_) { myRequests = []; }
+    renderRequests();
+    // While something is waiting for approval, check every 20s so the plan shows up by itself
+    const waiting = myRequests.some((r) => r.status === 'pending');
+    if (waiting && !pollTimer) {
+      pollTimer = setInterval(async () => {
+        await loadAccount();
+        await loadMyRequests();
+        render();
+      }, 20000);
+    } else if (!waiting && pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+  }
+
+  function renderRequests() {
+    const box = $('acReqs');
+    if (!box) return;
+    if (!myRequests.length) { box.hidden = true; return; }
+    box.hidden = false;
+    const label = { pending: 'Waiting for approval', approved: 'Approved', rejected: 'Rejected' };
+    $('acReqList').innerHTML = myRequests.slice(0, 5).map((r) => `
+      <li class="req-${esc(r.status)}">
+        <div><b>${r.plan === 'pro' ? 'Pro' : 'Basic'} · ₱${esc(r.amount_php)}</b>
+        <span class="sub">${r.method === 'maya' ? 'Maya' : 'GCash'} ref ${esc(r.reference)}</span>
+        ${r.status === 'rejected' && r.admin_note ? `<span class="sub">${esc(r.admin_note)}</span>` : ''}</div>
+        <span class="st">${esc(label[r.status] || r.status)}</span>
+      </li>`).join('');
+  }
+
+  function methods() {
+    const m = [];
+    if (payInfo && payInfo.gcash_number) m.push('gcash');
+    if (payInfo && payInfo.maya_number) m.push('maya');
+    return m;
+  }
+
+  function renderPay() {
+    const box = $('acPay');
+    const ms = methods();
+    if (!ms.includes(payMethod)) payMethod = ms[0] || 'gcash';
+    const price = payInfo ? (payPlan === 'pro' ? payInfo.price_pro : payInfo.price_basic) : '';
+    $('payTitle').textContent = `Pay for ${payPlan === 'pro' ? 'Pro' : 'Basic'}`;
+    $('payAmount').textContent = '₱' + price;
+    $('payDays').textContent = String((payInfo && payInfo.days) || 30);
+    $('payTabs').innerHTML = ms.map((m) => `<button type="button" role="tab" data-method="${m}" aria-selected="${m === payMethod}">${m === 'maya' ? 'Maya' : 'GCash'}</button>`).join('');
+    $('payTabs').hidden = ms.length < 2;
+    $('payTabs').querySelectorAll('[data-method]').forEach((b) => b.addEventListener('click', () => { payMethod = b.dataset.method; renderPay(); }));
+    $('payNone').hidden = ms.length > 0;
+    $('payBody').hidden = ms.length === 0;
+    if (ms.length) {
+      $('payApp').textContent = payMethod === 'maya' ? 'Maya' : 'GCash';
+      $('payNumber').textContent = payMethod === 'maya' ? payInfo.maya_number : payInfo.gcash_number;
+      $('payName').textContent = (payMethod === 'maya' ? payInfo.maya_name : payInfo.gcash_name) || '';
+    }
+    box.hidden = false;
+  }
+
+  async function openPay(plan) {
+    payPlan = plan === 'pro' ? 'pro' : 'basic';
+    if (!payInfo) await loadPayInfo();
+    renderPay();
+    // after the #account route has reset the scroll position
+    setTimeout(() => {
+      const top = $('acPay').getBoundingClientRect().top + scrollY - 80;
+      scrollTo({ top, behavior: 'smooth' });
+    }, 80);
+  }
+
+  // Pricing / account "buy" buttons
+  async function buy(plan) {
+    plan = plan === 'pro' ? 'pro' : 'basic';
+    if (!session) {
+      sessionStorage.setItem(PENDING_PLAN, plan);
+      location.hash = '#account';
+      mode = 'signin';
+      render();
+      flash(`Sign in or register first. Then you can pay for ${plan === 'pro' ? 'Pro' : 'Basic'}.`);
+      return;
+    }
+    sessionStorage.removeItem(PENDING_PLAN);
+    if (PAYMENT_MODE === 'paymongo') return run(() => startCheckout(plan));
+    if (location.hash !== '#account') location.hash = '#account';
+    await openPay(plan);
+  }
+
   function wirePayButtons() {
     document.querySelectorAll('[data-pay]').forEach((a) => {
       a.addEventListener('click', (e) => {
         e.preventDefault();
         const plan = a.dataset.pay === 'pro' ? 'pro' : 'basic';
-        if (!document.getElementById('account-view').hidden) run(() => startCheckout(plan));
-        else startCheckout(plan).catch((err) => { location.hash = '#account'; flash(err.message, true); });
+        buy(plan);
       });
     });
     document.querySelectorAll('[data-price]').forEach((el) => { el.textContent = PRICE_LABELS[el.dataset.price] || ''; });
@@ -325,6 +466,7 @@
 
   readRedirect();
   wirePayButtons();
+  if (PAYMENT_MODE === 'manual') loadPayInfo();
   bind();
   render();
   syncRelease();

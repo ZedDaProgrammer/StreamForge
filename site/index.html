@@ -171,6 +171,24 @@ main[hidden]{display:none}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .row2 input{text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
 .row2 .btn{width:auto}
+.payhd{display:flex;justify-content:space-between;align-items:center}
+.paybox{border-color:var(--yel)}
+#payBody{display:grid;gap:16px}
+#payForm{display:grid;gap:14px}
+.paysteps{margin:0;padding-left:20px;display:grid;gap:10px;color:#d4d4d8}
+.paysteps b{color:var(--ink)}
+.paynum{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:12px 14px;border-radius:12px;background:#0b0b0f;border:1px solid #2e2e36}
+.paynum b{display:block;font:700 20px ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.paynum .sub{font-size:13px}
+.acbox .paynum .btn{width:auto}
+.reqlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.reqlist li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:10px;border-bottom:1px solid #1f1f25}
+.reqlist li:last-child{border-bottom:0;padding-bottom:0}
+.reqlist li div{display:grid;gap:2px}
+.reqlist .sub{font-size:13px}
+.reqlist .st{font-size:13px;font-weight:700;white-space:nowrap}
+.req-pending .st{color:var(--yel)}
+.req-rejected .st{color:#f87171}
 .buy2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .buy2 .btn[hidden]{display:none}
 .buy2:has([hidden]){grid-template-columns:1fr}
@@ -356,7 +374,7 @@ h2.sm2{font-size:clamp(24px,2.6vw,32px);margin-top:64px}
       <a class="btn b-yel" href="#download" data-pay="pro">Get Pro</a>
     </article>
   </div>
-  <p class="fine">Charged in pesos: <span data-price="basic"></span> Basic, <span data-price="pro"></span> Pro, for 30 days. Pay with GCash, Maya, GrabPay or card. Your plan turns on as soon as you pay. Have a key? Redeem it on your <a href="#account">account page</a>.</p>
+  <p class="fine">Charged in pesos: <span data-price="basic"></span> Basic, <span data-price="pro"></span> Pro, for 30 days. Pay with GCash or Maya, then enter your reference number. Your plan turns on once your payment is checked. Have a key? Redeem it on your <a href="#account">account page</a>.</p>
 </div></section>
 </main>
 
@@ -425,11 +443,34 @@ h2.sm2{font-size:clamp(24px,2.6vw,32px);margin-top:64px}
     <div class="acbox tile" id="acData"></div>
     <div class="acbox tile" id="acBuy" hidden>
       <h3 id="acBuyTitle">Get a plan</h3>
-      <p class="sub">30 days. GCash, Maya, GrabPay or card. Turns on right after you pay.</p>
+      <p class="sub">30 days. Pay with GCash or Maya.</p>
       <div class="buy2">
         <button type="button" class="btn b-white" id="acBuyBasic" data-pay="basic">Basic · <span data-price="basic"></span></button>
         <button type="button" class="btn b-yel" data-pay="pro">Pro · <span data-price="pro"></span></button>
       </div>
+    </div>
+    <div class="acbox tile paybox" id="acPay" hidden>
+      <div class="payhd"><h3 id="payTitle">Pay</h3><button type="button" class="linkbtn" id="payClose">Close</button></div>
+      <p class="sub" id="payNone">Payments are not open yet. Please check back soon.</p>
+      <div id="payBody">
+        <div class="seg2" role="tablist" id="payTabs"></div>
+        <ol class="paysteps">
+          <li>Send exactly <b id="payAmount"></b> with <b id="payApp">GCash</b> to:
+            <div class="paynum"><span><b id="payNumber"></b><span class="sub" id="payName"></span></span><button type="button" class="btn b-white sm" id="payCopy">Copy</button></div>
+          </li>
+          <li>Copy the <b>reference number</b> from your receipt.</li>
+          <li>Paste it below. Your plan (<span id="payDays">30</span> days) turns on once the payment is checked.</li>
+        </ol>
+        <form id="payForm" novalidate>
+          <label>Reference number<input id="payRef" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 1234 567 890123" required></label>
+          <label><span>Sender name <span class="sub">(optional)</span></span><input id="paySender" type="text" autocomplete="name" maxlength="80" placeholder="Name on your GCash / Maya"></label>
+          <button type="submit" class="btn b-yel">I've paid</button>
+        </form>
+      </div>
+    </div>
+    <div class="acbox tile" id="acReqs" hidden>
+      <h3>Your payments</h3>
+      <ul class="reqlist" id="acReqList"></ul>
     </div>
     <div class="acbox tile" id="acTrial" hidden>
       <h3>Free trial</h3>
