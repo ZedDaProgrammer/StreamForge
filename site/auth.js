@@ -84,6 +84,8 @@
   // ---------- returning from Google / email links ----------
   let recovery = false;
   let justPaid = false;
+  let paypalOrder = '';
+  let paypalCancelled = false;
   function readRedirect() {
     const h = new URLSearchParams(location.hash.slice(1));
     const q = new URLSearchParams(location.search);
@@ -97,7 +99,9 @@
       landed = true;
     }
     if (q.has('paid')) justPaid = true;
-    if (landed || q.has('confirmed') || q.has('reset') || q.has('signin') || q.has('paid')) {
+    if (q.get('paypal') === 'return' && /^[A-Z0-9]{10,40}$/.test(q.get('token') || '')) paypalOrder = q.get('token');
+    if (q.get('paypal') === 'cancel') paypalCancelled = true;
+    if (landed || q.has('confirmed') || q.has('reset') || q.has('signin') || q.has('paid') || q.has('paypal')) {
       history.replaceState(null, '', location.pathname + '#account');
       if (q.has('confirmed') && session) flash('Email confirmed. You are signed in.');
     }
@@ -260,6 +264,7 @@
       } catch (_) {}
     });
     $('payClose').addEventListener('click', () => { $('acPay').hidden = true; });
+    $('payPaypalBtn').addEventListener('click', () => run(startPaypal));
     $('payForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const ref = $('payRef').value.trim();
@@ -329,14 +334,53 @@
     location.href = d.url;
   }
 
+  // ---------- PayPal ----------
+  async function paypalCall(body) {
+    await fresh();
+    if (!session) throw new Error('Sign in again.');
+    const r = await fetch(SB + '/functions/v1/paypal', {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const d = await r.json().catch(() => null);
+    if (!r.ok || !d) throw new Error((d && d.error) || 'PayPal error. Try again.');
+    return d;
+  }
+
+  async function startPaypal() {
+    flash('Opening PayPal...');
+    const d = await paypalCall({ action: 'create', plan: payPlan });
+    location.href = d.url;
+  }
+
+  async function finishPaypal(orderId) {
+    flash('Confirming your PayPal payment...');
+    const d = await paypalCall({ action: 'capture', orderId });
+    if (d.status === 'approved') await waitForPayment();
+    else flash(d.message || 'PayPal is still processing your payment.');
+  }
+
   // ---------- Manual GCash / Maya ----------
   let payInfo = null;
+  let paypal = { enabled: false, test: true };
   let payPlan = 'pro';
   let payMethod = 'gcash';
   let myRequests = [];
   let pollTimer = null;
 
   async function loadPayInfo() {
+    fetch(SB + '/functions/v1/paypal', {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: '{"action":"status"}',
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d) paypal = { enabled: Boolean(d.enabled), test: d.test !== false };
+        if (!$('acPay').hidden) renderPay();
+      })
+      .catch(() => {});
     try {
       payInfo = await api('/rest/v1/rpc/get_payment_info', { method: 'POST', body: {} });
       if (payInfo) {
@@ -401,8 +445,13 @@
     $('payTabs').innerHTML = ms.map((m) => `<button type="button" role="tab" data-method="${m}" aria-selected="${m === payMethod}">${m === 'maya' ? 'Maya' : 'GCash'}</button>`).join('');
     $('payTabs').hidden = ms.length < 2;
     $('payTabs').querySelectorAll('[data-method]').forEach((b) => b.addEventListener('click', () => { payMethod = b.dataset.method; renderPay(); }));
-    $('payNone').hidden = ms.length > 0;
+    const a = (account && account.account) || {};
+    const pp = paypal.enabled && (!paypal.test || a.role === 'admin');
+    $('payNone').hidden = ms.length > 0 || pp;
     $('payBody').hidden = ms.length === 0;
+    $('payPaypal').hidden = !pp;
+    $('payOr').hidden = !pp || ms.length === 0;
+    $('payPaypalBtn').textContent = `Pay ₱${price} with PayPal or card` + (paypal.test ? ' (test mode)' : '');
     if (ms.length) {
       $('payApp').textContent = payMethod === 'maya' ? 'Maya' : 'GCash';
       $('payNumber').textContent = payMethod === 'maya' ? payInfo.maya_number : payInfo.gcash_number;
@@ -471,6 +520,8 @@
   bind();
   render();
   syncRelease();
-  if (session && justPaid) waitForPayment();
+  if (session && paypalOrder) run(() => finishPaypal(paypalOrder));
+  else if (session && justPaid) waitForPayment();
   else if (session) afterSignIn();
+  if (paypalCancelled) flash('PayPal payment cancelled. Nothing was charged.');
 })();

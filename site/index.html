@@ -171,6 +171,8 @@ main[hidden]{display:none}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .row2 input{text-transform:uppercase;font-family:ui-monospace,Consolas,monospace}
 .row2 .btn{width:auto}
+.payor{display:flex;align-items:center;gap:12px;margin:18px 0 14px;color:#71717a;font-size:13px}.payor::before,.payor::after{content:"";flex:1;height:1px;background:#2e2e36}
+#payPaypalBtn{width:100%}
 .payhd{display:flex;justify-content:space-between;align-items:center}
 .paybox{border-color:var(--yel)}
 #payBody{display:grid;gap:16px}
@@ -374,7 +376,7 @@ h2.sm2{font-size:clamp(24px,2.6vw,32px);margin-top:64px}
       <a class="btn b-yel" href="#download" data-pay="pro">Get Pro</a>
     </article>
   </div>
-  <p class="fine">Charged in pesos: <span data-price="basic"></span> Basic, <span data-price="pro"></span> Pro, for 30 days. Pay with GCash or Maya, then enter your reference number. Your plan turns on as soon as your payment arrives. Have a key? Redeem it on your <a href="#account">account page</a>.</p>
+  <p class="fine">Charged in pesos: <span data-price="basic"></span> Basic, <span data-price="pro"></span> Pro, for 30 days. Pay with GCash or Maya and enter your reference number, or pay with PayPal. Your plan turns on as soon as your payment arrives. Have a key? Redeem it on your <a href="#account">account page</a>.</p>
 </div></section>
 </main>
 
@@ -466,6 +468,11 @@ h2.sm2{font-size:clamp(24px,2.6vw,32px);margin-top:64px}
           <label><span>Sender name <span class="sub">(optional)</span></span><input id="paySender" type="text" autocomplete="name" maxlength="80" placeholder="Name on your GCash / Maya"></label>
           <button type="submit" class="btn b-yel">I've paid</button>
         </form>
+      </div>
+      <div id="payPaypal" hidden>
+        <div class="payor" id="payOr"><span>or</span></div>
+        <button type="button" class="btn b-white" id="payPaypalBtn">Pay with PayPal or card</button>
+        <p class="sub" style="margin:8px 0 0;text-align:center">Turns on right after you pay.</p>
       </div>
     </div>
     <div class="acbox tile" id="acReqs" hidden>
