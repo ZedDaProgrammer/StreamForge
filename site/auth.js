@@ -271,8 +271,9 @@
         });
         $('payRef').value = '';
         $('acPay').hidden = true;
+        if (d && d.status === 'approved') { await loadAccount(); render(); }
         await loadMyRequests();
-        flash((d && d.message) || 'Got it. Your plan turns on once the payment is checked.');
+        flash((d && d.message) || 'Got it. Your plan turns on once the payment arrives.');
       });
     });
 
@@ -372,7 +373,7 @@
     if (!box) return;
     if (!myRequests.length) { box.hidden = true; return; }
     box.hidden = false;
-    const label = { pending: 'Waiting for approval', approved: 'Approved', rejected: 'Rejected' };
+    const label = { pending: 'Checking payment', approved: 'Approved', rejected: 'Rejected' };
     $('acReqList').innerHTML = myRequests.slice(0, 5).map((r) => `
       <li class="req-${esc(r.status)}">
         <div><b>${r.plan === 'pro' ? 'Pro' : 'Basic'} · ₱${esc(r.amount_php)}</b>
