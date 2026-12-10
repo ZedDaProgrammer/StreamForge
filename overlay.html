@@ -4857,6 +4857,7 @@
     ];
 
     const JAR_MAX_IMG_CACHE = 250;
+    const JAR_MAX_DROPS_PER_EVENT = 1000;
 
     const jarEngine = {
       bodies: [],
@@ -5144,7 +5145,9 @@
     }
 
     function enqueueJarDrop(ev, silentReplay) {
-      const cnt = Math.max(1, Math.min(14, Number(ev.count) || 1));
+      // Every gift in an instant bundle drops in (a x100 Rose = 100 roses), same as sending them one by one.
+      // Safety limit per single event only, so one huge bundle can't freeze the overlay.
+      const cnt = Math.max(1, Math.min(JAR_MAX_DROPS_PER_EVENT, Math.round(Number(ev.count) || 1)));
       if (silentReplay) {
         for (let i = 0; i < cnt; i++) {
           spawnJarBody(ev, true);
@@ -6063,7 +6066,9 @@
       jarEngine.lastTime = ts;
 
       if (jarEngine.pendingDrops.length > 0 && ts >= jarEngine.nextSpawnAt) {
-        const burstCount = jarEngine.pendingDrops.length > 100 ? 2 : 1;
+        // Big bundles pour in faster so a x100 / x1000 doesn't trickle for ages
+        const pendingN = jarEngine.pendingDrops.length;
+        const burstCount = pendingN > 400 ? 5 : pendingN > 150 ? 3 : pendingN > 60 ? 2 : 1;
         for (let k = 0; k < burstCount && jarEngine.pendingDrops.length > 0; k++) {
           spawnJarBody(jarEngine.pendingDrops.shift(), false);
         }
