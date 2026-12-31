@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https: data:; connect-src wss://tayhrbjhrikaloyajqsn.supabase.co;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https: data:; connect-src wss://tayhrbjhrikaloyajqsn.supabase.co ws://127.0.0.1:*;" />
   <title>StreamForge Overlay — all</title>
   <style>
     :root {
@@ -261,10 +261,10 @@
     .jar-stage {
       position: relative;
       width: 368px;
-      height: 380px;
+      height: 530px;
       margin: 0 auto;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
     }
 
@@ -290,9 +290,10 @@
 
     .jar-canvas {
       position: absolute;
-      inset: 0;
+      left: 0;
+      top: calc(-1 * var(--jar-head, 150px)); /* also covers the open space above the jar */
       width: 100%;
-      height: 100%;
+      height: calc(100% + var(--jar-head, 150px));
       display: block;
       pointer-events: none;
     }
@@ -2996,6 +2997,7 @@
     const VALID_ROOM = /^[a-zA-Z0-9_-]{8,64}$/.test(ROOM_TOKEN);
     let latestState = null;
     let clockOffsetMs = 0;
+    let clockReadFrom = null;
     let lastWinChangeSeq = null;
     let lastRenderedWins = null;
     let winShakeTimer = null;
@@ -3876,8 +3878,11 @@
     function render(state) {
       if (!state || !state.config) return;
       latestState = state;
-      if (state.timer && Number.isFinite(Number(state.timer.serverNow))) {
-        clockOffsetMs = Date.now() - Number(state.timer.serverNow);
+      // Read the app's clock only from a timer that has just arrived. An update without one still carries the old
+      // timer, and reading that again would set a running timer back.
+      if (state.timer && state.timer !== clockReadFrom && Number.isFinite(Number(state.timer.serverNow))) {
+        clockReadFrom = state.timer;
+        clockOffsetMs = (Number(state.timer.seenAt) || Date.now()) - Number(state.timer.serverNow);
       }
       const cfg = state.config;
       const root = document.getElementById('root');
@@ -4167,25 +4172,25 @@
         const jarTitleEl = document.getElementById('jar-title');
         jarTitleEl.textContent = cfg.jarTitle || 'Gift Jar';
         jarTitleEl.classList.toggle('hidden', !ws.showTitle);
-        const jarScalePct = Math.max(100, Math.min(250, Math.round(Number(cfg.jarScale) || 100)));
+        const jarScalePct = Math.max(100, Math.min(250, Math.round(Number(cfg.jarScale) || 250)));
         const nextJarScale = jarScalePct / 100;
         const nextIconScalePct =
           cfg.jarIconScale !== undefined && cfg.jarIconScale !== null && Number.isFinite(Number(cfg.jarIconScale))
             ? Math.max(50, Math.min(250, Math.round(Number(cfg.jarIconScale))))
-            : 145;
+            : 150;
         const nextIconScale = nextIconScalePct / 100;
         const nextGlassOpacity =
           cfg.jarGlassOpacity !== undefined && cfg.jarGlassOpacity !== null && Number.isFinite(Number(cfg.jarGlassOpacity))
             ? Math.max(25, Math.min(100, Math.round(Number(cfg.jarGlassOpacity)))) / 100
-            : 0.85;
+            : 1;
         const nextToastScale =
           cfg.jarToastScale !== undefined && cfg.jarToastScale !== null && Number.isFinite(Number(cfg.jarToastScale))
             ? Math.max(75, Math.min(160, Math.round(Number(cfg.jarToastScale)))) / 100
-            : 1.15;
+            : 1.6;
         const nextSpillWidth =
           cfg.jarSpillWidth !== undefined && cfg.jarSpillWidth !== null && Number.isFinite(Number(cfg.jarSpillWidth))
             ? Math.max(0, Math.min(960, Math.round(Number(cfg.jarSpillWidth))))
-            : 120;
+            : 670;
         const nextMouthVariant = String(cfg.jarMouthVariant || '').trim().toLowerCase() === 'open' ? 'open' : 'wide';
         const jarThemeIds = ['val_jett', 'val_phoenix', 'val_sage', 'val_reyna', 'val_clove', 'val_omen', 'val_astra'];
         const rawJarStyle = String(cfg.jarStyle || 'classic').trim().toLowerCase();
@@ -4247,13 +4252,15 @@
         const vesselH = Math.round(380 * nextJarScale);
         const vesselW = jarW + nextSpillWidth * 2;
         const stageW = Math.max(vesselW, jarW + 44);
+        // Headroom above the rim so the donation toast and dropping gifts never sit on the jar
+        const jarHeadroom = Math.round(jarHead(nextJarScale));
         const jarStageEl = jarEl.querySelector('.jar-stage');
         const jarVesselEl = jarEl.querySelector('.jar-vessel');
         jarEl.style.setProperty('--jar-glass-opacity', nextGlassOpacity.toFixed(2));
         jarEl.style.setProperty('--jar-toast-scale', nextToastScale.toFixed(2));
         if (jarStageEl) {
           jarStageEl.style.width = stageW + 'px';
-          jarStageEl.style.height = vesselH + 'px';
+          jarStageEl.style.height = (vesselH + jarHeadroom) + 'px';
           jarStageEl.style.marginTop = '';
           jarStageEl.style.marginBottom = '';
         }
@@ -4262,6 +4269,7 @@
           jarVesselEl.style.height = vesselH + 'px';
           jarVesselEl.style.setProperty('--jar-ox', nextSpillWidth + 'px');
           jarVesselEl.style.setProperty('--jar-w', jarW + 'px');
+          jarVesselEl.style.setProperty('--jar-head', jarHeadroom + 'px');
           jarVesselEl.style.transform = '';
         }
         if (MODE === 'jar') {
@@ -4931,6 +4939,7 @@
       const prevThemed = prevThemedArg !== undefined ? Boolean(prevThemedArg) : Boolean(jarEngine.isThemedJar);
       const nextThemed = nextThemedArg !== undefined ? Boolean(nextThemedArg) : prevThemed;
       if (!Array.isArray(bodies)) return;
+      jarEngine.repack = true;
       const prevCx = pSpill + 160 * ps;
       const nextCx = nSpill + 160 * ns;
       const prevBottom = (prevThemed ? 350 : 356) * ps;
@@ -4970,6 +4979,8 @@
         b.vx = 0;
         b.vy = 0;
         b.omega = 0;
+        b.glide = null;
+        b.settled = true;
         b.sleeping = false;
         b.sleepFrames = 0;
         b.immobileFrames = 0;
@@ -4999,6 +5010,174 @@
       const jScale = jarScaleOverride !== undefined ? Math.max(1, Math.min(2.5, Number(jarScaleOverride) || 1)) : getJarScale();
       const maxSafeR = 68 * jScale;
       return Math.min(maxSafeR, Math.round(baseR * iScale * 10) / 10);
+    }
+
+    // ---- Room for the gifts ----
+    // Open space above the jar: gifts fall in from up there, and the piles may rise above the rim
+    function jarHead(scale) {
+      return 150 * scale;
+    }
+
+    // How much gift area fits into the jar and onto the roll-off floor beside it
+    function jarStageArea(scale, spill) {
+      const inside = 236 * scale * 258 * scale;
+      const sideW = spill + 36 * scale;
+      const topH = 342 * scale; // a pile is a bit higher than the rim next to the jar and falls off towards the edge
+      const drop = Math.min(sideW, topH / 0.35);
+      return (inside + (topH * drop - 0.175 * drop * drop) * 2 * 0.85) * 0.8;
+    }
+
+    // The places gifts can lie in: the jar, and the floor on both sides of it
+    function jarMakePacks(scale, spill, themed) {
+      const cx = spill + 160 * scale;
+      const packs = [{ from: cx - 118 * scale, to: cx + 118 * scale, floor: (themed ? 350 : 356) * scale, top: 112 * scale, corner: 34 * scale, out: 0, cx, maxR: 0, spots: new Map() }];
+      if (spill > 0) {
+        packs.push({ from: 0, to: cx - 124 * scale, floor: 366 * scale, top: 24 * scale, corner: 0, out: -1, cx, maxR: 0, spots: new Map() });
+        packs.push({ from: cx + 124 * scale, to: 320 * scale + spill * 2, floor: 366 * scale, top: 24 * scale, corner: 0, out: 1, cx, maxR: 0, spots: new Map() });
+      }
+      return packs;
+    }
+
+    function jarMarkSpot(pack, x, y, r) {
+      const key = Math.floor(x / 12);
+      const list = pack.spots.get(key) || [];
+      list.push({ x, y, r });
+      list.sort((a, b) => a.y - a.r - (b.y - b.r));
+      if (list.length > 5) list.pop(); // only the topmost ones can be touched from above
+      pack.spots.set(key, list);
+      if (r > pack.maxR) pack.maxR = r;
+    }
+
+    // The lowest free place for a gift: it rests on the floor or on the gifts below and overlaps none of them
+    function jarFindSpot(pack, r, nearX) {
+      const stepX = Math.max(2, r / 3);
+      let best = null;
+      for (let x = pack.from + r; x <= pack.to - r; x += stepX) {
+        let y = pack.floor - r;
+        if (pack.corner) {
+          const dx = Math.max(pack.from + pack.corner - x, x - (pack.to - pack.corner));
+          const room = Math.max(2, pack.corner - r);
+          if (dx > 0) y = Math.min(y, pack.floor - pack.corner + (dx < room ? Math.sqrt(room * room - dx * dx) : 0));
+        }
+        const reach = r + pack.maxR;
+        const last = Math.floor((x + reach) / 12);
+        for (let k = Math.floor((x - reach) / 12); k <= last; k++) {
+          const list = pack.spots.get(k);
+          if (!list) continue;
+          for (let i = 0; i < list.length; i++) {
+            const c = list[i];
+            const sum = r + c.r;
+            const dx = x - c.x;
+            if (dx < sum && dx > -sum) y = Math.min(y, c.y - Math.sqrt(sum * sum - dx * dx));
+          }
+        }
+        if (y - r < pack.top) continue;
+        const score = pack.floor - y + (nearX === undefined ? (pack.out ? Math.abs(x - pack.cx) * 0.35 : 0) + Math.random() * 4 : Math.abs(x - nearX) * 0.4);
+        if (!best || score < best.score) best = { x, y, score, pack };
+      }
+      if (best) jarMarkSpot(pack, best.x, best.y, r);
+      return best;
+    }
+
+    // For gifts that were sent before the overlay was opened: the jar first, then the floor beside it, left and right in turn
+    function jarSettledSpot(eng, r, scale, spill) {
+      if (!eng.packs) {
+        eng.packs = jarMakePacks(scale, spill, eng.isThemedJar);
+        const old = eng.bodies;
+        for (let i = 0; i < old.length; i++) jarMarkSpot(eng.packs[!old[i].spilled || spill <= 0 ? 0 : old[i].x < eng.packs[0].cx ? 1 : 2], old[i].x, old[i].y, old[i].r);
+      }
+      const inJar = jarFindSpot(eng.packs[0], r);
+      if (inJar || spill <= 0) return inJar;
+      eng.packSide = eng.packSide === 1 ? 2 : 1;
+      return jarFindSpot(eng.packs[eng.packSide], r) || jarFindSpot(eng.packs[3 - eng.packSide], r);
+    }
+
+    // Gifts always keep their size. When jar and floor are full, the oldest small gifts lying beside the jar fade away
+    // (from 100 coins on they stay as long as there is a smaller one), and the others glide down into the free places.
+    function jarMakeRoom(eng, dt, scale, spill) {
+      const step = Math.min(0.05, dt);
+      let area = 0;
+      let gone = false;
+      for (let i = 0; i < eng.bodies.length; i++) {
+        const b = eng.bodies[i];
+        if (b.fade === undefined) {
+          area += Math.PI * b.r * b.r;
+        } else {
+          b.fade += step / 0.5;
+          if (b.fade >= 1) gone = true;
+        }
+      }
+      const limit = jarStageArea(scale, spill);
+      if (spill > 0 && area > limit) {
+        let extra = area - limit * 0.95;
+        for (let big = 0; big < 2 && extra > 0; big++) {
+          for (let i = 0; i < eng.bodies.length && extra > 0; i++) {
+            const b = eng.bodies[i];
+            if (!b.spilled || b.fade !== undefined || !(b.sleeping || b.wasSupported) || (b.unitCoins >= 100) !== (big === 1)) continue;
+            b.fade = 0;
+            extra -= Math.PI * b.r * b.r;
+          }
+        }
+      }
+      if (gone) eng.bodies = eng.bodies.filter((b) => !(b.fade >= 1));
+      if (gone || eng.repack) {
+        // Every lying gift glides to the lowest free place close to where it is, so nothing gets squeezed
+        const packs = jarMakePacks(scale, spill, eng.isThemedJar);
+        const order = eng.bodies.slice().sort((a, b) => b.y + b.r - (a.y + a.r));
+        for (let i = 0; i < order.length; i++) {
+          const b = order[i];
+          const outside = b.spilled && spill > 0;
+          if (!(b.sleeping || b.wasSupported || b.settled) || !(outside || eng.repack)) continue;
+          const spot = jarFindSpot(packs[!outside ? 0 : b.x < packs[0].cx ? 1 : 2], b.r, b.x);
+          b.glide = spot ? { t: 0, x0: b.x, y0: b.y, x1: spot.x, y1: spot.y } : null;
+        }
+        eng.repack = false;
+      }
+      for (let i = 0; i < eng.bodies.length; i++) {
+        const b = eng.bodies[i];
+        const g = b.glide;
+        if (!g) continue;
+        g.t = Math.min(1, g.t + step / 0.8);
+        const k = g.t * g.t * (3 - 2 * g.t);
+        b.x = g.x0 + (g.x1 - g.x0) * k;
+        b.y = g.y0 + (g.y1 - g.y0) * k;
+        b.anchorX = b.x;
+        b.anchorY = b.y;
+        b.vx = 0;
+        b.vy = 0;
+        b.omega = 0;
+        b.sleeping = true;
+        if (g.t >= 1) b.glide = null;
+      }
+    }
+
+    // Which of the gifts sent so far are still lying there when the overlay is opened: all that fit, the oldest small ones go first
+    function jarKeepFitting(items, radiusOf, scale, spill) {
+      if (spill <= 0) return items;
+      let extra = items.reduce((sum, it) => sum + Math.PI * radiusOf(it) ** 2, 0) - jarStageArea(scale, spill) * 0.95;
+      if (extra <= 0) return items;
+      const drop = new Set();
+      for (let big = 0; big < 2; big++) {
+        for (let i = 0; i < items.length && extra > 0; i++) {
+          if ((Number(items[i].unitCoins) >= 100) !== (big === 1)) continue;
+          drop.add(i);
+          extra -= Math.PI * radiusOf(items[i]) ** 2;
+        }
+      }
+      return items.filter((it, i) => !drop.has(i));
+    }
+
+    // Is there room in the mouth for the next gift? (big combos wait instead of being squeezed in)
+    function jarMouthClear(bodies, scale) {
+      let area = 0;
+      let moving = 0;
+      for (let i = 0; i < bodies.length; i++) {
+        const b = bodies[i];
+        if (b.spilled) continue;
+        if (!b.sleeping) moving += 1;
+        if (b.y > 0 && b.y < 74 * scale) area += b.r * b.r * 3.14;
+      }
+      return moving < 55 && area < 196 * scale * 74 * scale * 0.3;
     }
 
     function getJarCachedImg(url) {
@@ -5089,6 +5268,10 @@
     }
 
     function spawnJarBody(item, settled) {
+      if (jarEngine.bodies.length === 0) {
+        jarEngine.packs = null;
+        jarEngine.repack = false;
+      }
       const r = jarRadiusForCoins(item.unitCoins);
       const s = getJarScale();
       const ox = getJarSpillWidth();
@@ -5104,12 +5287,13 @@
       const innerSpanX = Math.max(8, (rightWall - r - 8) - innerMinX);
       const settledMinY = Math.min(bottomY - r - 12, 130 * s + r);
       const settledSpanY = Math.max(12, (bottomY - r - 6) - settledMinY);
-      const x = settled
+      const spot = settled ? jarSettledSpot(jarEngine, r, s, ox) : null;
+      const x = spot ? spot.x : settled
         ? innerMinX + Math.random() * innerSpanX
         : cx + (Math.random() * 2 - 1) * halfMouth;
-      const y = settled
+      const y = spot ? spot.y : settled
         ? settledMinY + Math.random() * settledSpanY
-        : 22 * s - Math.random() * 16;
+        : -jarHead(s) - r - Math.random() * 40 * s;
       jarEngine.bodies.push({
         x: x,
         y: y,
@@ -5118,7 +5302,7 @@
         anchorX: x,
         anchorY: y,
         vx: settled ? 0 : (Math.random() - 0.5) * 60,
-        vy: settled ? 20 : 60 + Math.random() * 50,
+        vy: spot ? 0 : settled ? 20 : 60 + Math.random() * 50,
         angle: (Math.random() - 0.5) * 0.75,
         omega: settled ? 0 : (Math.random() - 0.5) * 2.6,
         contacts: 0,
@@ -5134,13 +5318,27 @@
         sleeping: false,
         sleepFrames: 0,
         immobileFrames: 0,
-        age: settled ? 80 : 0,
-        spilled: false,
+        age: settled ? 80 : -45, // the fall through the space above the jar does not count
+        spilled: Boolean(spot && spot.pack.out),
+        settled: Boolean(settled),
         r: r,
         invMass: 1 / (r * r),
         imageUrl: item.imageUrl || '',
         giftName: item.giftName || 'Gift',
         unitCoins: Number(item.unitCoins) || 0,
+      });
+      if (spot) jarEngine.bodies[jarEngine.bodies.length - 1].sleeping = true;
+    }
+
+    // The overlay was just opened: put back what was sent so far
+    function replayJarGifts(events) {
+      const items = [];
+      events.forEach(function (ev) {
+        const cnt = Math.max(1, Math.min(JAR_MAX_DROPS_PER_EVENT, Math.round(Number(ev.count) || 1)));
+        for (let i = 0; i < cnt; i++) items.push(ev);
+      });
+      jarKeepFitting(items, function (it) { return jarRadiusForCoins(it.unitCoins); }, getJarScale(), getJarSpillWidth()).forEach(function (it) {
+        spawnJarBody(it, true);
       });
     }
 
@@ -5360,6 +5558,8 @@
     }
 
     function stepJarPhysics(dt) {
+      jarEngine.packs = null;
+      jarMakeRoom(jarEngine, dt, getJarScale(), getJarSpillWidth());
       const bodies = jarEngine.bodies;
       const n = bodies.length;
       if (n === 0) return;
@@ -5386,7 +5586,8 @@
       const gravity = 960;
       const ox = spillPx;
       const worldW = 320 * scale + spillPx * 2;
-      const worldH = 380 * scale;
+      const headY = jarHead(scale);
+      const worldH = 380 * scale + headY;
       const cx = ox + 160 * scale;
       const leftWall = ox + 42 * scale;
       const rightWall = ox + 278 * scale;
@@ -5445,7 +5646,7 @@
           b.supLeftChain = false;
           b.supRightChain = false;
           b.vy += gravity * sdt;
-          if (allowSpill && jarFull && !b.spilled && b.y < 82 * scale && (b.age || 0) > 10 && (b.age || 0) < 180 && (b.sleepFrames || 0) < 28 && Math.abs(b.vx) < 145) {
+          if (allowSpill && jarFull && !b.spilled && (b.prevContacts || 0) > 0 && b.y < 82 * scale && (b.age || 0) > 10 && (b.age || 0) < 180 && (b.sleepFrames || 0) < 28 && Math.abs(b.vx) < 145) {
             const dir = b.x > cx ? 1 : b.x < cx ? -1 : (i % 2 === 0 ? 1 : -1);
             b.vx += dir * 420 * sdt;
             if (b.y > 46 * scale && Math.abs(b.x - cx) > 42 * scale && b.vy > -80) {
@@ -5473,7 +5674,7 @@
               continue;
             }
             let gx = Math.floor(b.x * invCell);
-            let gy = Math.floor(b.y * invCell);
+            let gy = Math.floor((b.y + headY) * invCell);
             if (gx < 0) gx = 0;
             else if (gx >= cols) gx = cols - 1;
             if (gy < 0) gy = 0;
@@ -5655,8 +5856,8 @@
                 b.omega *= 0.75;
               }
 
-              if (b.y - b.r < 4) {
-                b.y = b.r + 4;
+              if (b.y - b.r < 4 - headY) {
+                b.y = b.r + 4 - headY;
                 b.contacts += 1;
                 if (b.vy < 0) b.vy = 0;
               }
@@ -5884,6 +6085,26 @@
         const speedSq = b.vx * b.vx + b.vy * b.vy;
         const atOpenLip = allowSpill && jarFull && !b.spilled && b.y < 82 * scale && (b.age || 0) < 180;
         const overpackedCradled = chainCradled && !atOpenLip && ((b.age > 65 && b.prevContacts >= 7 && speedSq < 400) || (b.age > 95 && b.prevContacts >= 6 && speedSq < 250 && frameStep < 0.35));
+        // Balanced on a settled gift, or wedged between two: no full cradle, but it has stopped moving, so it is settled too (gravity would move anything that is not held)
+        const heldStill = b.supBelowStatic || (b.supLeftStatic && b.supRightStatic);
+        b.stillFrames = !atOpenLip && b.age > 24 && frameStep < 0.02 ? (b.stillFrames || 0) + 1 : 0;
+        // Shaking in place: packed gifts can push each other back and forth forever. Two seconds in the same spot counts as settled.
+        if (!(b.supported || (b.supLeftChain && b.supRightChain)) || atOpenLip || b.restX === undefined || Math.hypot(b.x - b.restX, b.y - b.restY) > 7) {
+          b.restX = b.x;
+          b.restY = b.y;
+          b.restFrames = 0;
+        } else b.restFrames += 1;
+        if (b.stillFrames >= (heldStill ? 30 : 90) || b.restFrames >= 120) {
+          b.sleeping = true;
+          b.stillFrames = 0;
+          b.restFrames = 0;
+          b.vx = 0;
+          b.vy = 0;
+          b.omega = 0;
+          b.anchorX = b.x;
+          b.anchorY = b.y;
+          continue;
+        }
         const pinnedInCrowd = (staticCradled && !atOpenLip && b.age > 85 && b.prevContacts >= 6 && speedSq < 400) || overpackedCradled;
         if (rollingOnOuterFloor) {
           b.sleepFrames = 0;
@@ -5936,6 +6157,7 @@
 
     function drawJarBody(ctx, b) {
       ctx.save();
+      if (b.fade !== undefined) ctx.globalAlpha = Math.max(0, 1 - b.fade);
       ctx.translate(b.x, b.y);
       ctx.rotate(b.angle);
       const img = getJarCachedImg(b.imageUrl);
@@ -5961,7 +6183,8 @@
       const s = getJarScale();
       const ox = getJarSpillWidth();
       const worldW = Math.round(320 * s) + ox * 2;
-      const worldH = Math.round(380 * s);
+      const headY = Math.round(jarHead(s));
+      const worldH = Math.round(380 * s) + headY;
       const dpr = Math.min(3, (window.devicePixelRatio || 1) * Math.max(1, Number(jarEngine.fitZoom) || 1));
       const targetW = Math.round(worldW * dpr);
       const targetH = Math.round(worldH * dpr);
@@ -5972,42 +6195,29 @@
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, worldW, worldH);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, headY * dpr);
+      ctx.clearRect(0, -headY, worldW, worldH);
 
       // Clip interior gifts cleanly inside the active jar variant silhouette
       const variant = getJarMouthVariant();
       ctx.save();
       ctx.beginPath();
       if (variant === 'open') {
-        if (ox > 0) {
-          ctx.moveTo(ox + 26 * s, 0);
-          ctx.lineTo(ox + 294 * s, 0);
-          ctx.lineTo(ox + 294 * s, 56 * s);
-          ctx.lineTo(ox + 281 * s, 66 * s);
-        } else {
-          ctx.moveTo(ox + 39 * s, 32 * s);
-          ctx.lineTo(ox + 281 * s, 32 * s);
-        }
+        ctx.moveTo(ox + 26 * s, -headY);
+        ctx.lineTo(ox + 294 * s, -headY);
+        ctx.lineTo(ox + 294 * s, 56 * s);
+        ctx.lineTo(ox + 281 * s, 66 * s);
         ctx.lineTo(ox + 281 * s, 322 * s);
         ctx.bezierCurveTo(ox + 281 * s, 347 * s, ox + 260 * s, 362 * s, ox + 232 * s, 362 * s);
         ctx.lineTo(ox + 88 * s, 362 * s);
         ctx.bezierCurveTo(ox + 60 * s, 362 * s, ox + 39 * s, 347 * s, ox + 39 * s, 322 * s);
-        ctx.lineTo(ox + 39 * s, ox > 0 ? 66 * s : 32 * s);
-        if (ox > 0) {
-          ctx.lineTo(ox + 26 * s, 56 * s);
-        }
+        ctx.lineTo(ox + 39 * s, 66 * s);
+        ctx.lineTo(ox + 26 * s, 56 * s);
       } else {
-        if (ox > 0) {
-          ctx.moveTo(ox + 44 * s, 0);
-          ctx.lineTo(ox + 276 * s, 0);
-          ctx.lineTo(ox + 276 * s, 56 * s);
-          ctx.lineTo(ox + 258 * s, 66 * s);
-        } else {
-          ctx.moveTo(ox + 62 * s, 32 * s);
-          ctx.lineTo(ox + 258 * s, 32 * s);
-          ctx.lineTo(ox + 258 * s, 66 * s);
-        }
+        ctx.moveTo(ox + 44 * s, -headY);
+        ctx.lineTo(ox + 276 * s, -headY);
+        ctx.lineTo(ox + 276 * s, 56 * s);
+        ctx.lineTo(ox + 258 * s, 66 * s);
         ctx.bezierCurveTo(ox + 258 * s, 82 * s, ox + 281 * s, 92 * s, ox + 281 * s, 122 * s);
         ctx.lineTo(ox + 281 * s, 322 * s);
         ctx.bezierCurveTo(ox + 281 * s, 347 * s, ox + 260 * s, 362 * s, ox + 232 * s, 362 * s);
@@ -6015,9 +6225,7 @@
         ctx.bezierCurveTo(ox + 60 * s, 362 * s, ox + 39 * s, 347 * s, ox + 39 * s, 322 * s);
         ctx.lineTo(ox + 39 * s, 122 * s);
         ctx.bezierCurveTo(ox + 39 * s, 92 * s, ox + 62 * s, 82 * s, ox + 62 * s, 66 * s);
-        if (ox > 0) {
-          ctx.lineTo(ox + 44 * s, 56 * s);
-        }
+        ctx.lineTo(ox + 44 * s, 56 * s);
       }
       ctx.closePath();
       ctx.clip();
@@ -6041,8 +6249,8 @@
         }
         const sctx = spillCanvas.getContext('2d');
         if (sctx) {
-          sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          sctx.clearRect(0, 0, worldW, worldH);
+          sctx.setTransform(dpr, 0, 0, dpr, 0, headY * dpr);
+          sctx.clearRect(0, -headY, worldW, worldH);
           if (hasSpilled) {
             for (let i = 0; i < bodies.length; i++) {
               if (bodies[i].spilled) drawJarBody(sctx, bodies[i]);
@@ -6069,8 +6277,13 @@
         // Big bundles pour in faster so a x100 / x1000 doesn't trickle for ages
         const pendingN = jarEngine.pendingDrops.length;
         const burstCount = pendingN > 400 ? 5 : pendingN > 150 ? 3 : pendingN > 60 ? 2 : 1;
-        for (let k = 0; k < burstCount && jarEngine.pendingDrops.length > 0; k++) {
-          spawnJarBody(jarEngine.pendingDrops.shift(), false);
+        // A full mouth lets one gift through at a time, so nothing gets squeezed and nothing waits forever
+        const clear = jarMouthClear(jarEngine.bodies, getJarScale());
+        if (clear || ts - (jarEngine.lastSpawnAt || 0) >= 66) {
+          for (let k = 0; k < (clear ? burstCount : 1) && jarEngine.pendingDrops.length > 0; k++) {
+            spawnJarBody(jarEngine.pendingDrops.shift(), false);
+          }
+          jarEngine.lastSpawnAt = ts;
         }
         jarEngine.nextSpawnAt = ts + (jarEngine.pendingDrops.length > 30 ? 20 : 65);
       }
@@ -6131,12 +6344,9 @@
       const events = Array.isArray(jarData.events) ? jarData.events : [];
       if (!jarEngine.initialized) {
         jarEngine.initialized = true;
-        events.forEach(function (ev) {
-          if (ev && Number(ev.id) > jarEngine.lastEventId) {
-            jarEngine.lastEventId = Number(ev.id);
-            enqueueJarDrop(ev, true);
-          }
-        });
+        const replay = events.filter(function (ev) { return ev && Number(ev.id) > jarEngine.lastEventId; });
+        replay.forEach(function (ev) { jarEngine.lastEventId = Math.max(jarEngine.lastEventId, Number(ev.id)); });
+        replayJarGifts(replay);
       } else {
         events.forEach(function (ev) {
           if (ev && Number(ev.id) > jarEngine.lastEventId) {
@@ -6515,69 +6725,83 @@
     }
     requestAnimationFrame(fitStandaloneViewport);
 
-    let ws = null;
-    let hbTimer = null;
-    let hbTimeout = null;
-    let helloTimer = null;
-    let pingTimer = null;
-    let helloAttempt = 0;
-    let reconnectAttempt = 0;
-    let refSeq = 0;
-    let receivedFirstState = false;
-    let cloudState = null;
-
-    function nextRef() {
-      refSeq += 1;
-      return String(refSeq);
+    function mergeOverlayPatch(prev, patch) {
+      const next = Object.assign({}, prev);
+      const keys = Object.keys(patch);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        if (k === 'configDelta') {
+          next.config = Object.assign({}, prev.config, patch.configDelta);
+          continue;
+        }
+        if (k !== 'jar') {
+          next[k] = patch[k];
+          continue;
+        }
+        const pj = patch.jar || {};
+        const prevJar = prev.jar && typeof prev.jar === 'object' ? prev.jar : { events: [], resetSeq: 0, totalCoins: 0 };
+        const resetSeq = Number(pj.resetSeq) || 0;
+        const delta = Array.isArray(pj.delta) ? pj.delta : [];
+        let events;
+        if (resetSeq !== (Number(prevJar.resetSeq) || 0)) {
+          events = delta.slice();
+        } else {
+          events = Array.isArray(prevJar.events) ? prevJar.events.slice() : [];
+          let maxId = events.length ? Number(events[events.length - 1] && events[events.length - 1].id) || 0 : 0;
+          for (let j = 0; j < delta.length; j++) {
+            const id = Number(delta[j] && delta[j].id) || 0;
+            if (id > maxId) {
+              events.push(delta[j]);
+              maxId = id;
+            }
+          }
+          if (events.length > 3000) events = events.slice(-3000);
+        }
+        next.jar = { events: events, resetSeq: resetSeq, totalCoins: Number(pj.totalCoins) || 0 };
+      }
+      return next;
     }
 
-    function sendFrame(frame) {
-      try {
-        if (ws && ws.readyState === 1) ws.send(JSON.stringify(frame));
-      } catch (_) {}
+    // --- Where this page gets its numbers from ---
+    // 1. Straight from StreamForge when it runs on this PC: at once, and nothing leaves the PC.
+    // 2. Otherwise through Supabase Realtime. Every message there is counted, once for sending it and once for each
+    //    page that gets it, so all overlays open in one browser share one connection and nobody calls for nothing.
+    const PAGE_V = 3;
+    const PAGE_ID = Math.random().toString(36).slice(2, 10);
+    const DRAWS = {"timer":"timer","wins":"winChange","likegoal":"likeGoal","followgoal":"followGoal","jar":"jar","roulette":"roulette","likers":"topLikers","coins":"topCoins","combo":"highestCombo","biggest":"biggestGift","giftfeed":"recentGifts"}[MODE] || '';
+    let cloudState = null; // everything the app has told this page
+    let clockLag = null; // this page's clock minus the app's
+
+    function applyCloudPatch(patch) {
+      cloudState = mergeOverlayPatch(cloudState, patch);
     }
 
-    function sendHello(topic) {
-      sendFrame({
-        topic,
-        event: 'broadcast',
-        payload: { type: 'broadcast', event: 'hello', payload: { mode: MODE, v: 2 } },
-        ref: nextRef(),
-      });
+    function takeFromApp(kind, data) {
+      if (!data || typeof data !== 'object' || (kind === 'patch' && !cloudState)) return false;
+      if (data.timer && !data.timer.seenAt) {
+        // A message can come late but never early, so one that took longer says nothing new about the app's clock,
+        // unless it is the answer to a call just now
+        const lag = Date.now() - Number(data.timer.serverNow);
+        if (clockLag === null || lag < clockLag || (kind === 'state' && Date.now() - calledAt < 10000)) clockLag = lag;
+        data.timer.seenAt = Number(data.timer.serverNow) + clockLag;
+      }
+      if (kind === 'patch') applyCloudPatch(data);
+      else cloudState = data;
+      persistCloudCache();
+      // News about something this overlay does not draw needs no redraw
+      if (kind !== 'patch' || MODE === 'all' || data.config || data.configDelta || (DRAWS && data[DRAWS] !== undefined)) render(cloudState);
+      return true;
     }
 
-    function sendPing(topic) {
-      sendFrame({
-        topic,
-        event: 'broadcast',
-        payload: { type: 'broadcast', event: 'ping', payload: { mode: MODE, v: 2 } },
-        ref: nextRef(),
-      });
-    }
-
-    function scheduleHelloRetry(topic) {
-      if (helloTimer) clearTimeout(helloTimer);
-      if (receivedFirstState) return;
-      helloAttempt += 1;
-      const retrySteps = [800, 1800, 3500, 7000, 15000];
-      const delayMs = retrySteps[Math.min(helloAttempt - 1, retrySteps.length - 1)];
-      helloTimer = setTimeout(() => {
-        helloTimer = null;
-        if (receivedFirstState || !ws || ws.readyState !== 1) return;
-        sendHello(topic);
-        scheduleHelloRetry(topic);
-      }, delayMs);
-    }
-
-    const CLOUD_CACHE_KEY = VALID_ROOM ? ('sf_ov_cache_v1_' + ROOM_TOKEN) : '';
+    const CLOUD_CACHE_KEY = VALID_ROOM ? ('sf_ov_cache_v2_' + ROOM_TOKEN + '_' + MODE) : '';
     const CLOUD_CACHE_FRESH_MS = 30 * 60 * 1000;
     let cacheSaveTimer = null;
 
-    function persistCloudCache(st) {
-      if (!CLOUD_CACHE_KEY || !st || typeof st !== 'object') return;
-      if (cacheSaveTimer) clearTimeout(cacheSaveTimer);
+    function persistCloudCache() {
+      if (!CLOUD_CACHE_KEY || cacheSaveTimer) return;
       cacheSaveTimer = setTimeout(() => {
         cacheSaveTimer = null;
+        const st = cloudState || {};
         try {
           const slim = {
             config: st.config || {},
@@ -6591,13 +6815,13 @@
           };
           localStorage.setItem(CLOUD_CACHE_KEY, JSON.stringify({ ts: Date.now(), state: slim }));
         } catch (_) {}
-      }, 400);
+      }, 3000);
     }
 
     function hydrateFromCloudCache() {
       if (!CLOUD_CACHE_KEY) return;
       try {
-        const raw = localStorage.getItem(CLOUD_CACHE_KEY);
+        const raw = localStorage.getItem(CLOUD_CACHE_KEY) || localStorage.getItem('sf_ov_cache_v1_' + ROOM_TOKEN);
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object' || !parsed.state) return;
@@ -6610,80 +6834,345 @@
       } catch (_) {}
     }
 
-    function applyCloudPatch(patch, topic) {
-      if (!patch || typeof patch !== 'object') return;
-      if (!cloudState) {
-        sendHello(topic);
+    // --- 1. straight from the app ---
+    let appPort = 47821;
+    try { appPort = Number(localStorage.getItem('sf_ov_port')) || appPort; } catch (_) {}
+    let mayGoDirect = false;
+    let direct = null; // the open line
+    let opening = null;
+    let directTimer = null;
+    let directFails = 0;
+    let directTriedAt = 0;
+    let waitForAppUntil = 0;
+
+    // The app has just spoken: if it runs on this PC, it can be reached directly now
+    function appSpoke(data) {
+      const port = Math.floor(Number(data.port) || 0);
+      if (port >= 1024 && port <= 65535 && port !== appPort) {
+        appPort = port;
+        try { localStorage.setItem('sf_ov_port', String(port)); } catch (_) {}
+      }
+      if (Date.now() - directTriedAt > 3000) connectDirect();
+    }
+
+    function connectDirect() {
+      if (direct || opening || !mayGoDirect) return;
+      clearTimeout(directTimer);
+      directTriedAt = Date.now();
+      let line = null;
+      let giveUp = null;
+      const closed = () => {
+        clearTimeout(giveUp);
+        if (!line || (opening !== line && direct !== line)) return;
+        const was = direct === line;
+        if (was) direct = null;
+        else opening = null;
+        directLost(was);
+      };
+      try {
+        line = new WebSocket('ws://127.0.0.1:' + appPort + '/api/overlay/live?room=' + encodeURIComponent(ROOM_TOKEN) + '&mode=' + MODE);
+      } catch (_) {
+        directLost(false);
         return;
       }
-      const next = Object.assign({}, cloudState);
-      const keys = Object.keys(patch);
-      for (let i = 0; i < keys.length; i++) {
-        const k = keys[i];
-        if (k === 'jar' && patch.jar && typeof patch.jar === 'object') {
-          const prevJar = cloudState.jar && typeof cloudState.jar === 'object' ? cloudState.jar : { events: [], resetSeq: 0, totalCoins: 0 };
-          const nextResetSeq = Number(patch.jar.resetSeq) || 0;
-          const prevResetSeq = Number(prevJar.resetSeq) || 0;
-          if (nextResetSeq !== prevResetSeq) {
-            next.jar = {
-              events: Array.isArray(patch.jar.delta) ? patch.jar.delta.slice() : (Array.isArray(patch.jar.events) ? patch.jar.events.slice() : []),
-              resetSeq: nextResetSeq,
-              totalCoins: Number(patch.jar.totalCoins) || 0,
-            };
-          } else if (Array.isArray(patch.jar.delta)) {
-            const existing = Array.isArray(prevJar.events) ? prevJar.events.slice() : [];
-            let maxId = 0;
-            for (let j = 0; j < existing.length; j++) {
-              const id = Number(existing[j] && existing[j].id) || 0;
-              if (id > maxId) maxId = id;
-            }
-            for (let j = 0; j < patch.jar.delta.length; j++) {
-              const ev = patch.jar.delta[j];
-              const id = Number(ev && ev.id) || 0;
-              if (id > maxId) {
-                existing.push(ev);
-                maxId = id;
-              }
-            }
-            next.jar = {
-              events: existing,
-              resetSeq: nextResetSeq,
-              totalCoins: Number(patch.jar.totalCoins) || 0,
-            };
-          } else if (Array.isArray(patch.jar.events)) {
-            next.jar = patch.jar;
-          }
-        } else {
-          next[k] = patch[k];
+      opening = line;
+      giveUp = setTimeout(() => {
+        try { line.close(); } catch (_) {}
+        closed();
+      }, 5000);
+      line.onmessage = (ev) => {
+        const m = /^(?:event: (\w+)\n)?data: ([\s\S]+)/.exec(String(ev.data || ''));
+        if (!m || (opening !== line && direct !== line)) return;
+        let data = null;
+        try { data = JSON.parse(m[2]); } catch (_) { return; }
+        if (opening === line) {
+          clearTimeout(giveUp);
+          opening = null;
+          direct = line;
+          directFails = 0;
+          leaveCloud();
         }
+        takeFromApp(m[1] === 'patch' ? 'patch' : 'state', data);
+      };
+      line.onerror = () => {};
+      line.onclose = closed;
+    }
+
+    function directLost(was) {
+      directFails = was ? 0 : directFails + 1;
+      const steps = [1000, 3000, 8000, 20000, 60000];
+      clearTimeout(directTimer);
+      directTimer = setTimeout(connectDirect, steps[Math.min(directFails, steps.length - 1)]);
+      // The app was here a moment ago: give it time to come back before asking the cloud
+      if (was) waitForAppUntil = Date.now() + 15000;
+      clearTimeout(cloudTimer);
+      cloudTimer = setTimeout(joinCloud, Math.max(0, waitForAppUntil - Date.now()));
+    }
+
+    // A normal browser would first ask whether this page may reach apps on the PC. A browser source never asks.
+    function whenDirectIsFine(next) {
+      let done = false;
+      const go = (ok) => { if (!done) { done = true; next(ok); } };
+      if (/\bOBS\//.test(navigator.userAgent)) return go(true);
+      setTimeout(() => go(true), 600);
+      try {
+        Promise.all(['local-network-access', 'loopback-network'].map((name) =>
+          navigator.permissions.query({ name: name }).then((p) => p.state, () => ''))
+        ).then((states) => go(states.indexOf('prompt') === -1), () => go(true));
+      } catch (_) { go(true); }
+    }
+
+    // --- 2. through the cloud: one page holds the connection and passes everything on to the others ---
+    const GROUP = 'sf_ov_' + ROOM_TOKEN;
+    const group = VALID_ROOM && typeof BroadcastChannel === 'function' && navigator.locks ? new BroadcastChannel(GROUP) : null;
+    const others = new Map(); // the other overlays in this browser: id -> { mode, at }
+    const takeOverMs = 90000 + Math.random() * 40000;
+    let cloudTimer = null;
+    let inCloud = false; // this page needs the cloud
+    let leading = false; // and is the one that holds the connection
+    let leadAsk = null;
+    let endLead = null;
+    let leaderSeenAt = 0;
+    let groupTimer = null;
+
+    function tell(t, extra) {
+      try { if (group) group.postMessage(Object.assign({ t: t, id: PAGE_ID, mode: MODE }, extra)); } catch (_) {}
+    }
+
+    function joinCloud() {
+      clearTimeout(cloudTimer);
+      if (inCloud || direct || !VALID_ROOM || !CLOUD_SB_URL || !CLOUD_SB_KEY) return;
+      inCloud = true;
+      leaderSeenAt = Date.now();
+      if (!group) {
+        leading = true;
+        connectCloud();
+        return;
       }
-      cloudState = next;
-      persistCloudCache(cloudState);
-      render(cloudState);
+      groupTimer = setInterval(watchGroup, 20000);
+      askForLead(false);
+      tell('in');
+    }
+
+    function leaveCloud() {
+      clearTimeout(cloudTimer);
+      if (!inCloud) return;
+      inCloud = false;
+      clearInterval(groupTimer);
+      tell('out');
+      if (leadAsk) leadAsk.abort();
+      const release = endLead;
+      if (leading) stopLeading();
+      if (release) release();
+    }
+
+    // The browser hands the lead to the next page by itself when the leading one is closed
+    function askForLead(takeOver) {
+      if (leadAsk) leadAsk.abort();
+      const ask = new AbortController();
+      leadAsk = ask;
+      const askedAt = Date.now();
+      navigator.locks.request(GROUP, takeOver ? { steal: true } : { signal: ask.signal }, () => new Promise((done) => {
+        if (ask.signal.aborted || !inCloud) {
+          done();
+          return;
+        }
+        endLead = done;
+        leading = true;
+        others.clear();
+        tell('lead');
+        // Whoever led before has left; if it now reaches the app directly, so will this page in a moment
+        setTimeout(connectCloud, Date.now() - askedAt > 500 ? 1500 : 0);
+      })).catch((err) => {
+        if (ask.signal.aborted || !inCloud) return;
+        if (err && err.name !== 'AbortError') {
+          // This browser does not hand out locks after all: hold an own connection
+          leading = true;
+          connectCloud();
+          return;
+        }
+        // Another page took over because this one had gone silent
+        stopLeading();
+        askForLead(false);
+      });
+    }
+
+    function stopLeading() {
+      leading = false;
+      endLead = null;
+      reconnectAttempt = 0;
+      closeCloud();
+    }
+
+    function watchGroup() {
+      const now = Date.now();
+      if (leading) {
+        others.forEach((page, id) => { if (now - page.at > 150000) others.delete(id); });
+        return;
+      }
+      tell('in');
+      if (now - leaderSeenAt > takeOverMs) {
+        leaderSeenAt = now;
+        askForLead(true);
+      }
+    }
+
+    if (group) {
+      group.onmessage = (ev) => {
+        const m = ev.data || {};
+        if (!inCloud) return;
+        if (leading) {
+          if (m.t === 'out') others.delete(m.id);
+          if (m.t !== 'in') return;
+          const isNew = !others.has(m.id);
+          others.set(m.id, { mode: String(m.mode), at: Date.now() });
+          tell('led', isNew && heardApp ? { to: m.id, kind: 'state', data: cloudState } : {});
+          if (isNew) shownChanged();
+          return;
+        }
+        if (m.t === 'lead') tell('in');
+        if (m.t !== 'lead' && m.t !== 'led') return;
+        leaderSeenAt = Date.now();
+        if (!m.data || (m.to && m.to !== PAGE_ID)) return;
+        takeFromApp(m.kind, m.data);
+        if (m.kind === 'state') appSpoke(m.data);
+      };
+      window.addEventListener('pagehide', () => tell('out'));
+    }
+
+    const TOPIC = 'realtime:sf_ov_' + ROOM_TOKEN;
+    const QUIET_MS = 20 * 60 * 1000;
+    let ws = null;
+    let refSeq = 0;
+    let hbTimer = null;
+    let hbTimeout = null;
+    let touchTimer = null;
+    let reconnectTimer = null;
+    let reconnectAttempt = 0;
+    let helloTimer = null;
+    let helloCount = 0;
+    let introTimer = null;
+    let joined = false;
+    let heardApp = false; // the app has answered on this connection
+    let appV = 0; // from 3 on the app asks when it wants to know who is there; older ones forget a page after three minutes
+    let appHeardAt = 0;
+    let calledAt = 0; // when this page last called the app
+    let roomCalledAt = 0; // when any page did
+    let told = []; // the overlays the app knows of
+
+    function nextRef() {
+      refSeq += 1;
+      return String(refSeq);
+    }
+
+    function sendFrame(frame) {
+      try {
+        if (ws && ws.readyState === 1) ws.send(JSON.stringify(frame));
+      } catch (_) {}
+    }
+
+    function shownHere() {
+      const modes = new Set([MODE]);
+      others.forEach((page) => modes.add(page.mode));
+      return Array.from(modes);
+    }
+
+    function callApp(kind) {
+      told = shownHere();
+      calledAt = roomCalledAt = Date.now();
+      sendFrame({
+        topic: TOPIC,
+        event: 'broadcast',
+        payload: { type: 'broadcast', event: kind, payload: { mode: MODE, modes: told, v: PAGE_V } },
+        ref: nextRef(),
+      });
+    }
+
+    function sendHello() { callApp('hello'); } // send me everything
+    function sendPing() { callApp('ping'); } // still here, showing this
+
+    // The app announces itself when it starts, so after a few tries there is no point in calling often
+    function callAgain() {
+      clearTimeout(helloTimer);
+      if (heardApp || !joined) return;
+      const steps = [1200, 3500, 10000, 40000, 180000, 900000, 3600000];
+      const delay = steps[Math.min(helloCount, steps.length - 1)] * (0.9 + Math.random() * 0.3);
+      helloCount += 1;
+      helloTimer = setTimeout(() => {
+        if (heardApp || !joined) return;
+        if (Date.now() - roomCalledAt > 1000) sendHello(); // the answer to another page's call arrives here too
+        callAgain();
+      }, delay);
+    }
+
+    function keepInTouch() {
+      if (!heardApp) return;
+      const now = Date.now();
+      if (now - appHeardAt > QUIET_MS) {
+        // Nothing for a long time: is it still there, and does it still know this page?
+        heardApp = false;
+        helloCount = 1;
+        sendHello();
+        callAgain();
+      } else if (appV < 3 && now - roomCalledAt > 75000) {
+        sendPing();
+      }
+    }
+
+    // Another overlay was opened in this browser: the app only sends what is shown somewhere
+    function shownChanged() {
+      if (!heardApp || appV < 3 || shownHere().every((mode) => told.indexOf(mode) !== -1)) return;
+      clearTimeout(introTimer);
+      introTimer = setTimeout(sendPing, 400);
+    }
+
+    function onRoomMessage(kind, data) {
+      const now = Date.now();
+      if (kind === 'hello' || kind === 'ping') {
+        roomCalledAt = now; // an overlay in another browser
+        return;
+      }
+      if (kind === 'who') {
+        clearTimeout(introTimer);
+        introTimer = setTimeout(sendPing, Math.random() * 1500);
+        return;
+      }
+      if (kind !== 'state' && kind !== 'patch') return;
+      if (!takeFromApp(kind, data)) {
+        if (now - roomCalledAt > 3000) sendHello();
+        return;
+      }
+      appHeardAt = now;
+      tell('led', { kind: kind, data: data });
+      if (kind !== 'state') return;
+      heardApp = true;
+      clearTimeout(helloTimer);
+      appV = Number(data.v) || 2;
+      // It spoke without being asked, so it has just started: tell it what is shown here, if this is still needed then
+      if (now - calledAt > 10000) {
+        clearTimeout(introTimer);
+        introTimer = setTimeout(sendPing, 1500 + Math.random() * 1000);
+      }
+      shownChanged();
+      appSpoke(data);
     }
 
     function connectCloud() {
-      if (!VALID_ROOM || !CLOUD_SB_URL || !CLOUD_SB_KEY) return;
+      if (!leading || ws) return;
+      clearTimeout(reconnectTimer);
       const wsBase = CLOUD_SB_URL.replace(/^https:\/\//i, 'wss://').replace(/^http:\/\//i, 'ws://').replace(/\/+$/, '');
-      const wsUrl = wsBase + '/realtime/v1/websocket?apikey=' + encodeURIComponent(CLOUD_SB_KEY) + '&vsn=1.0.0';
-      const topic = 'realtime:sf_ov_' + ROOM_TOKEN;
-
+      let sock;
       try {
-        if (ws) {
-          ws.onopen = ws.onmessage = ws.onerror = ws.onclose = null;
-          ws.close();
-        }
-        ws = new WebSocket(wsUrl);
+        sock = new WebSocket(wsBase + '/realtime/v1/websocket?apikey=' + encodeURIComponent(CLOUD_SB_KEY) + '&vsn=1.0.0');
       } catch (_) {
         scheduleCloudReconnect();
         return;
       }
+      ws = sock;
 
-      ws.onopen = () => {
-        reconnectAttempt = 0;
-        helloAttempt = 0;
+      sock.onopen = () => {
         sendFrame({
-          topic,
+          topic: TOPIC,
           event: 'phx_join',
           payload: {
             config: {
@@ -6693,18 +7182,18 @@
           },
           ref: nextRef(),
         });
-        if (hbTimer) clearInterval(hbTimer);
         hbTimer = setInterval(() => {
           sendFrame({ topic: 'phoenix', event: 'heartbeat', payload: {}, ref: nextRef() });
           if (hbTimeout) clearTimeout(hbTimeout);
           hbTimeout = setTimeout(() => {
             hbTimeout = null;
-            try { if (ws) ws.close(); } catch (_) {}
+            try { sock.close(); } catch (_) {}
           }, 15000);
         }, 25000);
       };
 
-      ws.onmessage = (ev) => {
+      sock.onmessage = (ev) => {
+        if (ws !== sock) return;
         if (hbTimeout) { clearTimeout(hbTimeout); hbTimeout = null; }
         let msg;
         try {
@@ -6712,53 +7201,64 @@
         } catch (_) {
           return;
         }
-        if (msg.event === 'phx_reply' && msg.topic === topic && msg.payload && msg.payload.status === 'ok') {
-          sendHello(topic);
-          scheduleHelloRetry(topic);
-          if (pingTimer) clearInterval(pingTimer);
-          pingTimer = setInterval(() => {
-            if (receivedFirstState) sendPing(topic);
-          }, 60000);
-          return;
-        }
-        if (msg.event === 'broadcast' && msg.topic === topic && msg.payload) {
-          if (msg.payload.event === 'state') {
-            const wasFirst = !receivedFirstState;
-            receivedFirstState = true;
-            if (helloTimer) {
-              clearTimeout(helloTimer);
-              helloTimer = null;
-            }
-            if (wasFirst) sendPing(topic);
-            cloudState = msg.payload.payload;
-            persistCloudCache(cloudState);
-            render(cloudState);
-          } else if (msg.payload.event === 'patch') {
-            applyCloudPatch(msg.payload.payload, topic);
+        if (msg.topic !== TOPIC || !msg.payload) return;
+        if (msg.event === 'phx_close' || msg.event === 'phx_error') {
+          // The server ended this channel, so nothing would arrive any more: start over, but not at once
+          reconnectAttempt = Math.max(reconnectAttempt, 3);
+          sock.close();
+        } else if (msg.event === 'phx_reply' && !joined) {
+          if (msg.payload.status !== 'ok') {
+            sock.close();
+            return;
           }
+          joined = true;
+          reconnectAttempt = 0;
+          helloCount = 0;
+          sendHello();
+          callAgain();
+          touchTimer = setInterval(keepInTouch, 15000);
+        } else if (msg.event === 'broadcast') {
+          onRoomMessage(String(msg.payload.event), msg.payload.payload);
         }
       };
 
-      ws.onerror = () => {};
-      ws.onclose = () => {
-        receivedFirstState = false;
-        if (hbTimer) { clearInterval(hbTimer); hbTimer = null; }
-        if (hbTimeout) { clearTimeout(hbTimeout); hbTimeout = null; }
-        if (helloTimer) { clearTimeout(helloTimer); helloTimer = null; }
-        if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
+      sock.onerror = () => {};
+      sock.onclose = () => {
+        if (ws !== sock) return;
+        closeCloud();
         scheduleCloudReconnect();
       };
     }
 
+    function closeCloud() {
+      clearInterval(hbTimer);
+      clearInterval(touchTimer);
+      [hbTimeout, helloTimer, introTimer, reconnectTimer].forEach((t) => clearTimeout(t));
+      hbTimeout = null;
+      joined = heardApp = false;
+      const sock = ws;
+      ws = null;
+      if (!sock) return;
+      sock.onopen = sock.onmessage = sock.onerror = sock.onclose = null;
+      try { sock.close(); } catch (_) {}
+    }
+
     function scheduleCloudReconnect() {
       reconnectAttempt += 1;
-      const delay = Math.min(15000, 1800 * Math.pow(1.6, Math.min(reconnectAttempt - 1, 4)));
-      setTimeout(connectCloud, delay);
+      const delay = Math.min(60000, 1800 * Math.pow(1.7, Math.min(reconnectAttempt - 1, 7)));
+      reconnectTimer = setTimeout(connectCloud, delay * (0.8 + Math.random() * 0.4));
     }
 
     setInterval(renderTimerTick, 200);
     hydrateFromCloudCache();
-    connectCloud();
+    if (VALID_ROOM) {
+      cloudTimer = setTimeout(joinCloud, 1800);
+      whenDirectIsFine((ok) => {
+        mayGoDirect = ok;
+        if (ok) connectDirect();
+        else joinCloud();
+      });
+    }
   </script>
 </body>
 </html>
